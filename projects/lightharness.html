@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lightharness — 用光明复刻的 Agent 智能体框架 | quye.com</title>
+<meta name="description" content="lightharness 是用光明中文编程语言 1:1 复刻的 Agent 框架：流式对话、工具调用、插件热加载，兼容 DeepSeek/智谱/通义/Ollama 等 OpenAI 协议接口，执行层完全可读可改。">
+<link rel="canonical" href="https://quye.com/projects/lightharness.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="lightharness — 用光明复刻的 Agent 智能体框架">
+<meta property="og:description" content="中文可读、可改的 Agent 执行层，插件热加载，兼容任意 OpenAI 协议接口。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "lightharness",
+  "programmingLanguage": "光明",
+  "codeRepository": "https://github.com/skywalk163/lightharness",
+  "description": "用光明中文编程语言复刻的 Agent 智能体框架，支持插件热加载与任意 OpenAI 协议接口。",
+  "author": { "@type": "Organization", "name": "{{公司.全称}}" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=projects -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html" aria-current="page">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/projects.html">技术资产</a><span>/</span>lightharness</p>
+      <h1>一个可以被读懂、被改写的 Agent 执行层</h1>
+      <p class="lead">市面上的 Agent 框架大多是黑箱：你能配置它，但很难改动它的执行逻辑。lightharness 用光明把一整套 Harness 重写了一遍——不是为了炫技，是为了把「看不懂」变成「改得动」。</p>
+      <p class="lead" style="font-size:14.5px;color:var(--ink-3)">想先跑通再读细节？<a href="/start.html#harness">十五分钟上手 <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>它是什么</h2>
+        <p>lightharness 是用<strong>光明</strong>把 DeepSeek Harness 的核心子系统逐个重新实现的 Agent 框架。它跑得起来：有 Web 界面、有 CLI、有流式输出、有工具调用、有插件系统。</p>
+        <p>但它的第一身份是<strong>压力测试</strong>。每写一个子系统，都会撞上「这门语言写不出来 / 写出来是错的 / 绕不过去」的地方，这些地方就是光明要改的清单。所以这个项目的产出有两份：一个能用的框架，和一份诚实的语言缺陷账。</p>
+
+        <h3>能力范围</h3>
+        <ul>
+          <li><strong>流式对话</strong>：逐字返回，支持多轮上下文、随时停止生成。</li>
+          <li><strong>插件系统</strong>：侧栏可启停内置插件（状态落盘），展开卡片能看该插件给 Agent 挂了哪些工具；输入 <span class="code-inline">owner/repo</span> 就能从 GitHub 克隆并动态加载外部插件。</li>
+          <li><strong>模型无关</strong>：任何 OpenAI 兼容接口都能接——DeepSeek、智谱、通义、本地 Ollama 都行。</li>
+          <li><strong>热更新配置</strong>：页面上填 API Key、Base URL、模型名，保存即生效，不用重启服务。</li>
+          <li><strong>零门槛试跑</strong>：首次启动默认 mock 模式，不需要任何 Key 就能看清界面和交互。</li>
+        </ul>
+
+        <h3>跑起来</h3>
+        <pre class="code">cd dswork/lightharness
+python 运行.py examples/运行Web服务器.light
+<span class="c"># 自动打开浏览器：http://127.0.0.1:54321/?token=…</span></pre>
+        <p style="margin-top:16px">配置也可以直接写进 <span class="code-inline">.env</span>：</p>
+        <pre class="code" style="margin-top:14px">OPENAI_API_KEY=sk-xxxxxxxx
+OPENAI_BASE_URL=https://api.deepseek.com
+OPENAI_MODEL=deepseek-chat</pre>
+      </div>
+
+      <div>
+        <dl class="spec">
+          <div><dt>实现语言</dt><dd>光明（LightLang）</dd></div>
+          <div><dt>状态</dt><dd>在研 · 子系统逐步补齐</dd></div>
+          <div><dt>入口</dt><dd>Web 服务 / CLI</dd></div>
+          <div><dt>模型协议</dt><dd>OpenAI 兼容</dd></div>
+          <div><dt>扩展方式</dt><dd>光明插件 · Git 动态加载</dd></div>
+          <div><dt>依赖</dt><dd>light + lightplugin（兄弟目录）</dd></div>
+        </dl>
+
+        <div class="note" style="margin-top:22px">
+          <h3>一个容易踩的坑</h3>
+          <p>它不是独立可跑的工程：会把光明编译器和插件生态当外部依赖，按<strong>兄弟目录</strong>查找。缺了 <span class="code-inline">lightplugin</span> 时，几十个 example 会集体报「模块找不到」——看着像代码坏了，其实只是依赖仓没并排放。部署到别处时用 <span class="code-inline">LIGHT_MERGE</span>、<span class="code-inline">LIGHTPLUGIN</span> 两个环境变量覆盖路径。</p>
+        </div>
+
+        <p style="margin-top:22px">
+          <a class="btn" href="https://github.com/skywalk163/lightharness" rel="noopener">GitHub 仓库 <span class="arrow" aria-hidden="true">↗</span></a> <a class="btn btn-ghost" style="margin-left:10px" href="https://gitcode.com/skywalk163/lightharness" rel="noopener">GitCode 镜像 <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">为什么这件事值得做</span>
+          <h2>黑箱和工具箱，差别在出了问题之后</h2>
+        </div>
+        <p class="sec-desc">用别人的框架，你只能等它更新；用能读的框架，你可以当场改掉那三行不对的逻辑。</p>
+      </div>
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">01</span>
+          <div>
+            <h3>对一人公司</h3>
+            <p>没有技术团队意味着没有人替你排障。当 Agent 行为不对时，你需要能顺着代码找到那一处判断，而不是在 issue 区等一个陌生人的回复。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">02</span>
+          <div>
+            <h3>对中文母语者</h3>
+            <p>执行逻辑用中文写在文件里，工具定义、提示拼装、循环终止条件都是可读的句子。读得懂，才谈得上改得对。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">03</span>
+          <div>
+            <h3>对语言本身</h3>
+            <p>这是一个真实规模的用户。它逼出了标准库缺口、并发语义问题、错误处理不一致——这些不可能靠写示例程序发现。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">相关</p>
+      <h2>让多个这样的 Agent 同时干活</h2>
+      <p>单个 Agent 只是助理。要让它成为「团队」，还需要一层任务总线——那是 hive 干的事。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/projects/hive.html">hive <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/projects/light.html">它依赖的语言</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

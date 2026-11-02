@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术资产 — quye.com</title>
+<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、hive 多机协同任务总线。含定位、关键机制、当前状态与明确边界。">
+<link rel="canonical" href="https://quye.com/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="技术资产 — quye.com">
+<meta property="og:description" content="三个开源项目，一条 Agent 工程流水线。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=projects -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html" aria-current="page">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span>技术资产</p>
+      <h1>四个仓库，一条从表达到记住的链路</h1>
+      <p class="lead">这里的每一个项目都按「档案」写，不按「宣传」写：它是什么、怎么做到的、现在到哪一步、以及它明确做不到什么。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="stack">
+        <article class="stack-item">
+          <span class="n">A—01</span>
+          <div>
+            <h3><a href="/projects/light.html">光明 light · 一门以中文关键字为核心的编程语言</a></h3>
+            <p>30 个永久冻结的核心字组成内核，向上叠出白话体、文言体、领域嵌入、外语引用四层。编译器用光明自己写成，可以编译成原生可执行文件。它存在的意义是把「中文表达」和「工程强度」放在同一门语言里，而不是做成玩具。</p>
+            <p style="margin-top:10px"><a class="card-link" href="/projects/light.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
+
+        <article class="stack-item">
+          <span class="n">A—02</span>
+          <div>
+            <h3><a href="/projects/lightharness.html">lightharness · 用光明复刻的 Agent 框架</a></h3>
+            <p>流式对话、工具调用、插件启停与热加载，兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。复刻不是目的，目的是验证：一门中文语言到底能不能承载一个真实规模的智能体系统，以及哪些地方必须改进。</p>
+            <p style="margin-top:10px"><a class="card-link" href="/projects/lightharness.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
+
+        <article class="stack-item">
+          <span class="n">A—03</span>
+          <div>
+            <h3><a href="/projects/lightmem.html">光明记忆 lightmem · 多 Agent 共享的记忆服务</a></h3>
+            <p>一个常驻进程，不是某个 AI 的插件。所有 AI 通过 MCP 连到同一个它，一个 AI 定下的结论另一个 AI 直接查得到。四层温度分层管住「什么该忘」，多路信号融合负责「什么该想起」，每个 Agent 一份 token 决定「谁看得见」。</p>
+            <p style="margin-top:10px"><a class="card-link" href="/projects/lightmem.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
+
+        <article class="stack-item">
+          <span class="n">A—04</span>
+          <div>
+            <h3><a href="/projects/hive.html">蜂巢 hive · 多机 Agent 协同的任务总线</a></h3>
+            <p>把 Git 仓库当任务队列：总控写任务卡，worker 自己拉取、原子领取、在独立 worktree 里干活、把结构化结果推回。没有中央数据库，没有入站端口，没有共享目录。一台机器关机，任务会被租约回收重派。</p>
+            <p style="margin-top:10px"><a class="card-link" href="/projects/hive.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
+
+        <article class="stack-item">
+          <span class="n">A—05</span>
+          <div>
+            <h3><a href="https://github.com/skywalk163/lighting" rel="noopener">积木库 lighting · 光明生态的可复用件</a></h3>
+            <p>按领域归类的光明代码积木，覆盖排序、数据、类型、系统、统计、数学、密码、网络等方向，规模在万个文件量级。定位是「拿来即用的零件」，不是标准库的替代品。</p>
+            <p style="margin-top:10px"><a class="card-link" href="https://github.com/skywalk163/lighting" rel="noopener">前往仓库 <span class="arrow" aria-hidden="true">↗</span></a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="idx">组合方式</span>
+        <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:14px">它们怎么拼在一起</h2>
+        <p style="color:var(--ink-2);font-size:15px;max-width:34em">语言是表达层，框架是执行层，记忆是延续层，总线是调度层。单看任何一个都只是「又一个开源项目」，合起来才是一种生产方式的雏形：一个人写需求，Agent 带着上下文去干，多台机器并行执行，结果回到一个可审计的队列里。</p>
+      </div>
+      <div class="note">
+        <h3>关于「还在开发中」</h3>
+        <ul>
+          <li>四个项目都在活跃迭代，接口和行为会变。</li>
+          <li>我们不会把路线图说成已交付的功能。</li>
+          <li>用于生产前，请先在自己的环境里跑通最小闭环。</li>
+          <li>发现问题欢迎直接开 issue，比邮件快。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">下一步</p>
+      <h2>想知道这些东西能替你做哪部分工作？</h2>
+      <p>ai.quye.com 用一页把「痛点 → 能力 → 场景」讲完了，不需要注册。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/ai/">进入 AI 平台 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact.html">联系我们</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

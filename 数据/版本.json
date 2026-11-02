@@ -1,0 +1,38 @@
+{
+  "站点": {
+    "quye.com": "母公司门面 + 技术资产档案",
+    "ai.quye.com": "一人公司的 AI 工程底座（单页落地）"
+  },
+  "项目": {
+    "light": {
+      "版本": "v0.4.0",
+      "仓库": "https://github.com/skywalk163/light",
+      "核对于": "2026-10"
+    },
+    "lightharness": {
+      "版本": "在研（子系统逐步补齐）",
+      "仓库": "https://github.com/skywalk163/lightharness",
+      "核对于": "2026-10"
+    },
+    "hive": {
+      "版本": "可用 · 按任务卡迭代",
+      "仓库": "https://github.com/skywalk163/hive",
+      "核对于": "2026-10"
+    },
+    "lightmem": {
+      "版本": "LIMS v2.4",
+      "仓库": "https://github.com/skywalk163/lightmem",
+      "核对于": "2026-10"
+    }
+  },
+  "待替换": [
+    "鲁ICP备XXXXXXXX号",
+    "hello@quye.com（确认邮箱已开通）"
+  ],
+  "门禁": {
+    "页面gzip上限KB": 16,
+    "首页首访gzip上限KB": 20,
+    "单文件上限KB": 40,
+    "快照最长天数": 120
+  }
+}

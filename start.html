@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上手 · 装一个，今晚就能用 — 去也 quye.com</title>
+<meta name="description" content="四个开源组件可以单独装，不必成套。光明记忆 lightmem 五分钟、蜂巢 hive 十分钟、lightharness 十五分钟、光明语言两分钟。每一步都写清成功时应该看到什么，以及装不上先查哪一条。">
+<link rel="canonical" href="https://quye.com/start.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="去也 quye.com">
+<meta property="og:title" content="上手 · 装一个，今晚就能用">
+<meta property="og:description" content="四个组件可单独安装。每一步都有成功信号与失败排查，不用先读懂整套架构。">
+<meta property="og:url" content="https://quye.com/start.html">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "五分钟给本机所有 AI 装一个共享记忆服务",
+  "description": "用 lightmem 的 quickstart 脚本，在本机跑起 REST 与 MCP 两个服务，并把接入配置生成给各个 AI 客户端。",
+  "totalTime": "PT5M",
+  "tool": [{ "@type": "HowToTool", "name": "Git" }, { "@type": "HowToTool", "name": "Go 1.25+" }, { "@type": "HowToTool", "name": "Python 3.10+" }],
+  "step": [
+    { "@type": "HowToStep", "name": "克隆仓库", "text": "git clone lightmem 仓库并进入目录。" },
+    { "@type": "HowToStep", "name": "运行一键脚本", "text": "执行 sh integrations/quickstart/install.sh，脚本编译、签发 token、启动服务并生成客户端接入包。" },
+    { "@type": "HowToStep", "name": "确认健康检查", "text": "curl REST 端口的 /healthz，返回 ok 即成功。" },
+    { "@type": "HowToStep", "name": "让 AI 接进来", "text": "把生成的 agent-prompt.md 交给有文件权限的 AI，由它改写各客户端配置。" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=start -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html" aria-current="page">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span>上手</p>
+      <h1>装一个，今晚就能用。</h1>
+      <p class="lead">四个项目<strong>可以单独装，不必成套</strong>。挑一个最像你当下处境的，照着做完——下面每一步都写了「成功时你应该看到什么」。装不上，也有地方查。</p>
+      <p class="lead" style="color:var(--ink-3);font-size:14.5px">全部开源免费，不用注册，不用填邮箱，没有后台账号。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">00 / 先选一个</span>
+          <h2>你现在最烦的是哪件事</h2>
+        </div>
+        <p class="sec-desc">不要因为「四个组件是一套」就四个都装。它们之间没有强制依赖，先解决一个真问题，比装齐一套更有用。</p>
+      </div>
+
+      <table class="table">
+        <caption>选一个就好，其余等你有需要再说</caption>
+        <thead>
+          <tr><th scope="col">你当下的问题</th><th scope="col">装这个</th><th scope="col">大概多久</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>换一个 AI 开工，就得把背景重讲一遍</td>
+            <td><a href="#mem">光明记忆 lightmem</a></td>
+            <td class="mono">5 分钟</td>
+          </tr>
+          <tr>
+            <td>一台机器忙不过来，想让几台一起干同一批活</td>
+            <td><a href="#hive">蜂巢 hive</a></td>
+            <td class="mono">10 分钟</td>
+          </tr>
+          <tr>
+            <td>觉得 Agent 的执行层是黑盒，想读懂并改掉</td>
+            <td><a href="#harness">lightharness</a></td>
+            <td class="mono">15 分钟</td>
+          </tr>
+          <tr>
+            <td>想用中文写程序，但不想只写玩具</td>
+            <td><a href="#lang">光明 light</a></td>
+            <td class="mono">2 分钟</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mem" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">01 / 记忆</span>
+          <h2>光明记忆 lightmem</h2>
+        </div>
+        <p class="sec-desc">先装它的理由很实际：这是四个项目里<strong>唯一一个装完立刻能感觉到不同</strong>的。不用改任何代码，你的 AI 就多了一个共同的大脑。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <h3>前置：一个 Go</h3>
+          <pre class="code">go version
+<span class="c"># 需要 1.25 或更高。没有就去 go.dev/dl 装一个</span>
+<span class="c"># Python 3.10+ 也是脚本要用的（系统自带通常就够）</span></pre>
+
+          <h3>三步</h3>
+          <pre class="code"><span class="c"># ① 克隆（国内建议走 GitCode 镜像，快很多）</span>
+git clone https://github.com/skywalk163/lightmem.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/lightmem.git</span>
+
+<span class="c"># ② 一键安装：编译、签发 token、起服务、生成接入包</span>
+cd lightmem
+sh integrations/quickstart/install.sh
+
+<span class="c"># ③ 确认活着</span>
+curl http://127.0.0.1:7443/healthz</pre>
+
+          <div class="note" style="margin-top:22px">
+            <h3>成功时你会看到什么</h3>
+            <ul>
+              <li>脚本最后打印「<strong>lightmem 已就绪</strong>」，并列出两个地址：</li>
+              <li>REST <span class="code-inline">http://127.0.0.1:7443</span>（业务接口）</li>
+              <li>MCP <span class="code-inline">http://127.0.0.1:7444/mcp</span>（<strong>给 AI 接的是这个</strong>）</li>
+              <li><span class="code-inline">curl /healthz</span> 返回 <span class="code-inline">ok</span></li>
+              <li>当前目录多出 <span class="code-inline">_lightmem_run/</span>，里面有 <span class="code-inline">clients/agent-prompt.md</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="note">
+            <h3>最后一步：让 AI 自己接进来</h3>
+            <p>脚本会生成一段话，把它原样粘给任何一个有文件读写权限的 AI：</p>
+            <p class="code-inline" style="display:block;padding:10px 12px;margin:10px 0">请阅读 _lightmem_run/clients/agent-prompt.md 并照它执行，把 lightmem 的 MCP 配置装到本机各 AI 工具里。</p>
+            <p>它自己去改 Trae、WorkBuddy、CodeArts、Claude Code 这些客户端的配置。你不需要手工对着文档抄 JSON。</p>
+          </div>
+
+          <div class="note" style="margin-top:16px">
+            <h3>装不上，先查这三条</h3>
+            <ul>
+              <li><strong>报找不到 go</strong>：装 Go 后重开终端，<span class="code-inline">go version</span> 要能跑。</li>
+              <li><strong>token 换发后一直 401</strong>：端口上还挂着<strong>旧进程</strong>。脚本会提示你，按它给的命令杀掉再重跑。</li>
+              <li><strong>你说端口是 18443？</strong>：那是 rc.d 正式部署的端口。quickstart 脚本默认用 7443/7444，以脚本输出为准。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hive">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">02 / 调度</span>
+          <h2>蜂巢 hive</h2>
+        </div>
+        <p class="sec-desc">一个 Python 脚本加一个 Git 仓库。没有数据库、没有消息队列、没有常驻服务——队列就是仓库里的一个目录。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <h3>前置：一个能 push 的远程仓</h3>
+          <p>这是 hive 唯一一个容易踩空的地方：<strong>建卡时它会替你 <span class="code-inline">git push</span></strong>，所以远程仓必须已经存在，并且有 <span class="code-inline">main</span> 分支。只想本地试，随便建一个空仓就行。</p>
+          <pre class="code"><span class="c"># 本地裸仓也能当远程用，不需要联网</span>
+git init --bare ~/hive-origin.git
+
+git clone git@github.com:you/your-site.git
+<span class="c"># 或者用你已有的项目仓，确保有 main 分支且能 push</span></pre>
+
+          <h3>建第一张卡</h3>
+          <pre class="code">git clone https://github.com/skywalk163/hive.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/hive.git</span>
+<span class="c"># 把 hive.py 拷进你的项目仓，或直接用仓库里的</span>
+
+cd your-site
+python3 hive.py --dir . init
+
+python3 hive.py --dir . task new \
+  --title <span class="s">"给首页加一个 404 页面"</span> \
+  --repo my-site --paths src/ \
+  --verify <span class="s">"npm run build"</span>
+
+python3 hive.py --dir . doctor</pre>
+
+          <div class="note" style="margin-top:22px">
+            <h3>成功时你会看到什么</h3>
+            <ul>
+              <li><span class="code-inline">init</span> 打印「协调仓库就绪」，并生成 <span class="code-inline">tasks/ results/ inbox/ agents/</span></li>
+              <li><span class="code-inline">task new</span> 打印「<strong>已创建 T-0001</strong>」</li>
+              <li><span class="code-inline">doctor</span> 输出 <span class="code-inline">[ OK ] 1 张任务，0 个 agent…</span></li>
+              <li>这时候任务已经推送到远程仓了，换台机器 <span class="code-inline">git pull</span> 就能看见</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="note">
+            <h3>装不上，先查这三条</h3>
+            <ul>
+              <li><strong>task new 报 git push 失败</strong>：远程仓不存在、没有 main 分支、或者没权限。先手动 <span class="code-inline">git push origin main</span> 成功一次再说。</li>
+              <li><strong>doctor 报「缺少 origin/main」</strong>：同一个原因。hive 用远端分支当作队列的真相来源。</li>
+              <li><strong>Windows 上路径带空格</strong>：把仓库放在没有空格的路径下，能省掉一半怪问题。</li>
+            </ul>
+          </div>
+
+          <div class="note" style="margin-top:16px">
+            <h3>下一步：让机器真的干活</h3>
+            <p>建卡只是把活写进队列。要有人领，得跑 <span class="code-inline">work</span>——它需要一个能调用的模型。</p>
+            <p><a href="/projects/hive.html">hive 档案页写了机制与边界 <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="harness" class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">03 / 执行</span>
+          <h2>lightharness</h2>
+        </div>
+        <p class="sec-desc">用光明重写的 Agent 框架。它要的是「执行层能被读懂、能被改」，不是「功能最多」。所以它对目录结构有要求。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <h3>前置：三个仓库并排放</h3>
+          <p>这是它唯一一个硬性要求：<strong>光明编译器、插件生态、lightharness 必须在同一个父目录下</strong>。缺了不会报「缺仓库」，而是报一堆 <span class="code-inline">No module named</span>，很有迷惑性。</p>
+          <pre class="code">工作目录/
+├── light/           <span class="c"># 光明编译器</span>
+├── lightplugin/     <span class="c"># 插件生态</span>
+└── lightharness/    <span class="c"># 本工程</span></pre>
+
+          <h3>起服务</h3>
+          <pre class="code">cd lightharness
+python 运行.py examples/运行Web服务器.light
+
+<span class="c"># 放别处也行，用环境变量指路：</span>
+<span class="c">#   LIGHT_MERGE=/path/to/light</span>
+<span class="c">#   LIGHTPLUGIN=/path/to/lightplugin</span></pre>
+
+          <div class="note" style="margin-top:22px">
+            <h3>成功时你会看到什么</h3>
+            <ul>
+              <li>终端打印一个本地地址，<strong>浏览器自动打开</strong></li>
+              <li>地址形如 <span class="code-inline">http://127.0.0.1:54321/?token=…</span>（端口随机，带 token）</li>
+              <li>页面里填一个 OpenAI 兼容的 API Key，保存即生效，不用重启</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="note">
+            <h3>装不上，先查这三条</h3>
+            <ul>
+              <li><strong>几十个 example 同时报错</strong>：几乎一定是缺 <span class="code-inline">lightplugin</span>，不是代码坏了。</li>
+              <li><strong>报 No module named 生产挂载</strong>：同上，插件仓没并排。</li>
+              <li><strong>浏览器没自动打开</strong>：看终端打印的地址，手动复制。想直接冒烟可以跑 <span class="code-inline">python 运行.py examples/冒烟.light</span>。</li>
+            </ul>
+          </div>
+
+          <div class="note" style="margin-top:16px">
+            <h3>它现在还做不到什么</h3>
+            <p>在研项目，功能面比成熟框架窄。如果你的诉求是「生态最大、插件最多」，它现在不是最优选择——这点写在档案页里，不藏着。</p>
+            <p><a href="/projects/lightharness.html">lightharness 档案页 <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lang">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">04 / 语言</span>
+          <h2>光明 light</h2>
+        </div>
+        <p class="sec-desc">最快的那个。装完两分钟就能跑出第一行输出，不需要任何编译器工具链。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <pre class="code">pip install guangming
+
+<span class="c"># 验证</span>
+light --version
+<span class="c"># 光明编译器 v0.4.0</span>
+
+<span class="c"># hello.light 里写一行：</span>
+<span class="c">#   打印 "你好，世界！"</span>
+light run hello.light
+<span class="c"># 输出：你好，世界！</span></pre>
+
+          <p style="margin-top:16px">想改编译器本身，就用源码装：</p>
+          <pre class="code">git clone https://github.com/skywalk163/light.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/light.git</span>
+cd light
+pip install -e .</pre>
+        </div>
+
+        <div>
+          <div class="note">
+            <h3>成功时你会看到什么</h3>
+            <ul>
+              <li><span class="code-inline">light --version</span> 打印版本号</li>
+              <li><span class="code-inline">light run hello.light</span> 直接输出中文</li>
+              <li>不需要 LLVM、不需要 ANTLR——默认后端是纯 Python</li>
+            </ul>
+          </div>
+          <div class="note" style="margin-top:16px">
+            <h3>想编译成 exe</h3>
+            <p>默认后端够用。要原生编译再装 LLVM，加 <span class="code-inline">--backend llvm-typed</span>。新手不必碰。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">05 / 通用</span>
+          <h2>三条通用的坑</h2>
+        </div>
+        <p class="sec-desc">跟具体项目无关，但国内环境里几乎人人会撞上一次。</p>
+      </div>
+
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">01</span>
+          <div>
+            <h3>克隆慢到超时</h3>
+            <p>lightmem 与光明都有 GitCode 镜像，优先用镜像地址。hive 与 lightharness 目前只有 GitHub，必要时给 git 配代理：<span class="code-inline">git config --global http.proxy http://127.0.0.1:7890</span>。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">02</span>
+          <div>
+            <h3>端口被占，报 address already in use</h3>
+            <p>三个平台查法不同：Linux <span class="code-inline">ss -ltnp | grep 7444</span>；macOS <span class="code-inline">lsof -nP -iTCP:7444 -sTCP:LISTEN</span>；FreeBSD <span class="code-inline">sockstat -4l | grep 7444</span>。杀掉占用者再重跑安装脚本。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">03</span>
+          <div>
+            <h3>装完不知道对不对</h3>
+            <p>每个项目都有一个「一行验证」，不用读文档：lightmem 是 <span class="code-inline">curl /healthz</span>，hive 是 <span class="code-inline">doctor</span>，lightharness 是 <span class="code-inline">examples/冒烟.light</span>，光明是 <span class="code-inline">light --version</span>。跑不通再去翻 issue。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">还是卡住了</p>
+      <h2>把报错原文发给我们</h2>
+      <p>不用整理成工单，也不用先自己排查一遍。把命令和完整报错贴过来就行——我们更想知道哪一步让你卡住了，那通常意味着文档该改。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact.html">写信 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://github.com/skywalk163" rel="noopener">去 GitHub 提 issue <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

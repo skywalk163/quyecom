@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人软件开发方案：一个人接三个项目靠的不是熬夜 | quye.com</title>
+<meta name="description" content="独立开发者与一人软件公司的真实瓶颈不是写代码速度，是切换成本、验收标准和上下文丢失。方案即我们自己在用的一套：任务卡、验收命令、跨工具记忆。附十天一百张任务卡的真实数据。">
+<link rel="canonical" href="https://quye.com/solutions/dev.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一人软件开发方案：一个人接三个项目靠的不是熬夜">
+<meta property="og:description" content="任务卡、验收命令、跨工具记忆——把「还记得吗」变成「查得到」。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=solutions -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html" aria-current="page">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/solutions.html">方案</a><span>/</span>一人软件开发</p>
+      <h1>一个人接三个项目，靠的不是熬夜</h1>
+      <p class="lead">独立开发者真正的成本不是写代码，是<strong>切回来</strong>：客户 A 的需求、项目 B 的 bug、项目 C 上周为什么那么设计。每次切换，你要花四十分钟把上下文重建一遍。这套方案就是为了消掉这四十分钟。</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><span class="fact-num">100</span><span class="fact-label">张任务卡（我们自己的）</span></div>
+      <div class="fact"><span class="fact-num">131</span><span class="fact-label">条验收命令，全部通过</span></div>
+      <div class="fact"><span class="fact-num">13.6 分</span><span class="fact-label">单卡耗时中位数</span></div>
+      <div class="fact"><span class="fact-num">0 元</span><span class="fact-label">软件成本（全开源）</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>你的一天，可能像这样</h2>
+        <p>上午客户 A 说「这里改一下」，下午项目 B 报了个线上 bug，晚上你想推进 C，结果打开仓库看了十分钟，才想起上周为什么把那个模块拆成两半。</p>
+        <p>三个项目同时推进的人，输的从来不是打字速度。输在这几处：</p>
+        <ul>
+          <li><strong>需求在微信里</strong>：改了什么、谁确认的、什么时候要，翻聊天记录比写代码还久。</li>
+          <li><strong>「改好了」没有标准</strong>：你自己也不知道算不算改好，客户更不知道。</li>
+          <li><strong>上下文靠脑子存</strong>：一周后再回来，等于重新入职一次。</li>
+          <li><strong>不敢接第四个</strong>：不是没时间，是没余量应对「忘了」。</li>
+        </ul>
+        <p>这四条都不是「AI 帮我写快一点」能解决的。它们要的是<strong>流程</strong>，不是更快的补全。</p>
+      </div>
+      <div>
+        <blockquote class="pull">
+          让 Agent 干活不难。难的是它干完之后，你还知道它干了什么、凭什么算干完了。
+          <cite>—— 我们把「验收命令」写进任务卡的原因</cite>
+        </blockquote>
+        <div class="note" style="margin-top:22px">
+          <h3>这套东西不是为卖给你设计的</h3>
+          <p>它是我们自己在用的开发方式。十天里 100 张任务卡、94 份结果、131 条验收命令，跑在三个仓库上——我们既是作者，也是第一个用户。<a href="/case.html">日志在这儿</a>，可以逐条核对。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">01 / 分工</span>
+          <h2>把「记得住」和「验得清」交给系统</h2>
+        </div>
+        <p class="sec-desc">下面这张表就是我们每天的实际分工。左边是可以机械化的，右边是你不能交出去的部分。</p>
+      </div>
+
+      <table class="table">
+        <caption>DIVISION / 谁干什么</caption>
+        <thead>
+          <tr><th scope="col">环节</th><th scope="col">机器做什么</th><th scope="col">你做什么</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>需求入队</td>
+            <td>把客户的一句话变成一张任务卡：改哪个目录、跑什么验收命令、依赖哪张卡、最多重试几次</td>
+            <td>判断这张卡的边界对不对——拆错卡，后面全错</td>
+          </tr>
+          <tr>
+            <td>执行</td>
+            <td>Agent 领卡、在独立分支与工作目录里改、写测试、提交结构化结果（改了哪些文件、退出码多少）</td>
+            <td>不需要在场。它跑它的，你做别的</td>
+          </tr>
+          <tr>
+            <td>验收</td>
+            <td>跑卡上声明的验收命令；失败就带着输出退回，连续失败到上限转 blocked，不再空转</td>
+            <td>合并前看一眼 diff 与结论——这是你唯一必须做的事</td>
+          </tr>
+          <tr>
+            <td>上下文</td>
+            <td>把架构决策、踩坑、客户偏好写进记忆服务；下次开新会话先 recall，再动手</td>
+            <td>决定什么进长期记忆，什么只是临时草稿</td>
+          </tr>
+          <tr>
+            <td>多机并行</td>
+            <td>笔记本跑前端、旧台式跑测试、云主机做夜间批处理；一台挂了任务被回收重派</td>
+            <td>决定今晚排哪几张卡</td>
+          </tr>
+          <tr>
+            <td>交付</td>
+            <td>给出可复跑的验收清单：谁验的、验了什么、结果如何</td>
+            <td>和客户确认「这样算完成」，把口头承诺变成可核对的清单</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:22px;font-size:14px;color:var(--ink-3);max-width:54em">最右边那一列都很短，但没有一条能被替代。这套方案提高的是吞吐，不是判断力——如果你不会拆卡，它只会让你更快地做错。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">02 / 证据</span>
+          <h2>这些数字不是估算，是日志</h2>
+        </div>
+        <p class="sec-desc">来源：<span class="code-inline">hive/tasks/</span> 与 <span class="code-inline">hive/results/</span>，2026-10-23 至 11-01。</p>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <h3>十天，九十四份结果</h3>
+          <p>100 张任务卡里 98 张已关闭，94 份结构化结果：93 张 done，1 张失败（机器上没配某仓库的本地路径，失败原因原样记在结果里）。</p>
+          <p>每份结果都带分支、基点、改动文件清单、验收命令与退出码。这意味着<strong>三个月后你还能回答「这个改动当时验了什么」</strong>——这是 chat 记录永远给不了的东西。</p>
+          <h3>131 条验收命令，全部通过</h3>
+          <p>其中 93 条是 pytest，23 条是自写校验脚本，其余是构建与语法检查。不是形式化 smoke test：卡上写什么就真跑什么，跑不过不许提交。</p>
+        </div>
+        <div class="prose">
+          <h3>被杀 32 次，0 失败</h3>
+          <p>20 分钟浸泡测试：3 个 worker 抢 240 张卡，期间随机 <span class="code-inline">kill -9</span>。结果 240 张全部完成、失败 0、缺结果 0；租约回收重试 7 次，已分派未领取重派 13 次，没有出现一张卡两份结果。</p>
+          <p>这才是「多机并行」能不能用于生产的分界线：<strong>不是跑得快，是坏了能自己收场</strong>。</p>
+          <h3>代价也写着</h3>
+          <p>每张卡都要写得出验收命令；卡太细会淹没在协调开销里；Git 仓库是单点。这三条我们写在案例里，没藏在脚注。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">03 / 之后</span>
+          <h2>接第四个项目的底气从哪来</h2>
+        </div>
+        <p class="sec-desc">不是因为你变快了，是因为「切换」这件事不再吃你的脑子。</p>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col is-bad">
+          <h3>现在</h3>
+          <div class="bubble"><span class="who">周一 09:00</span>打开上周的项目，看十分钟才想起为什么这么设计。</div>
+          <div class="bubble"><span class="who">客户问</span>「改好了吗？」你说改好了，但说不出验了什么。</div>
+          <div class="bubble me"><span class="who">晚上</span>三个项目来回切，一天只推进了一件事。</div>
+        </div>
+        <div class="compare-col">
+          <h3>一周后</h3>
+          <div class="bubble"><span class="who">周一 09:00</span>先 recall 这个项目的决策与踩坑，两分钟接上。</div>
+          <div class="bubble"><span class="who">客户问</span>你发过去一份验收清单：改了哪三处、跑了什么、结果如何。</div>
+          <div class="bubble me"><span class="who">晚上</span>白天拆卡、晚上机器跑；早上只看结论，人不用守着。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div>
+        <span class="idx">04 / 边界</span>
+        <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:14px">四条不承诺</h2>
+        <p style="color:var(--ink-2);font-size:15px;max-width:32em">软件这一行，夸口的代价是线上事故。所以我们先把话说死。</p>
+      </div>
+      <div class="note">
+        <h3>诚实清单</h3>
+        <ul>
+          <li><strong>不承诺工期。</strong>卡跑得快不代表需求清楚；需求不清楚时，机器只会更快地做出错的东西。</li>
+          <li><strong>不替代代码评审。</strong>合并前必须有人看 diff。这个人是你，不是工具。</li>
+          <li><strong>不保证一次就过。</strong>我们的日志里有失败卡和未修的 bug，案例里写着。</li>
+          <li><strong>不做多租户 SaaS。</strong>这套东西是按「几台自己的机器」设计的，客户数据要隔离就分仓、分机器、分租户。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap wrap-narrow">
+      <span class="idx">常问</span>
+      <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:22px">接活的人最关心的四件事</h2>
+
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">Q1</span>
+          <div>
+            <h3>AI 写的代码，敢上线吗？</h3>
+            <p>取决于你有没有验收。我们把「能上线」定义得很土：<strong>有测试、有验收命令、有人看过 diff</strong>。三条缺一条就不算完成，「跑起来了」不算。你要是接受「看起来能跑」就合并，那用什么工具都会出事。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q2</span>
+          <div>
+            <h3>客户的数据和代码放哪？</h3>
+            <p>放你自己的机器和你的 Git 仓库里，模型请求走你自己填的 Key。我们不中转、不存储。一个客户一个仓库、一个租户，记忆也按租户隔离——这比任何「我们承诺不泄露」的条款都实在。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q3</span>
+          <div>
+            <h3>我怎么知道它真的干完了？</h3>
+            <p>看结果文件：领卡时间、耗时、改了哪些文件、验收命令与退出码、是否越出你声明的可改路径。任何一项不对，这张卡就不该合并。<strong>不用信它的自述，看它的证据。</strong></p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q4</span>
+          <div>
+            <h3>我不是科班出身，学得会吗？</h3>
+            <p>这套东西对你的要求是「会拆活、会写判据」，不是「会写代码」。反过来说：如果你拆不清一张卡的边界，工具也帮不了你——它只会把你的模糊放大成返工。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>从一张卡开始</h2>
+        <p>不要一次上三台机器。先在你自己的电脑上，让一张卡跑完「派发 → 执行 → 验收 → 结果」。</p>
+        <pre class="code">git clone https://github.com/skywalk163/hive.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/hive.git</span>
+cd hive &amp;&amp; python3 hive.py --dir . init
+
+python3 hive.py --dir . task new --title <span class="s">"给设置页加一个导出按钮"</span> \
+        --repo my-app --paths src/ --verify <span class="s">"npm run build &amp;&amp; npm test"</span>
+python3 hive.py --dir . dispatch
+python3 hive.py --dir . work --agent my-laptop</pre>
+        <p style="margin-top:16px">跑通之后再加两件事：装记忆让它记住这个项目的决策；把第二台机器拉进来当夜间班次。顺序别倒——先能验收，再谈并行。</p>
+      </div>
+      <div>
+        <div class="note">
+          <h3>你可能还需要</h3>
+          <ul>
+            <li>Python 3.10+（hive 核心只用标准库）。</li>
+            <li>一个能 push 的 Git 远程仓（GitHub / 自建 Gitea 都行）。</li>
+            <li>Go 1.25+（如果要装记忆服务）。</li>
+          </ul>
+        </div>
+        <p style="margin-top:22px"><a class="btn" href="mailto:{{联系.邮箱}}">说说你手上有几个项目 <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p style="margin-top:14px"><a class="btn btn-ghost" href="/case.html">读十天的开发日志</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">还有两种场景</p>
+      <h2>一个人做直播，或者一个人做短视频？</h2>
+      <p>三种方案共用同一套底座：记忆、任务队列、可改的执行层。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/solutions/live.html">一人直播 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/solutions/video.html">一人短视频</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

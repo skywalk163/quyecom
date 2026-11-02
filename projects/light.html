@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光明 light — 以中文关键字为核心的编程语言 | quye.com</title>
+<meta name="description" content="光明（LightLang）是一门以中文关键字为核心、采用 L0–L4 分层语法的编程语言：30 个永久冻结核心字、编译器自举、LLVM 原生编译、711 项原生能力，可复用 Python/C/Go 生态。">
+<link rel="canonical" href="https://quye.com/projects/light.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="光明 light — 以中文关键字为核心的编程语言">
+<meta property="og:description" content="30 个核心字、L1–L4 分层语法、自举编译器、LLVM 原生编译。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "光明 LightLang",
+  "alternateName": "light",
+  "programmingLanguage": "光明",
+  "codeRepository": "https://github.com/skywalk163/light",
+  "description": "以中文关键字为核心的分层语法编程语言，自举编译器，支持 LLVM 原生编译。",
+  "author": { "@type": "Organization", "name": "{{公司.全称}}" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=projects -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html" aria-current="page">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/projects.html">技术资产</a><span>/</span>光明 light</p>
+      <h1>光明 · 一门把「中文表达」和「工程强度」放进同一处语言</h1>
+      <p class="lead">大多数中文编程语言停在「让初学者看懂」。光明想做的是另一件事：用少量稳定的核心字做内核，向上分出不同文体，让入门脚本和商用大工程共用一套语法地基。</p>
+      <p class="lead" style="font-size:14.5px;color:var(--ink-3)">想先跑通再读细节？<a href="/start.html#lang">两分钟上手 <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>它是什么</h2>
+        <p>光明是一<strong>门</strong>编程语言，不是一个翻译层。它的思路借自中文本身：三千常用字足以覆盖各学科，那么一门语言也只需要少量稳定的核心字，再在其上叠加不同「文体」——给青少年的白话体，给工程的文言体，嵌在语言里的 SQL 与数学式。</p>
+        <p>核心字表 <strong>30 个字</strong>永久冻结，永不修改：若 否 当 遍 跳 过 返 ／ 设 段 类 承 接 配 ／ 试 捕 抛 终 ／ 自 之 并 从 是 ／ 且 或 非 真 假 空 ／ 导 出。所有高层语法都由这 30 字组合而成，早期的双字关键字（如「如果」「遍历」）作为别名永久保留。</p>
+
+        <h3>四层语法，各管一段</h3>
+        <ul>
+          <li><strong>L1 白话体</strong>：19 个核心字、中文标点、类型自动推断。零基础者第一节课就能打印出东西。</li>
+          <li><strong>L2 文言体</strong>：全部 30 字、英文标点、显式类型标注。面向生产代码与多人协作。</li>
+          <li><strong>L3 领域嵌入</strong>：<span class="code-inline">引 SQL:</span> / <span class="code-inline">引 正则:</span> / <span class="code-inline">引 数学:</span> 块内直接写领域语言，编译器自动参数化，从语法层面堵住注入。</li>
+          <li><strong>L4 外语引用</strong>：<span class="code-inline">引 Python:</span> / <span class="code-inline">引 C:</span> / <span class="code-inline">引 Go:</span> / <span class="code-inline">引 MoonBit:</span> 在独立命名空间沙箱里运行，用 <span class="code-inline">出</span> 显式导出，不污染主作用域。</li>
+        </ul>
+        <p>这里的分层是<strong>语法层级（文体与方言）</strong>，不是编译器的内部分层——编译器自己的结构是五段前端加代码生成。</p>
+
+        <h3>写起来是这样的</h3>
+        <pre class="code"><span class="k">引</span> 数学 二次求根:
+    x = (-b ± √(b²-4ac)) / 2a
+
+<span class="k">打印</span> 二次求根(a=1, b=-5, c=6)   <span class="c"># [3.0, 2.0]</span></pre>
+        <p style="margin-top:16px">领域语言不是字符串拼接。上面这段里，数学式被解析成表达式树，参数名成为调用签名的一部分。</p>
+
+        <pre class="code" style="margin-top:18px"><span class="k">引</span> Python:
+    <span class="k">import</span> numpy <span class="k">as</span> np
+    数据 = [1,2,3,4,5]
+    均值 = <span class="k">float</span>(np.mean(数据))
+    <span class="k">出</span> 均值
+<span class="k">打印</span> 均值    <span class="c"># 3.0</span></pre>
+      </div>
+
+      <div>
+        <dl class="spec">
+          <div><dt>当前版本</dt><dd>v0.4.0</dd></div>
+          <div><dt>状态</dt><dd>活跃开发 · 缺陷账清零阶段</dd></div>
+          <div><dt>核心字</dt><dd>30（L0，永久冻结）</dd></div>
+          <div><dt>原生能力</dt><dd>711 项（内置 411 + 运行时 262）</dd></div>
+          <div><dt>标准库</dt><dd>14 阶段 · 60+ 模块</dd></div>
+          <div><dt>CI 用例</dt><dd>9000+，失败 0</dd></div>
+          <div><dt>编译器</dt><dd>自举（用光明写光明）</dd></div>
+          <div><dt>许可</dt><dd>见仓库</dd></div>
+        </dl>
+
+        <div class="note" style="margin-top:22px">
+          <h3>为什么自举重要</h3>
+          <p>编译器本体用光明重写了一遍（约 95 个段落、62KB 源码），能自举编译出约 525KB 的原生可执行文件。一门语言如果连自己的编译器都写不出来，就还没有资格谈「工程可用」——这是我们对它的最低验收线。</p>
+        </div>
+
+        <p style="margin-top:22px">
+          <a class="btn" href="https://github.com/skywalk163/light" rel="noopener">GitHub 仓库 <span class="arrow" aria-hidden="true">↗</span></a> <a class="btn btn-ghost" style="margin-left:10px" href="https://gitcode.com/skywalk163/light" rel="noopener">GitCode 镜像 <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>三个后端，三种代价</h2>
+        <ul>
+          <li><strong>src（默认）</strong>：手写解析器，Python 解释执行。零额外依赖，改一行就能跑。</li>
+          <li><strong>antlr</strong>：兼容旧语法的解析器，用于回归对照。</li>
+          <li><strong>llvm-typed</strong>：编译成原生机器码，不依赖 Python 运行时；runtime C 层内置 TLS、SHA512、PBKDF2、对象池等能力。</li>
+        </ul>
+        <h3>AI 也能写它</h3>
+        <p>配套的 AI Copilot 走的是「用户需求 → 通用模型生成 → 微调模型翻译为光明 → 后端兼容性检测」这条路，7B 以下的模型也能写出可运行的代码。仓库里有一份 1300 多行的 AI 编程指南，把高频错误和标准库函数名映射写死了——这是让 Agent 写代码不跑偏的关键。</p>
+      </div>
+      <div class="note">
+        <h3>明确的能力边界</h3>
+        <ul>
+          <li>LLVM 后端能编译出原生 EXE，但<strong>不支持依赖 Python 生态的项目</strong>（例如 <span class="code-inline">导入 asyncio</span> 会报模块未找到）。</li>
+          <li>标准库覆盖面仍在补，不是「Python 有什么它就有什么」。</li>
+          <li>语法在 v0.x 阶段仍可能调整；L0 核心字不会动，其余不承诺。</li>
+          <li>Windows 上需要 Python 3.10+；LLVM 后端另需 LLVM/Clang。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">相关</p>
+      <h2>看它怎么撑起一个真实的 Agent 系统</h2>
+      <p>lightharness 用光明 1:1 复刻了一个 Agent 框架——那是这门语言压力最大的一个用户。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/projects/lightharness.html">lightharness <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/projects.html">全部技术资产</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

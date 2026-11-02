@@ -1,0 +1,18 @@
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html"{{当前:projects}}>技术资产</a>
+      <a href="/start.html"{{当前:start}}>上手</a>
+      <a href="/solutions.html"{{当前:solutions}}>方案</a>
+      <a href="/case.html"{{当前:case}}>案例</a>
+      <a href="/about.html"{{当前:about}}>关于</a>
+      <a href="/contact.html"{{当前:contact}}>联系</a>
+      <a href="/ai/"{{当前:ai}}>AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>

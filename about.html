@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于我们 — {{公司.全称}} | quye.com</title>
+<meta name="description" content="{{公司.全称}}，位于山东济宁，专注 AI Agent 基础设施：多机协同任务总线、中文智能体框架、中文编程语言。一家很小的公司，做很底层的工具。">
+<link rel="canonical" href="https://quye.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="关于我们 — {{公司.全称}}">
+<meta property="og:description" content="一家很小的公司，做很底层的工具。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=about -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html" aria-current="page">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span>关于</p>
+      <h1>一家很小的公司，做很底层的工具</h1>
+      <p class="lead">{{公司.全称}}在山东济宁。我们不做应用商店里的产品，做的是让别人能做产品的那一层。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>我们在做什么</h2>
+        <p>四件事，按依赖顺序排：</p>
+        <ul>
+          <li><strong>一门语言</strong>——让中文母语者能直接表达程序，并且这门语言要撑得住真实工程，不是教学玩具。</li>
+          <li><strong>一个框架</strong>——把 Agent 的执行层写成可读、可改的代码，而不是一堆无法修改的抽象。</li>
+          <li><strong>一层记忆</strong>——让 Agent 记住客户、决策和偏好，而不是每次开工从零开始。</li>
+          <li><strong>一层总线</strong>——让多个 Agent 在多台机器上协同，不抢任务、不互相覆盖、挂了能回收。</li>
+        </ul>
+        <p>这四件事的共同点是：<strong>它们都不直接赚钱，但决定了上面能盖什么</strong>。选择做这一层，是因为我们相信接下来几年最稀缺的不是又一个 AI 应用，而是让普通人能自己搭出 AI 应用的那套地基。</p>
+
+        <h3>为什么是「极小」的规模</h3>
+        <p>因为我们想验证的东西，恰好需要小规模才能验证：一个人（或两三个人）用 Agent 工程化能力，能不能跑出过去需要十个人才能跑出的产出。如果我们自己先做不到，就没有资格把工具卖给别人。</p>
+        <p>所以我们的产品路线和我们的组织形态是同一件事：<strong>轻、可组合、不依赖大团队维护</strong>。</p>
+
+        <h3>我们怎么工作</h3>
+        <p>任务写在 Git 仓库里，代码在分支上，结果以结构化 JSON 回传，合并由人判断。这套流程先用在我们自己的项目上，跑顺了才敢对外讲。</p>
+
+        <h3>为什么叫「去也」</h3>
+        <p>「去也」是古文里的收尾词，意思是「这就走了」。我们喜欢它的干脆：<strong>活干完，转身就走</strong>——不占着你的时间，也不留一堆要你以后自己维护的东西。</p>
+        <p>域名 <span class="code-inline">quye.com</span> 就是它的拼音。有人第一次听会以为是「跑路了」，我们的回答是：交付完就走，正是我们想要的那种走。</p>
+      </div>
+
+      <div>
+        <dl class="spec">
+          <div><dt>公司名称</dt><dd>{{公司.全称}}</dd></div>
+          <div><dt>所在地</dt><dd>山东省济宁市</dd></div>
+          <div><dt>业务方向</dt><dd>AI Agent 基础设施与软件研发</dd></div>
+          <div><dt>团队规模</dt><dd>极小（一人至数人）</dd></div>
+          <div><dt>开源</dt><dd>github.com/skywalk163</dd></div>
+          <div><dt>主力站点</dt><dd>quye.com · ai.quye.com</dd></div>
+        </dl>
+
+        <div class="note" style="margin-top:22px">
+          <h3>可以怎么合作</h3>
+          <ul>
+            <li><strong>技术咨询</strong>：Agent 落地方案、多机协同架构、私有化部署选型。</li>
+            <li><strong>定制开发</strong>：按你的业务写插件、写工具、接内部系统。</li>
+            <li><strong>联合验证</strong>：你有真实场景，我们有工具，一起跑一个最小闭环。</li>
+          </ul>
+          <p style="margin-top:12px"><a href="/contact.html">联系方式 <span aria-hidden="true">→</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">原则</span>
+          <h2>四条不打算改的做法</h2>
+        </div>
+        <p class="sec-desc">写在这里，是为了让你在合作前就知道我们会怎么做事——包括我们会拒绝什么。</p>
+      </div>
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">01</span>
+          <div><h3>不把路线图说成已交付</h3><p>每个项目页都有一节「边界」，写明现在做不到什么。宁可少一个客户，不多一次失望。</p></div>
+        </div>
+        <div class="stack-item">
+          <span class="n">02</span>
+          <div><h3>不锁死你的数据</h3><p>交付的东西以源码和仓库形式给出，模型密钥是你自己的，任务记录在你自己控制的 Git 里。</p></div>
+        </div>
+        <div class="stack-item">
+          <span class="n">03</span>
+          <div><h3>不做「AI 全自动」的承诺</h3><p>现在的技术条件做不到无人值守的高质量交付。我们做的是把人的判断力放大，不是替代它。</p></div>
+        </div>
+        <div class="stack-item">
+          <span class="n">04</span>
+          <div><h3>能开源的就开源</h3><p>工具层的价值在于被使用，不在于被保护。真正的差异在场景理解和工程细节里。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">继续</p>
+      <h2>看看这些东西具体长什么样</h2>
+      <p>四个项目都有档案页，写清了机制、状态和边界。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/projects.html">技术资产 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/ai/">AI 平台</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

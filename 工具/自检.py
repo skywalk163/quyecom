@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""站点自检：构建期 / 上线前门禁。纯标准库，无依赖。
+
+分两段：
+  【源】config 完整性、片段接入、**不得硬编码公司信息**（这是"模块化"的保证）
+  【产物】死链、SEO、体积、位图、外链资源、sitemap、JSON-LD、残留占位
+
+用法：
+    python3 工具/构建.py && python3 工具/自检.py
+    python3 工具/自检.py --上线      # 上线前：备案号仍是示例值即失败
+退出码：0 通过；1 有阻断项。
+
+检查项：
+    01 源文件与 config.ini 必填项
+    02 源里不得硬编码 公司名/备案号/邮箱/所在地（必须走占位符）
+    03 源页面接入片段标记
+    04 产物存在且关键文件齐全
+    05 页面基础（lang / viewport / title / description / canonical / h1 / skip link）
+    06 站内死链
+    07 零外部请求
+    08 位图禁令
+    09 体积预算（单页 gzip / 单文件 / 首页首访）
+    10 sitemap 与页面数一致
+    11 结构化数据（JSON-LD）可解析
+    12 产物无残留 {{占位}}
+    13 上线检查（备案号示例值）+ 快照新鲜度
+"""
+from __future__ import annotations
+
+import configparser
+import gzip
+import json
+import re
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "出"
+
+阻断: list[str] = []
+提醒: list[str] = []
+
+位图后缀 = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".bmp", ".ico", ".tiff"}
+
+源必需 = [
+    "config.ini",
+    "工具/构建.py",
+    "工具/同步片段.py",
+    "工具/部署.py",
+    "模板/片段-头.html",
+    "模板/片段-头-ai.html",
+    "模板/片段-脚.html",
+    "模板/片段-脚-ai.html",
+    "数据/版本.json",
+    "deploy/nginx-quye.conf",
+    "deploy/quye-headers.conf",
+]
+产物必需 = [
+    "index.html",
+    "projects.html",
+    "projects/hive.html",
+    "projects/light.html",
+    "projects/lightharness.html",
+    "projects/lightmem.html",
+    "case.html",
+    "solutions.html",
+    "solutions/live.html",
+    "solutions/video.html",
+    "solutions/drama.html",
+    "solutions/dev.html",
+    "about.html",
+    "contact.html",
+    "404.html",
+    "ai/index.html",
+    "assets/site.css",
+    "assets/site.js",
+    "favicon.svg",
+    "robots.txt",
+    "sitemap.xml",
+    "ai/robots.txt",
+    "ai/sitemap.xml",
+]
+
+# 源里不该出现的硬编码：这些值都该来自 config.ini
+硬编码规则 = [
+    (re.compile(r"鲁ICP备[0-9]+号"), "备案号"),
+    (re.compile(r"hello@[a-z0-9.-]+"), "邮箱"),
+    (re.compile(r"济宁极快软件科技"), "公司全称"),
+    (re.compile(r"山东 · 济宁"), "所在地"),
+]
+
+
+def 读配置() -> configparser.ConfigParser:
+    配置 = configparser.ConfigParser(interpolation=None)
+    配置.read(ROOT / "config.ini", encoding="utf-8")
+    return 配置
+
+
+def 载入门禁() -> dict:
+    默认 = {"页面gzip上限KB": 16, "首页首访gzip上限KB": 20, "单文件上限KB": 40, "快照最长天数": 120}
+    文件 = ROOT / "数据" / "版本.json"
+    if not 文件.exists():
+        阻断.append("缺 数据/版本.json（门禁阈值与项目版本）")
+        return 默认
+    try:
+        限制 = dict(默认)
+        限制.update(json.loads(文件.read_text(encoding="utf-8")).get("门禁", {}))
+        return 限制
+    except json.JSONDecodeError as e:
+        阻断.append(f"数据/版本.json 不是合法 JSON：{e}")
+        return 默认
+
+
+def 源页面列表() -> list[Path]:
+    return sorted(
+        p for p in ROOT.rglob("*.html")
+        if not ({"出", "deploy", "模板"} & set(p.parts))
+    )
+
+
+def 产物页面列表() -> list[Path]:
+    return sorted(OUT.rglob("*.html")) if OUT.exists() else []
+
+
+def 解析链接(url: str, 当前文件: Path) -> Path | None:
+    url = url.strip()
+    if not url or url.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+        return None
+    if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", url) or url.startswith("//"):
+        return None
+    路径 = url.split("#")[0].split("?")[0]
+    if not 路径:
+        return None
+    基准 = OUT / 路径.lstrip("/") if 路径.startswith("/") else (当前文件.parent / 路径).resolve()
+    if 路径.endswith("/"):
+        return 基准 / "index.html"
+    if 基准.suffix:
+        return 基准
+    for 候选 in (基准, 基准.with_suffix(".html"), 基准 / "index.html"):
+        if 候选.exists():
+            return 候选
+    return 基准.with_suffix(".html")
+
+
+def gzip大小(路径: Path) -> int:
+    return len(gzip.compress(路径.read_bytes()))
+
+
+def 主(argv: list[str]) -> bool:
+    上线 = "--上线" in argv
+    限制 = 载入门禁()
+    配置 = 读配置()
+
+    # ---------- 01 源必需 ----------
+    缺源 = [f for f in 源必需 if not (ROOT / f).exists()]
+    if 缺源:
+        阻断.append(f"源文件缺失：{'、'.join(缺源)}")
+
+    缺键 = [
+        f"[{节}] {键}"
+        for 节, 键 in [("站点", "名称"), ("站点", "域名"), ("站点", "快照"), ("公司", "全称"),
+                       ("公司", "备案号"), ("联系", "邮箱")]
+        if not 配置.get(节, 键, fallback="").strip()
+    ]
+    if 缺键:
+        阻断.append(f"config.ini 缺少必填项：{'、'.join(缺键)}")
+
+    # ---------- 02 源不得硬编码 ----------
+    源页 = 源页面列表()
+    硬编码 = []
+    for 文件 in 源页:
+        相对 = 文件.relative_to(ROOT).as_posix()
+        文本 = 文件.read_text(encoding="utf-8")
+        for 模式, 名 in 硬编码规则:
+            命中 = 模式.search(文本)
+            if 命中:
+                硬编码.append(f"{相对} 写死了{名}（{命中.group(0)}）→ 改走 {{{{…}}}} 占位")
+    if 硬编码:
+        阻断.append("公司信息未模块化（应放 config.ini）：\n    " + "\n    ".join(硬编码[:10]))
+
+    # ---------- 03 片段接入 ----------
+    未接片段 = [
+        p.relative_to(ROOT).as_posix()
+        for p in 源页
+        if p.name != "404.html" and "<!-- 片段:头" not in p.read_text(encoding="utf-8")
+    ]
+    if 未接片段:
+        阻断.append(f"页面未接入片段模板：{'、'.join(未接片段)}")
+
+    # ---------- 04~12 产物 ----------
+    页 = 产物页面列表()
+    首访KB = 0.0
+    if not 页:
+        阻断.append("没有产物：先跑 python3 工具/构建.py")
+    else:
+        缺物 = [f for f in 产物必需 if not (OUT / f).exists()]
+        if 缺物:
+            阻断.append(f"产物缺失：{'、'.join(缺物)}")
+
+        基础问题 = []
+        for 文件 in 页:
+            相对 = 文件.relative_to(OUT).as_posix()
+            文本 = 文件.read_text(encoding="utf-8")
+            if 'lang="zh-CN"' not in 文本:
+                基础问题.append(f"{相对} 缺 lang")
+            if 'name="viewport"' not in 文本:
+                基础问题.append(f"{相对} 缺 viewport")
+            if not re.search(r"<title>[^<]{4,}</title>", 文本):
+                基础问题.append(f"{相对} title 缺失或过短")
+            描述 = re.search(r'<meta name="description" content="([^"]*)"', 文本)
+            if 相对 != "404.html" and (not 描述 or len(描述.group(1).strip()) < 20):
+                基础问题.append(f"{相对} meta description 缺失或过短")
+            if 相对 != "404.html":
+                期望主机 = "https://ai.quye.com/" if 相对.startswith("ai/") else "https://quye.com/"
+                规范 = re.search(r'<link rel="canonical" href="(https://[^"]+)"', 文本)
+                if not 规范:
+                    基础问题.append(f"{相对} 缺 canonical")
+                elif not 规范.group(1).startswith(期望主机):
+                    基础问题.append(f"{相对} canonical 主机应为 {期望主机}")
+            h1数 = len(re.findall(r"<h1[\s>]", 文本))
+            if h1数 != 1:
+                基础问题.append(f"{相对} h1 数量 {h1数}")
+            if 相对 != "404.html" and 'class="skip"' not in 文本:
+                基础问题.append(f"{相对} 缺 skip link")
+        if 基础问题:
+            阻断.append("页面基础问题：\n    " + "\n    ".join(基础问题[:12]))
+
+        死链, 外链资源, 链接数 = [], [], 0
+        for 文件 in 页:
+            相对 = 文件.relative_to(OUT).as_posix()
+            文本 = 文件.read_text(encoding="utf-8")
+            for _, 值 in re.findall(r'(href|src)=["\']([^"\']+)["\']', 文本):
+                目标 = 解析链接(值, 文件)
+                if 目标 is None:
+                    continue
+                链接数 += 1
+                if not 目标.exists():
+                    死链.append(f"{相对} -> {值}")
+            for 标签 in re.findall(r"<(?:script|img|iframe)\b[^>]*>", 文本):
+                for 值 in re.findall(r'src=["\'](https?://[^"\']+)["\']', 标签):
+                    外链资源.append(f"{相对} -> {值}")
+            for 标签 in re.findall(r"<link\b[^>]*>", 文本):
+                rel = re.search(r'rel=["\']([^"\']+)["\']', 标签)
+                if not rel or not re.search(r"stylesheet|preload|prefetch|dns-prefetch|manifest|icon", rel.group(1)):
+                    continue
+                for 值 in re.findall(r'href=["\'](https?://[^"\']+)["\']', 标签):
+                    外链资源.append(f"{相对} -> {值}")
+        if 死链:
+            阻断.append(f"站内死链 {len(死链)} 条：\n    " + "\n    ".join(死链[:15]))
+        if 外链资源:
+            阻断.append(f"出现外部资源请求 {len(外链资源)} 处：\n    " + "\n    ".join(外链资源[:8]))
+
+        位图 = [p.relative_to(OUT).as_posix() for p in OUT.rglob("*")
+                if p.is_file() and p.suffix.lower() in 位图后缀
+                # 豁免：公安联网备案徽标（法规要求在页脚展示官方图片，全站仅此一张）
+                and p.relative_to(OUT).as_posix() != "ghs.png"]
+        if 位图:
+            阻断.append(f"产物出现位图 {len(位图)} 个：{'、'.join(位图[:6])}")
+
+        体积问题 = []
+        最大页 = None
+        for 文件 in 页:
+            相对 = 文件.relative_to(OUT).as_posix()
+            kb = gzip大小(文件) / 1024
+            if 最大页 is None or kb > 最大页[1]:
+                最大页 = (相对, kb)
+            if kb > 限制["页面gzip上限KB"]:
+                体积问题.append(f"{相对} {kb:.1f}KB > {限制['页面gzip上限KB']}KB")
+        for 资源 in sorted((OUT / "assets").glob("*")):
+            if 资源.is_file() and 资源.stat().st_size / 1024 > 限制["单文件上限KB"]:
+                体积问题.append(f"assets/{资源.name} 超过 {限制['单文件上限KB']}KB")
+        首访KB = sum(gzip大小(OUT / f) for f in ["index.html", "assets/site.css", "assets/site.js"]) / 1024
+        if 首访KB > 限制["首页首访gzip上限KB"]:
+            体积问题.append(f"首页首访 {首访KB:.1f}KB > {限制['首页首访gzip上限KB']}KB")
+        if 体积问题:
+            阻断.append("体积超预算：\n    " + "\n    ".join(体积问题))
+
+        地图 = OUT / "sitemap.xml"
+        if 地图.exists():
+            收录 = re.findall(r"<loc>https://quye\.com([^<]*)</loc>", 地图.read_text(encoding="utf-8"))
+            应有 = [p for p in 页
+                    if p.relative_to(OUT).as_posix() != "404.html"
+                    and not p.relative_to(OUT).as_posix().startswith("ai/")]
+            if len(收录) != len(应有):
+                阻断.append(f"sitemap 收录 {len(收录)} 条，实际页面 {len(应有)} 个")
+        ai地图 = OUT / "ai" / "sitemap.xml"
+        if ai地图.exists() and "<loc>https://ai.quye.com/</loc>" not in ai地图.read_text(encoding="utf-8"):
+            阻断.append("ai/sitemap.xml 未收录 ai.quye.com 首页")
+
+        坏数据 = []
+        for 文件 in 页:
+            相对 = 文件.relative_to(OUT).as_posix()
+            文本 = 文件.read_text(encoding="utf-8")
+            for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', 文本, re.S):
+                try:
+                    json.loads(m.group(1))
+                except json.JSONDecodeError as e:
+                    坏数据.append(f"{相对}：{e}")
+        if 坏数据:
+            阻断.append("结构化数据无法解析：\n    " + "\n    ".join(坏数据))
+
+        残留 = []
+        for 文件 in 页:
+            剩 = re.findall(r"\{\{[^{}]+\}\}", 文件.read_text(encoding="utf-8"))
+            if 剩:
+                残留.append(f"{文件.relative_to(OUT).as_posix()}：{'、'.join(sorted(set(剩))[:4])}")
+        if 残留:
+            阻断.append("产物仍有未替换占位（先跑 工具/构建.py）：\n    " + "\n    ".join(残留[:8]))
+
+    # ---------- 13 上线检查 + 快照 ----------
+    快照 = 配置.get("站点", "快照", fallback="").strip()
+    备案号 = 配置.get("公司", "备案号", fallback="").strip()
+    if "XXXX" in 备案号:
+        (阻断 if 上线 else 提醒).append(f"上线前必须替换：备案号仍是示例值（{备案号}）")
+
+    if 快照:
+        try:
+            天数 = (date.today() - datetime.strptime(快照, "%Y-%m-%d").date()).days
+            if 天数 > 限制["快照最长天数"]:
+                提醒.append(f"内容快照 {快照} 已 {天数} 天未复核（上限 {限制['快照最长天数']} 天）")
+        except ValueError:
+            提醒.append(f"快照日期无法解析：{快照!r}")
+
+    # ---------- 输出 ----------
+    print(f"[quyecom 自检] 源 {len(源页)} 页 · 产物 {len(页)} 页 · 首页首访 {首访KB:.1f}KB(gzip)")
+    print(f"  站点 {配置.get('站点','名称',fallback='?')} / {配置.get('站点','域名',fallback='?')}"
+          f" · 备案号 {备案号 or '?'} · 快照 {快照 or '未标注'}")
+
+    for x in 提醒:
+        print(f"  ! {x}")
+    if 阻断:
+        for x in 阻断:
+            print(f"  ✗ {x}")
+        print(f"自检未通过：{len(阻断)} 项阻断")
+        return False
+    print("自检通过")
+    return True
+
+
+if __name__ == "__main__":
+    sys.exit(0 if 主(sys.argv[1:]) else 1)

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人短视频方案：卡住的从来不是剪辑 | quye.com</title>
+<meta name="description" content="单人做短视频，真正的瓶颈是选题枯竭、素材找不到、多平台改写和复盘凭感觉。方案核心是一个能查的选题与素材库，加一条夜里的批处理流水线，而不是又一个生成器。">
+<link rel="canonical" href="https://quye.com/solutions/video.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一人短视频方案：卡住的从来不是剪辑">
+<meta property="og:description" content="选题、素材、改写、复盘——把重复的部分交出去，把表达留给自己。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=solutions -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html" aria-current="page">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/solutions.html">方案</a><span>/</span>一人短视频</p>
+      <h1>一个人做短视频，卡住的从来不是剪辑</h1>
+      <p class="lead">剪辑软件早就够用了。真正让你停更的是三件事：<strong>今天拍什么</strong>、<strong>上次那个素材在哪</strong>、<strong>这条到底为什么没起来</strong>。它们都是记忆问题，不是工具问题。</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><span class="fact-num">40%</span><span class="fact-label">时间花在「拍什么」上</span></div>
+      <div class="fact"><span class="fact-num">1 个库</span><span class="fact-label">替代五个收藏夹</span></div>
+      <div class="fact"><span class="fact-num">3 个平台</span><span class="fact-label">一次改写，各发一遍</span></div>
+      <div class="fact"><span class="fact-num">0 元</span><span class="fact-label">软件成本（全开源）</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">01 / 你的一天</span>
+          <h2>六小时里，四小时在找东西</h2>
+        </div>
+        <p class="sec-desc">拍一条三分钟的视频，后面跟着六小时。这六小时里真正需要你的是「讲什么」和「怎么讲」，其余都是搬运。</p>
+      </div>
+
+      <div class="stack">
+        <div class="stack-item"><span class="n">09:00</span><div><h3>刷两小时找选题</h3><p>看同行、看热搜、翻自己的备忘录。最后选了三个，其中两个你上月就想拍过，忘了为什么放弃。</p></div></div>
+        <div class="stack-item"><span class="n">11:00</span><div><h3>写脚本</h3><p>开头三秒怎么写、结尾怎么收。这部分是你的表达，机器只能给结构。</p></div></div>
+        <div class="stack-item"><span class="n">14:00</span><div><h3>拍</h3><p>找光、摆机位、重来七遍。体力活，但也是你的脸。</p></div></div>
+        <div class="stack-item"><span class="n">16:00</span><div><h3>剪</h3><p>两小时剪完，一小时在找素材：那个数据图在哪、上次那段空镜存哪了。</p></div></div>
+        <div class="stack-item"><span class="n">19:00</span><div><h3>发布与改写</h3><p>同一件事，三个平台三套文案、三个封面、三种时长。你复制粘贴，然后挨个改到不像复制粘贴。</p></div></div>
+        <div class="stack-item"><span class="n">21:00</span><div><h3>复盘</h3><p>看完播率、看评论，得出一个模糊结论：「好像大家不喜欢太长的。」下周还是靠感觉。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">02 / 分工</span>
+          <h2>把搬运交出去，把表达留下</h2>
+        </div>
+        <p class="sec-desc">一条硬标准：<strong>凡是「你自己会觉得重复」的部分，就该交出去</strong>。你觉得不重复的（选题的直觉、开头的语气、镜头前的状态），机器一碰就会变得像别人。</p>
+      </div>
+
+      <table class="table">
+        <caption>DIVISION / 谁干什么</caption>
+        <thead>
+          <tr><th scope="col">环节</th><th scope="col">机器做什么</th><th scope="col">你做什么</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>选题库</td>
+            <td>把你看过的爆款、自己的评论、客户的提问，按主题与「为什么值得拍」存进记忆；每周出一份候选清单，标注哪些是你拍过的、哪些重复</td>
+            <td>从清单里挑三个，加一句你自己的角度</td>
+          </tr>
+          <tr>
+            <td>素材归档</td>
+            <td>转写每一条成片与废片，按「说过的话」建索引；下次要找某句观点，一句话就能定位到第几条第几分</td>
+            <td>该删的删，标注能公开的与不能公开的</td>
+          </tr>
+          <tr>
+            <td>脚本结构</td>
+            <td>给结构模板：三秒钩子、一个反常识、一个具体例子、一句收尾；再按你的历史稿子模仿语气</td>
+            <td>写开头与结尾，改掉所有「AI 腔」</td>
+          </tr>
+          <tr>
+            <td>多平台改写</td>
+            <td>一次输入，出三版文案与封面标题（长短、语气、话题标签各不相同），并检查平台敏感词</td>
+            <td>选封面、定发布时间</td>
+          </tr>
+          <tr>
+            <td>批量处理</td>
+            <td>夜间跑：转写、切片、生成字幕、导出竖版；早上给你一份清单</td>
+            <td>抽检两条，其余直接发</td>
+          </tr>
+          <tr>
+            <td>复盘</td>
+            <td>把每条的数据与它的结构、时长、开头类型对齐，找出「你这类账号真正有效的那个变量」</td>
+            <td>判断哪个结论值得信，别被单条爆款带偏</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:22px;font-size:14px;color:var(--ink-3);max-width:54em">注意最后一行：机器给你相关性，不给你因果。一条视频爆了有很多原因，把「因为用了某个开头」当成规律，是最常见的自欺。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">03 / 之后</span>
+          <h2>从「每天找选题」到「每周挑一次」</h2>
+        </div>
+        <p class="sec-desc">省下来的不是剪辑时间，是决策时间——那才是让人疲惫的部分。</p>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col is-bad">
+          <h3>现在</h3>
+          <div class="bubble"><span class="who">每天 9:00</span>刷两小时，还是不知道拍什么；拍过的东西又拍一遍。</div>
+          <div class="bubble"><span class="who">16:00</span>为了一个数据截图翻遍三个硬盘。</div>
+          <div class="bubble me"><span class="who">21:00</span>「好像太长了」——然后下一条还是这么长。</div>
+        </div>
+        <div class="compare-col">
+          <h3>一周后</h3>
+          <div class="bubble"><span class="who">周一</span>拿到 12 条候选，其中 3 条标着「你三个月前想过、没拍」，你直接挑。</div>
+          <div class="bubble"><span class="who">16:00</span>搜「退货率」，直接跳到第 12 条 03:20。</div>
+          <div class="bubble me"><span class="who">21:00</span>数据显示：你所有破万播放的视频，第二句都是具体数字。这条规律你以前没发现。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="idx">04 / 边界</span>
+        <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:14px">四条不能碰的线</h2>
+        <p style="color:var(--ink-2);font-size:15px;max-width:32em">短视频这一行，「效率工具」和「封号工具」往往只差一步。我们把界线画清楚。</p>
+      </div>
+      <div class="note">
+        <h3>写在这里，省得你问</h3>
+        <ul>
+          <li><strong>不做批量搬运与洗稿。</strong>别人的素材换个 BGM 再发，是侵权不是创作。</li>
+          <li><strong>不替你规避 AI 内容标识。</strong>该标就标——按平台与监管要求来，我们不提供「去 AI 味」的对抗手段。</li>
+          <li><strong>不做「一键起号矩阵」。</strong>同一套内容铺十个号，短期有量，长期全是死号。</li>
+          <li><strong>不承诺爆款。</strong>任何人告诉你他有爆款公式，他要卖的是课，不是你的增长。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap-narrow">
+      <span class="idx">常问</span>
+      <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:22px">做号的人最担心的四件事</h2>
+
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">Q1</span>
+          <div>
+            <h3>AI 写的脚本，会不会一眼就被看出来？</h3>
+            <p>会。AI 的毛病很固定：爱用排比、爱总结、爱说「不是…而是…」、结尾一定要升华。所以我们的用法是<strong>只让它给结构，不让它写句子</strong>——它告诉你「这里需要一个反例」，例子你自己举。判断标准还是那条：能不能用你平时说话的方式念出来。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q2</span>
+          <div>
+            <h3>一天到底能出几条？</h3>
+            <p>质量不变的前提下，一个人从「一天一条」到「一天两三条」是现实的，靠的是把转写、字幕、竖版导出这些夜里跑掉。<strong>但一天十条一定是垃圾</strong>——那不是产能提升，是把账号做废。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q3</span>
+          <div>
+            <h3>用工具批量生产，会不会被限流？</h3>
+            <p>限流通常不是因为「用了工具」，是因为「内容同质」。同一套模板天天发、同一段素材反复用、标题全是套路——人也能做出这种内容，一样被限。工具只是把这件事做得更快，所以更需要你自己守底线。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q4</span>
+          <div>
+            <h3>我根本没有素材库，从哪开始？</h3>
+            <p>从<strong>你自己的评论区</strong>开始。那是最真实的选题库：观众的疑问、反驳、追问，每一条都能变成一条视频。先把它导出、存进记忆、按主题归类，一周后你就会发现「没东西可拍」是个假问题。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>这周就能开始</h2>
+        <p>不要一上来就搭全套。先做一件事：把选题从「每天刷」变成「每周挑」。</p>
+        <pre class="code"><span class="c"># 1. 装记忆（本机，一条命令）</span>
+git clone https://github.com/skywalk163/lightmem.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/lightmem.git</span>
+cd lightmem &amp;&amp; sh integrations/quickstart/install.sh
+
+<span class="c"># 2. 把过去 30 天的评论区导出，让它按主题归类</span>
+<span class="c">#    「这些都是观众问过我的问题，按可拍性排序」</span>
+
+<span class="c"># 3. 装上任务队列，把转写与竖版导出排到夜里</span>
+git clone https://github.com/skywalk163/hive.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/hive.git</span>
+cd hive &amp;&amp; python3 hive.py --dir . init</pre>
+        <p style="margin-top:16px">第二步是整套方案的支点。评论区里有你没意识到的需求，而且它是免费的、独家的、别人抄不走的。</p>
+      </div>
+      <div>
+        <div class="note">
+          <h3>这套方案不适合谁</h3>
+          <ul>
+            <li>想靠工具「日更十条」冲量的人——我们不帮这个。</li>
+            <li>不愿意自己出镜、想全交给数字人的——见边界第二条。</li>
+            <li>还没跑通「有人愿意看」这一关的——先解决内容，再谈效率。</li>
+          </ul>
+        </div>
+        <p style="margin-top:22px"><a class="btn" href="mailto:{{联系.邮箱}}">说说你的账号类型 <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p style="margin-top:14px"><a class="btn btn-ghost" href="/solutions/live.html">看直播方案</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">从单条到连载</p>
+      <h2>如果开始做短剧，规则就完全不一样了。</h2>
+      <p>短视频赌单条，输了换一条；短剧赌连续，一个设定崩了前面全废。那套账在下一页。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/solutions/drama.html">一人短剧工作室 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/solutions/dev.html">一人软件开发</a>
+        <a class="btn btn-ghost" href="/solutions/live.html">一人直播</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

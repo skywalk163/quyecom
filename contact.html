@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系方式 — {{公司.全称}} | quye.com</title>
+<meta name="description" content="联系{{公司.全称}}：AI Agent 落地咨询、定制开发、联合验证。邮箱 {{联系.邮箱}}，GitHub 直接开 issue。">
+<link rel="canonical" href="https://quye.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="联系方式 — {{公司.全称}}">
+<meta property="og:description" content="邮件或 GitHub issue，不需要表单也能找到我们。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=contact -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html" aria-current="page">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span>联系</p>
+      <h1>写信给我们，或者直接开一个 issue</h1>
+      <p class="lead">没有在线客服，没有表单漏斗。一封写清楚来意的邮件，比十个「在吗」有用。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>邮件</h2>
+        <p style="font-size:clamp(20px,2.6vw,26px);font-weight:600;letter-spacing:-.01em;margin-bottom:10px">
+          <a href="mailto:{{联系.邮箱}}">{{联系.邮箱}}</a>
+        </p>
+        <p>技术问题建议直接开 GitHub issue，比邮件快，也方便别人搜到答案：</p>
+        <ul>
+          <li><a href="https://github.com/skywalk163/hive/issues" rel="noopener">hive / issues</a></li>
+          <li><a href="https://github.com/skywalk163/light/issues" rel="noopener">light / issues</a></li>
+          <li><a href="https://github.com/skywalk163/lightharness/issues" rel="noopener">lightharness / issues</a></li>
+          <li><a href="https://github.com/skywalk163/lightmem/issues" rel="noopener">lightmem / issues</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem/issues" rel="noopener">镜像</a></span></li>
+        </ul>
+
+        <h3>写信时请带上</h3>
+        <ul>
+          <li>你是谁、在做什么业务、现在卡在哪一步。</li>
+          <li>你手上有什么（机器数量、是否已有模型 API、数据在哪）。</li>
+          <li>你希望多久看到第一个结果。</li>
+        </ul>
+        <p>三五行就够，不需要写得像需求文档。我们会回一封同样短的信，说清楚能做、不能做、以及大概要多久。</p>
+      </div>
+
+      <div>
+        <dl class="spec">
+          <div><dt>公司</dt><dd>{{公司.全称}}</dd></div>
+          <div><dt>所在地</dt><dd>山东省济宁市</dd></div>
+          <div><dt>邮箱</dt><dd>{{联系.邮箱}}</dd></div>
+          <div><dt>GitHub</dt><dd>github.com/skywalk163</dd></div>
+        </dl>
+
+        <div class="note" style="margin-top:22px">
+          <h3>适合找我们的</h3>
+          <ul>
+            <li>想在自己的服务器上跑 Agent，不想把数据交给第三方 SaaS。</li>
+            <li>有真实业务场景，需要一个能被自己团队改的 AI 工具。</li>
+            <li>想用多台机器分担任务，但不想上 Kubernetes。</li>
+          </ul>
+        </div>
+
+        <div class="note" style="margin-top:16px">
+          <h3>不太适合的</h3>
+          <ul>
+            <li>需要「一键生成 App」的成品工具。</li>
+            <li>要求承诺 7×24 值守与 SLA 的项目——我们规模不够。</li>
+            <li>纯流量型站点建设（可以聊，但这不是我们的主线）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">先看看再决定</p>
+      <h2>不用联系也能开始</h2>
+      <p>三个仓库都是公开的，克隆下来跑一遍比邮件来回快得多。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/ai/">从 ai.quye.com 开始 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/projects.html">技术资产</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

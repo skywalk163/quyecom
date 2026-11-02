@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人直播方案：把播后的三小时压到四十分钟 | quye.com</title>
+<meta name="description" content="单人直播的六个环节里，四个可以交给 Agent：选品核算、话术初稿与违禁词自检、下播复盘、切片候选。播中的事我们明确不做。附四条边界与四问答。">
+<link rel="canonical" href="https://quye.com/solutions/live.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一人直播方案：把播后的三小时压到四十分钟">
+<meta property="og:description" content="选品、话术、复盘、切片可以交出去；播中的实时接管，我们不做。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=solutions -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html" aria-current="page">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/solutions.html">方案</a><span>/</span>一人直播</p>
+      <h1>一个人播四小时，真正的活在三小时之外</h1>
+      <p class="lead">直播本身是体力活，你早就熟练了。压垮人的是开播前的选品与话术、下播后的复盘与切片——它们不产生新价值，却必须做，而且每天都要重来一遍。</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><span class="fact-num">4 / 6</span><span class="fact-label">环节可以交出去</span></div>
+      <div class="fact"><span class="fact-num">40 分</span><span class="fact-label">播后处理的目标时长</span></div>
+      <div class="fact"><span class="fact-num">0 元</span><span class="fact-label">软件成本（全开源）</span></div>
+      <div class="fact"><span class="fact-num">1 台</span><span class="fact-label">机器就够，不必上云</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">01 / 你的一天</span>
+          <h2>时间不是被直播吃掉的</h2>
+        </div>
+        <p class="sec-desc">下面是一份典型的单人直播日程。播四小时，前后加起来六小时——而且这六小时里，几乎没有一件是需要你的判断力在场的。</p>
+      </div>
+
+      <div class="stack">
+        <div class="stack-item"><span class="n">09:00</span><div><h3>看数据、算退货</h3><p>昨天卖了什么、退了什么、哪个品亏在运费上。数据在三个后台，靠手抄。</p></div></div>
+        <div class="stack-item"><span class="n">10:30</span><div><h3>选品与对价</h3><p>供应商发来一堆新款，你得一个个算毛利、比价、判断能不能播。凭感觉砍掉一半。</p></div></div>
+        <div class="stack-item"><span class="n">13:00</span><div><h3>写今晚的话术</h3><p>二十个品，每个品的卖点、异议、逼单话术。多数时候是把上周的复制过来改几个字。</p></div></div>
+        <div class="stack-item"><span class="n">19:00</span><div><h3>开播</h3><p>这部分是你的核心价值，也是唯一必须你亲自在场的事。</p></div></div>
+        <div class="stack-item"><span class="n">23:00</span><div><h3>下播：回私信、确认发货</h3><p>几十条私信里有真实的客户偏好，但它们只在你的聊天记录里，明天就翻不到了。</p></div></div>
+        <div class="stack-item"><span class="n">23:40</span><div><h3>剪切片</h3><p>从四小时录像里找高光，切八条，配标题。常常剪到凌晨一点，第二天还是发不完。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">02 / 分工</span>
+          <h2>六个环节，四个交给机器</h2>
+        </div>
+        <p class="sec-desc">判断标准只有一条：这件事做完的「对错」，能不能用一句话说清。能说清，机器就能干；说不清，就还得你来。</p>
+      </div>
+
+      <table class="table">
+        <caption>DIVISION / 谁干什么</caption>
+        <thead>
+          <tr><th scope="col">环节</th><th scope="col">机器做什么</th><th scope="col">你做什么</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>选品核算</td>
+            <td>按你写的三条规则（毛利底线、退货率上限、哪些品不碰）跑一遍候选清单，把越线的标红，并给出「为什么不能播」</td>
+            <td>在剩下的里面挑今晚的 20 个</td>
+          </tr>
+          <tr>
+            <td>话术初稿</td>
+            <td>从记忆里取这个品的历史话术、客户异议、上次翻车的点，生成初稿，并做一遍违禁词自检</td>
+            <td>改三处：开场、逼单、最难回答的那个异议</td>
+          </tr>
+          <tr>
+            <td>直播中</td>
+            <td><strong>不做</strong>（原因见下节）</td>
+            <td>你自己播，这部分谁也替不了</td>
+          </tr>
+          <tr>
+            <td>下播复盘</td>
+            <td>对齐当晚话术版本与在线人数曲线，输出「哪一分钟开始掉人、当时在讲什么」</td>
+            <td>看五分钟结论，记住一个教训</td>
+          </tr>
+          <tr>
+            <td>切片候选</td>
+            <td>按转写文本切 8–12 条候选，每条配三版标题，标出「有争议/有情绪/有干货」</td>
+            <td>挑两条，改一句开头</td>
+          </tr>
+          <tr>
+            <td>客户沉淀</td>
+            <td>把私信与评论里的偏好写进记忆（团队可见），下次开播前自动带入</td>
+            <td>确认哪些信息不该存（手机号、地址）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">03 / 之后</span>
+          <h2>一周之后，差别在哪</h2>
+        </div>
+        <p class="sec-desc">不是「AI 帮你播」，是「你不用再做那四件重复的事」。</p>
+      </div>
+
+      <div class="compare">
+        <div class="compare-col is-bad">
+          <h3>现在</h3>
+          <div class="bubble"><span class="who">23:40</span>从四小时录像里手动找高光，剪到凌晨一点。</div>
+          <div class="bubble"><span class="who">第二天</span>客户再问一次，你还是不记得他上次介意的是运费还是发货慢。</div>
+          <div class="bubble me"><span class="who">每周</span>话术从上周复制过来改几个字，越改越像模板。</div>
+        </div>
+        <div class="compare-col">
+          <h3>一周后</h3>
+          <div class="bubble"><span class="who">23:20</span>切片候选和标题已经在了，你只挑两条。</div>
+          <div class="bubble"><span class="who">开播前</span>话术开头自动带着「这位客户上次因发货慢退过单」。</div>
+          <div class="bubble me"><span class="who">每周</span>复盘表告诉你：连续三天在同一个品上讲太久，观众在第三分钟就走。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div>
+        <span class="idx">04 / 边界</span>
+        <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:14px">我们不做的四件事</h2>
+        <p style="color:var(--ink-2);font-size:15px;max-width:32em">这四条不是能力不足，是主动放弃——它们要么会砸你的号，要么会砸你的信任。</p>
+      </div>
+      <div class="note">
+        <h3>写在这里，省得你问</h3>
+        <ul>
+          <li><strong>不做实时提词与实时接管。</strong>语音转写到提醒有 2–5 秒延迟，而你说话的节奏比这快。误判一次就是直播事故。我们只做播前与播后。</li>
+          <li><strong>不做数字人冒充真人。</strong>平台规则与消费者权益双重红线，给钱也不做。</li>
+          <li><strong>不做刷单、刷互动、养号。</strong>短期数据好看，长期账号和口碑一起没。</li>
+          <li><strong>切片涉及肖像与音乐授权。</strong>我们只做技术上的切，权利你自己确认——别让一段 BGM 把整场利润赔进去。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap wrap-narrow">
+      <span class="idx">常问</span>
+      <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:22px">做直播的人问得最多的四件事</h2>
+
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">Q1</span>
+          <div>
+            <h3>AI 写的话术，会不会一听就是 AI？</h3>
+            <p>会——如果你只丢一句「帮我写个卖点」。所以我们要求先把你自己讲得最好的三段录进记忆，当作风格样本；生成的初稿只负责结构（痛点—卖点—异议—逼单），你改三处。判断标准很土：<strong>能不能用你自己的口气念出来</strong>。念不顺就重写，别硬播。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q2</span>
+          <div>
+            <h3>我没有历史数据，第一次从哪儿开始？</h3>
+            <p>从<strong>选品核算</strong>开始。它不需要任何历史，只要你写下三条规则：毛利底线多少、退货率超过多少不碰、哪几类品坚决不播。这三条一写，机器就能替你砍掉一半候选，而且砍得比你稳定——你不会因为供应商催就心软。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q3</span>
+          <div>
+            <h3>直播中能不能让 AI 提醒我违禁词？</h3>
+            <p>技术上能做，建议不做。延迟 2–5 秒的提醒，在你语速下等于马后炮；更糟的是它会让你分心去等提示。稳妥做法是开播前把整份话术过一遍违禁词，把风险挡在上播之前。真正的兜底永远是你自己的嘴。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">Q4</span>
+          <div>
+            <h3>这些数据最后存在哪？</h3>
+            <p>存在你自己机器上的记忆服务里，按租户隔离。它不经过我们的服务器，也不会进任何训练集。你可以随时导出、随时删——客户信息属于你，也属于你的客户。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>今晚就能做的三步</h2>
+        <p>不需要重构你的流程。先把最烦的那一段接上，跑一周再说。</p>
+        <pre class="code"><span class="c"># 1. 装记忆（一条命令，默认本机 SQLite 档）</span>
+git clone https://github.com/skywalk163/lightmem.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/lightmem.git</span>
+cd lightmem &amp;&amp; sh integrations/quickstart/install.sh
+
+<span class="c"># 2. 写下三条选品规则，让 Agent 跑一遍昨天的候选</span>
+<span class="c">#    （自然语言即可，例如：毛利低于 18% 不播；退货率 &gt; 12% 不播；食品类暂不接）</span>
+
+<span class="c"># 3. 下播后把转写文本丢给它：出切片候选 + 掉人时间点</span></pre>
+        <p style="margin-top:16px">第一周只做这三件。跑顺了，再加快任务队列把剪辑批处理也放到夜里——那是第二步，不是第一步。</p>
+      </div>
+      <div>
+        <div class="note">
+          <h3>你需要准备的</h3>
+          <ul>
+            <li>一台能跑 Go 与 Python 的电脑（旧笔记本也行）。</li>
+            <li>一个你自己的模型 API Key（或用本地模型）。</li>
+            <li>一小时安静时间，用来写那三条规则。</li>
+          </ul>
+        </div>
+        <div class="note" style="margin-top:16px">
+          <h3>不需要准备的</h3>
+          <ul>
+            <li>不需要服务器、数据库、Docker。</li>
+            <li>不需要把客户资料上传给任何平台。</li>
+            <li>不需要先学会编程。</li>
+          </ul>
+        </div>
+        <p style="margin-top:22px"><a class="btn" href="mailto:{{联系.邮箱}}">聊聊你的品和规则 <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">还有两种场景</p>
+      <h2>做短视频，或者一个人写软件？</h2>
+      <p>三种方案共用同一套底座，区别只在先做哪一件。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/solutions/video.html">一人短视频 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/solutions/dev.html">一人软件开发</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

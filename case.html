@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实践案例：十天，一百张任务卡，八个 AI 改同一个仓库 | quye.com</title>
+<meta name="description" content="我们自己的开发日志：2026-10-23 起，三个仓库、三台机器、十一个 agent 身份跑在 hive 任务队列上。100 张任务卡、94 份结构化结果、131 条验收命令全部通过，20 分钟浸泡 240 张卡 0 失败、32 次杀进程自动恢复。">
+<link rel="canonical" href="https://quye.com/case.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="十天，一百张任务卡，八个 AI 改同一个仓库">
+<meta property="og:description" content="多 Agent 协同的真实开发日志：数据可逐条核对，代价也一并写出。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "十天，一百张任务卡，八个 AI 改同一个仓库",
+  "description": "一个人用 hive 任务总线调度多个 AI Agent 完成三个仓库开发的实践记录。",
+  "datePublished": "2026-11-01",
+  "author": { "@type": "Organization", "name": "{{公司.全称}}" },
+  "publisher": { "@type": "Organization", "name": "{{公司.全称}}" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=case -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html" aria-current="page">案例</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span>实践案例</p>
+      <h1>十天，一百张任务卡，八个 AI 改同一个仓库</h1>
+      <p class="lead">这不是我们写给客户看的方案，是我们自己的开发日志。2026-10-23 到 11-01，三个仓库、三台机器、十一个 agent 身份，全部跑在 hive 的同一张任务队列上。下面每个数字都来自仓库里的 <span class="code-inline">tasks/</span> 与 <span class="code-inline">results/</span>，可以逐条核对。</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap facts-grid">
+      <div class="fact"><span class="fact-num">100</span><span class="fact-label">张任务卡（98 张已关闭）</span></div>
+      <div class="fact"><span class="fact-num">94</span><span class="fact-label">份结构化结果</span></div>
+      <div class="fact"><span class="fact-num">131</span><span class="fact-label">条验收命令，全部通过</span></div>
+      <div class="fact"><span class="fact-num">13.6</span><span class="fact-label">分钟 · 单卡耗时中位数</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>起点：一个人被拆成六个人用</h2>
+        <p>我们自己就是那个「一人公司」：一个人维护三个仓库（hive、light、lightharness），手上能用的机器是三台——一台 FreeBSD 主机、两台 Windows 虚拟机，另有一台只跑 Gitea 的服务器当任务总线。</p>
+        <p>改造之前，流程是这样的：<strong>一个 AI 列任务，人肉复制粘贴到每台机器</strong>。能跑，但有四个漏点，全都真实发生过：</p>
+        <ul>
+          <li><strong>分发靠手</strong>：复制、确认对方收到、跟踪谁在做，全靠人脑记。</li>
+          <li><strong>状态在聊天里</strong>：任务做到哪、失败没有、改了哪些文件，聊天一滚就没了。</li>
+          <li><strong>冲突靠自觉</strong>：多个 agent 改同一份 checkout，最后合并靠人肉比对。</li>
+          <li><strong>平台能力没分工</strong>：Windows 上没有 CLI agent，只能做验收；写代码必须留给 FreeBSD。</li>
+        </ul>
+        <p>所以我们把任务从聊天窗口里搬出来，搬进 Git。</p>
+      </div>
+
+      <div>
+        <blockquote class="pull">
+          不再把任务发在聊天窗口里。任务改成仓库里的「任务卡」，代码走分支，结果走 JSON。聊天只用来做决策和评审。
+          <cite>—— 2026-10-22 写下的方案第一句</cite>
+        </blockquote>
+        <div class="note" style="margin-top:22px">
+          <h3>为什么是 Git，不是数据库</h3>
+          <p>一人公司的运维预算等于零。多一个数据库，就多一个要备份、要升级、会挂掉、挂了没人修的东西。Git 远程仓本来就在，它已经解决了持久化、版本、权限和冲突——只是没人拿它当队列用过。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">01 / 机制</span>
+          <h2>四条机制，四次事故</h2>
+        </div>
+        <p class="sec-desc">不是设计模式推演出来的，是被踩过之后补上的。左边是机制，右边是它挡住的东西。</p>
+      </div>
+
+      <table class="table">
+        <caption>MECHANISM / 任务卡协议</caption>
+        <thead>
+          <tr><th scope="col">机制</th><th scope="col">怎么实现</th><th scope="col">它挡住的事故</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>任务卡</td>
+            <td>仓库里一个 Markdown 文件，带 frontmatter：仓库、分支基点、验收命令、可改路径、依赖、重试上限</td>
+            <td>任务只存在于对话里，人一换窗口就丢</td>
+          </tr>
+          <tr>
+            <td>原子领取</td>
+            <td>领卡 = 往 <span class="code-inline">claim/&lt;id&gt;</span> 分支 push 一个租约文件，成功即领到</td>
+            <td>两个 agent 抢同一张卡，做重复功</td>
+          </tr>
+          <tr>
+            <td>独立 worktree</td>
+            <td>每张卡一个 <span class="code-inline">task/&lt;id&gt;</span> 分支、一个独立工作目录</td>
+            <td>并行改动互相覆盖，合并时靠人肉比对</td>
+          </tr>
+          <tr>
+            <td>租约 + fencing + 重试上限</td>
+            <td>租约到期自动回收；fencing token 挡掉「过期的人还在写」；重试耗尽转 blocked，不再无限重派</td>
+            <td>机器被杀之后，任务永远卡在「进行中」</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:22px;font-size:14px;color:var(--ink-3);max-width:54em">第四条是实战里补的：纯 Git 模型一开始没有租约状态，一台虚拟机关机，它名下的卡就再没人敢动。补完之后才有「杀进程 → 回收 → 重派 → 依旧只产出一份结果」这个闭环。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">02 / 数据</span>
+          <h2>十天里，到底是谁在干活</h2>
+        </div>
+        <p class="sec-desc">八种 AI 客户端，在同一张队列上领卡。同一个客户端在不同机器上各注册一个身份，所以身份数（11）比客户端数（8）多。</p>
+      </div>
+
+      <table class="table">
+        <caption>AGENTS / 按交付卡数排序</caption>
+        <thead>
+          <tr><th scope="col">工具</th><th scope="col">身份</th><th scope="col">交付</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>WorkBuddy</td><td class="mono">workbuddy（FreeBSD）</td><td class="mono">36 张</td></tr>
+          <tr><td>DeepSeek Harness</td><td class="mono">fb88-dsh</td><td class="mono">16 张</td></tr>
+          <tr><td>WorkBuddy</td><td class="mono">workbuddyai-win</td><td class="mono">14 张</td></tr>
+          <tr><td>小浣熊</td><td class="mono">raccoon-win / raccoon</td><td class="mono">9 张</td></tr>
+          <tr><td>豆包</td><td class="mono">doubao-win</td><td class="mono">6 张</td></tr>
+          <tr><td>DeepSeek</td><td class="mono">deepseek-win</td><td class="mono">5 张</td></tr>
+          <tr><td>CodeArts</td><td class="mono">codearts-win</td><td class="mono">4 张</td></tr>
+          <tr><td>DuMate</td><td class="mono">dumate-win</td><td class="mono">2 张</td></tr>
+          <tr><td>Trae</td><td class="mono">trae-win</td><td class="mono">1 张</td></tr>
+          <tr><td>人工验收腿</td><td class="mono">fb88-verify</td><td class="mono">1 张</td></tr>
+        </tbody>
+      </table>
+
+      <div class="two-col" style="margin-top:36px">
+        <div class="prose">
+          <h3>验收不是自说自话</h3>
+          <p>每张卡在提交前必须跑一遍自己声明的验收命令，输出与退出码一起写进结果 JSON。94 份结果里累计 <strong>131 条验收命令，全部退出码 0</strong>；93 张 done，1 张失败——失败原因是那台机器没配 light 仓的本地路径，<strong>失败也被完整记录</strong>，没有「消失的卡」。</p>
+          <p>这 131 条里 93 条是 pytest，23 条是自己写的 Python 校验脚本，其余是构建与语法检查。它们不是形式化的 smoke test：卡上写什么就真跑什么，跑不过就不许提交。</p>
+        </div>
+        <div class="prose">
+          <h3>被杀掉也不会烂尾</h3>
+          <p>机制好不好，要看它怎么应对失败。我们做过一次 20 分钟浸泡：3 个 worker 抢 240 张卡，期间随机 <span class="code-inline">kill -9</span>。</p>
+          <ul>
+            <li>240 张卡全部完成，失败 0，缺结果 0</li>
+            <li>杀死 worker <strong>32 次</strong>，租约回收重试 7 次，已分派未领取重派 13 次</li>
+            <li>没有出现「一张卡两份结果」，也没有「卡永远卡住」</li>
+          </ul>
+          <p>第二轮换最新代码再压 6 分钟：120 张、杀 9 次、0 失败。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">03 / 现场</span>
+          <h2>两个夜里真实发生的事</h2>
+        </div>
+        <p class="sec-desc">案例最容易写成通稿。这里挑两张卡，把细节摊开——包括它们踩到的坑。</p>
+      </div>
+
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">夜 01</span>
+          <div>
+            <h3>一个 Agent 自己修掉了 P0，还顺手给上游提了三条约束</h3>
+            <p>那天晚上它领到的卡是「光明 CLI 读不到用户传给程序的参数」——<span class="code-inline">light run x.light 甲 乙</span> 直接报 <span class="code-inline">unrecognized arguments</span>。这一条卡死了所有用光明写的命令行工具，包括 hive 自己。</p>
+            <p>它改了两个 CLI 入口、新增一个运行时模块、补了 8 条 <strong>真起子进程</strong>的测试，然后把三条「下次别踩」的硬约束写进了报告：不能在某个文件里新开顶层函数（会打破自举率门禁的统计口径）、某个关键字文件是 CRLF 换行（用 LF 写回会改动 1444 行）、还有一个同步脚本只搬函数体不搬 import。这三条现在都写在仓库的 AI 指南里。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">昼 02</span>
+          <div>
+            <h3>另一张卡补的是「派发中间态」</h3>
+            <p>症状很隐蔽：卡被分派出去了，但没人领。<span class="code-inline">dispatched_to</span> 字段没写，回收逻辑只认「已领取」，于是这些卡就那么悬着，看板上既不是 ready 也不是 doing。</p>
+            <p>修法是两条：分派时同步写时间戳；再加一个「派发 10 分钟未领取就回收」的分支，连续两次派不出去转 blocked，避免一张坏卡被无限重派、刷满日志。验证是 46 条单测 + 83 条相关面回归。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">夜 03</span>
+          <div>
+            <h3>也有一张卡，我们承认没修</h3>
+            <p>有个存储后端在时间戳类型上会直接抛 <span class="code-inline">AttributeError</span>，导致命令行提交全崩。它不在那张卡允许改动的路径里，所以当晚只被记录、未被修复，第二天单独开卡。案例里写这一条，是因为「所有问题都解决了」这句话，通常意味着有人在替你省略细节。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div>
+        <span class="idx">04 / 代价</span>
+        <h2 style="font-size:clamp(22px,2.9vw,32px);letter-spacing:-.02em;margin-bottom:16px">这件事没有免费的部分</h2>
+        <p style="color:var(--ink-2);font-size:15.5px;max-width:32em">如果只讲收益，这套东西会被误当成「装上就自动运转的公司」。实际约束如下，四条都是硬的。</p>
+      </div>
+      <div class="note">
+        <h3>先看清楚再决定要不要学</h3>
+        <ul>
+          <li><strong>每张卡都必须写得出验收命令。</strong>「优化一下体验」这种任务进不了队列——写不出判据，就没有 done 的定义。</li>
+          <li><strong>粒度错了会更慢。</strong>卡太细，协调开销超过干活；建议先 3–4 张并行，跑顺了再加。</li>
+          <li><strong>Windows 腿会死机。</strong>所以它只做 best-effort 验收，不进关键路径；关键路径永远有租约兜底。</li>
+          <li><strong>Git 仓库是单点。</strong>Gitea 挂了，整个队列停摆。这是拿运维简单换来的，我们认。</li>
+          <li><strong>人仍然要做两件事</strong>：拆卡、合并。自动化的是执行和记录，不是判断。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>你可以照着跑一遍</h2>
+        <p>这套流程没有绑定我们的机器，也没有绑定我们的业务。最小闭环是三条命令：</p>
+        <pre class="code">git clone https://github.com/skywalk163/hive.git
+<span class="c"># 国内慢就换镜像：https://gitcode.com/skywalk163/hive.git</span>
+cd hive &amp;&amp; python3 hive.py --dir . init
+
+python3 hive.py --dir . task new --title <span class="s">"给首页加一个 404 页面"</span> \
+        --repo my-site --paths src/ --verify <span class="s">"npm run build"</span>
+python3 hive.py --dir . dispatch
+python3 hive.py --dir . work --agent my-laptop</pre>
+        <p style="margin-top:16px">如果想让它记住每次的决策与踩坑，再装一层记忆服务；想让多台机器真正并行，就把同一个仓库 clone 到第二台机器、注册第二个 agent。三者怎么配合，写在 <a href="/ai/">ai.quye.com</a> 上；落到你自己的项目上，见 <a href="/solutions/dev.html">一人软件开发方案</a>。</p>
+      </div>
+      <div>
+        <dl class="spec">
+          <div><dt>统计区间</dt><dd>2026-10-23 → 11-01</dd></div>
+          <div><dt>仓库</dt><dd>hive · light · lightharness</dd></div>
+          <div><dt>机器</dt><dd>FreeBSD × 1 · Windows × 2 · Gitea × 1</dd></div>
+          <div><dt>Agent 身份</dt><dd>11 个（7 种工具）</dd></div>
+          <div><dt>验收命令</dt><dd>131 条 · 通过率 100%</dd></div>
+          <div><dt>数据来源</dt><dd>hive 仓库 tasks/ 与 results/</dd></div>
+        </dl>
+        <p style="margin-top:22px">
+          <a class="btn" href="https://github.com/skywalk163/hive" rel="noopener">看 hive 源码 <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+        <p style="margin-top:14px">
+          <a class="btn btn-ghost" href="/projects/hive.html">机制细节</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">轮到你</p>
+      <h2>你手上可能也有两三台闲置机器，和一个永远做不完的清单。</h2>
+      <p>这套东西的意义不是「让 AI 替你上班」，是让你一个人也能同时推进五条线，并且第二天早上知道昨晚发生了什么。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/ai/">从 ai.quye.com 开始 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:{{联系.邮箱}}">聊聊你的场景</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
