@@ -175,14 +175,14 @@
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">lightharness</span><span class="tag">在研</span></div>
+          <div class="card-top"><span class="card-name">lightharness</span><span class="tag tag-live">v0.7.0-rc1</span></div>
           <h3>执行逻辑读得懂，也改得动</h3>
-          <p>Agent 的工具定义、循环终止、提示拼装都用中文写在文件里。行为不对时，你能顺着代码找到那一行，而不是在 issue 区等回复。</p>
+          <p>Agent 的工具定义、循环终止、提示拼装都用中文写在文件里，已接 MCP、plan 模式与多提供商网关。行为不对时，你能顺着代码找到那一行，而不是在 issue 区等回复。</p>
           <a class="card-link" href="https://quye.com/projects/lightharness.html">它长什么样 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">light</span><span class="tag tag-live">v0.4.0</span></div>
+          <div class="card-top"><span class="card-name">light</span><span class="tag tag-live">v0.4.2</span></div>
           <h3>让中文成为一等公民</h3>
           <p>30 个永久冻结的核心字，向上叠出白话体、文言体、领域嵌入。写得像中文，编译出来是原生程序，还能直接引用 Python、C、Go 的库。</p>
           <a class="card-link" href="https://quye.com/projects/light.html">语言档案 <span class="arrow" aria-hidden="true">→</span></a>
@@ -280,10 +280,14 @@ python3 hive.py --dir . dispatch
 python3 hive.py --dir . work --agent my-laptop</pre>
 
         <h3>③ 想换掉执行层，再装 lightharness</h3>
-        <pre class="code">cd ../lightharness
+        <pre class="code">git clone https://github.com/skywalk163/lightharness.git
+cd lightharness
+<span class="c"># 一键拉齐 light / lightplugin / lightharness 三仓（Windows 用 fetch-deps.ps1）</span>
+bash scripts/fetch-deps.sh
+cd lightharness-deps/lightharness
 python 运行.py examples/运行Web服务器.light
 <span class="c"># 浏览器里填 API Key，保存即热更新</span></pre>
-        <p style="margin-top:16px">它默认按兄弟目录查找光明编译器和插件生态，所以几个仓库并排放在同一个工作目录下最省事。</p>
+        <p style="margin-top:16px">它默认按兄弟目录查找光明编译器和插件生态；fetch-deps 脚本会把三个仓并排放好，手动摆放时也要保持同一父目录。</p>
       </div>
 
       <div>
@@ -330,7 +334,7 @@ python 运行.py examples/运行Web服务器.light
           <li>不做自动合并到主干。合并仍需人判断。</li>
           <li>不做实时协同编辑。任务是批处理，不是结对编程。</li>
           <li>不承诺单机极限并发。建议从 3–4 张卡并行开始。</li>
-          <li>lightharness 仍是半成品，子系统在逐步补齐。</li>
+          <li>lightharness 仍是 rc 版本：功能对标 70+ 张卡已完成，但生态接入与打磨还在继续。</li>
           <li>光明的 LLVM 后端不支持依赖 Python 生态的项目。</li>
           <li>没有在线 Demo，也不打算做——请在你自己的机器上跑。</li>
         </ul>
@@ -422,6 +426,7 @@ python 运行.py examples/运行Web服务器.light
           <li><a href="#capability">能力</a></li>
           <li><a href="#scenario">场景</a></li>
           <li><a href="#start">入场</a></li>
+          <li><a href="https://quye.com/updates.html" rel="noopener">更新日志 ↗</a></li>
         </ul>
       </div>
       <div>
@@ -436,7 +441,8 @@ python 运行.py examples/运行Web服务器.light
     </div>
     <div class="foot-bottom">
       <span>© <span data-year>2026</span> {{公司.全称}}</span>
-      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
     </div>
   </div>
 </footer>

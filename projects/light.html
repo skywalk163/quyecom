@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光明 light — 以中文关键字为核心的编程语言 | quye.com</title>
-<meta name="description" content="光明（LightLang）是一门以中文关键字为核心、采用 L0–L4 分层语法的编程语言：30 个永久冻结核心字、编译器自举、LLVM 原生编译、711 项原生能力，可复用 Python/C/Go 生态。">
+<meta name="description" content="光明（LightLang）是一门以中文关键字为核心、采用 L0–L7 分层语法的编程语言：30 个永久冻结核心字、编译器自举、LLVM 原生编译、119 个标准库模块，并提供 MCP 与机器可读诊断，让 AI 能写、能自查。">
 <link rel="canonical" href="https://quye.com/projects/light.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="光明 light — 以中文关键字为核心的编程语言">
@@ -41,6 +41,7 @@
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
       <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
       <a href="/about.html">关于</a>
       <a href="/contact.html">联系</a>
       <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
@@ -66,12 +67,13 @@
         <p>光明是一<strong>门</strong>编程语言，不是一个翻译层。它的思路借自中文本身：三千常用字足以覆盖各学科，那么一门语言也只需要少量稳定的核心字，再在其上叠加不同「文体」——给青少年的白话体，给工程的文言体，嵌在语言里的 SQL 与数学式。</p>
         <p>核心字表 <strong>30 个字</strong>永久冻结，永不修改：若 否 当 遍 跳 过 返 ／ 设 段 类 承 接 配 ／ 试 捕 抛 终 ／ 自 之 并 从 是 ／ 且 或 非 真 假 空 ／ 导 出。所有高层语法都由这 30 字组合而成，早期的双字关键字（如「如果」「遍历」）作为别名永久保留。</p>
 
-        <h3>四层语法，各管一段</h3>
+        <h3>分层语法，各管一段</h3>
         <ul>
           <li><strong>L1 白话体</strong>：19 个核心字、中文标点、类型自动推断。零基础者第一节课就能打印出东西。</li>
           <li><strong>L2 文言体</strong>：全部 30 字、英文标点、显式类型标注。面向生产代码与多人协作。</li>
           <li><strong>L3 领域嵌入</strong>：<span class="code-inline">引 SQL:</span> / <span class="code-inline">引 正则:</span> / <span class="code-inline">引 数学:</span> 块内直接写领域语言，编译器自动参数化，从语法层面堵住注入。</li>
           <li><strong>L4 外语引用</strong>：<span class="code-inline">引 Python:</span> / <span class="code-inline">引 C:</span> / <span class="code-inline">引 Go:</span> / <span class="code-inline">引 MoonBit:</span> 在独立命名空间沙箱里运行，用 <span class="code-inline">出</span> 显式导出，不污染主作用域。</li>
+          <li><strong>L5–L7</strong>：异常处理与模块系统、无空格分词与纯缩进、类型注解，陆续追加，仍在实验阶段——可用层级以 <span class="code-inline">src/version.py</span> 的 <span class="code-inline">SUPPORTED_LEVELS</span> 为准。</li>
         </ul>
         <p>这里的分层是<strong>语法层级（文体与方言）</strong>，不是编译器的内部分层——编译器自己的结构是五段前端加代码生成。</p>
 
@@ -92,19 +94,20 @@
 
       <div>
         <dl class="spec">
-          <div><dt>当前版本</dt><dd>v0.4.0</dd></div>
-          <div><dt>状态</dt><dd>活跃开发 · 缺陷账清零阶段</dd></div>
+          <div><dt>当前版本</dt><dd>v0.4.2（智能原语版）</dd></div>
+          <div><dt>状态</dt><dd>活跃开发 · 缺陷账公开</dd></div>
           <div><dt>核心字</dt><dd>30（L0，永久冻结）</dd></div>
           <div><dt>原生能力</dt><dd>711 项（内置 411 + 运行时 262）</dd></div>
-          <div><dt>标准库</dt><dd>14 阶段 · 60+ 模块</dd></div>
-          <div><dt>CI 用例</dt><dd>9000+，失败 0</dd></div>
+          <div><dt>标准库</dt><dd>119 个模块（stdlib/*.light 顶层）</dd></div>
+          <div><dt>测试</dt><dd>9400+ 用例 · 全量门 0 失败</dd></div>
           <div><dt>编译器</dt><dd>自举（用光明写光明）</dd></div>
+          <div><dt>AI 接入</dt><dd>MCP · 机器可读诊断 · 三层卡</dd></div>
           <div><dt>许可</dt><dd>见仓库</dd></div>
         </dl>
 
         <div class="note" style="margin-top:22px">
           <h3>为什么自举重要</h3>
-          <p>编译器本体用光明重写了一遍（约 95 个段落、62KB 源码），能自举编译出约 525KB 的原生可执行文件。一门语言如果连自己的编译器都写不出来，就还没有资格谈「工程可用」——这是我们对它的最低验收线。</p>
+          <p>编译器本体用光明重写了一遍（约 115 个段落、115KB 源码），再自己编译自己。一门语言如果连自己的编译器都写不出来，就还没有资格谈「工程可用」——这是我们对它的最低验收线。</p>
         </div>
 
         <p style="margin-top:22px">
@@ -124,7 +127,14 @@
           <li><strong>llvm-typed</strong>：编译成原生机器码，不依赖 Python 运行时；runtime C 层内置 TLS、SHA512、PBKDF2、对象池等能力。</li>
         </ul>
         <h3>AI 也能写它</h3>
-        <p>配套的 AI Copilot 走的是「用户需求 → 通用模型生成 → 微调模型翻译为光明 → 后端兼容性检测」这条路，7B 以下的模型也能写出可运行的代码。仓库里有一份 1300 多行的 AI 编程指南，把高频错误和标准库函数名映射写死了——这是让 Agent 写代码不跑偏的关键。</p>
+        <p>这一轮更新把「让 Agent 写光明」做成了可验证的闭环，而不是一句口号：</p>
+        <ul>
+          <li><strong>入口文档</strong>：<span class="code-inline">AGENTS.md</span>、<span class="code-inline">llms.txt</span>、<span class="code-inline">skills/light/SKILL.md</span> 三件套，模型一进仓就知道语法骨架和标准库该查哪里。</li>
+          <li><strong>三层卡</strong>：<span class="code-inline">light ai card --level compact|standard|full</span>，按上下文预算给 300 字符 / 3000 字符 / 全量三档，不再靠人肉剪提示词。</li>
+          <li><strong>机器可读诊断</strong>：<span class="code-inline">light ai check --json</span> 输出结构化 diagnostics（错误码、行列、修复建议、fix_edits）并带退出码，Agent 可以自己跑「生成 → 检查 → 修 → 再检查」。</li>
+          <li><strong>MCP 服务</strong>：<span class="code-inline">mcp/light_mcp.py</span> 一个文件、纯标准库、只走 stdio，对外提供 <span class="code-inline">light_check</span> / <span class="code-inline">light_run</span> / <span class="code-inline">light_patch</span> 三个工具，Cursor、Claude Code 等宿主配好即用。</li>
+        </ul>
+        <p>效果也公开：<span class="code-inline">docs/bench/AI友好度_20261126.md</span> 用 deepseek-flash 做了两臂实测——注入入口文档后，首轮通过率 65%、三轮内 80% 的任务能产出跑得通的代码；原始数据、失败清单和归因全部在仓库里，可以逐条复算。报告同时写明了没做到的部分：自愈目前靠人话错误文案，细粒度错误码还在补。</p>
       </div>
       <div class="note">
         <h3>明确的能力边界</h3>
@@ -168,6 +178,7 @@
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
           <li><a href="/about.html">关于我们</a></li>
           <li><a href="/ai/">AI 平台</a></li>
           <li><a href="/contact.html">联系方式</a></li>
@@ -185,7 +196,8 @@
     </div>
     <div class="foot-bottom">
       <span>© <span data-year>2026</span> {{公司.全称}}</span>
-      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
     </div>
   </div>
 </footer>

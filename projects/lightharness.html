@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lightharness — 用光明复刻的 Agent 智能体框架 | quye.com</title>
-<meta name="description" content="lightharness 是用光明中文编程语言 1:1 复刻的 Agent 框架：流式对话、工具调用、插件热加载，兼容 DeepSeek/智谱/通义/Ollama 等 OpenAI 协议接口，执行层完全可读可改。">
+<meta name="description" content="lightharness v0.7.0-rc1：用光明中文编程语言 1:1 复刻的 Agent 框架。Web 与 CLI、流式对话、MCP、jet hub 多提供商、plan 模式与目标续跑、4×5 模式组合，Windows/FreeBSD/Linux 可跑，执行层完全可读可改。">
 <link rel="canonical" href="https://quye.com/projects/lightharness.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="lightharness — 用光明复刻的 Agent 智能体框架">
@@ -40,6 +40,7 @@
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
       <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
       <a href="/about.html">关于</a>
       <a href="/contact.html">联系</a>
       <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
@@ -64,21 +65,31 @@
         <h2>它是什么</h2>
         <p>lightharness 是用<strong>光明</strong>把 DeepSeek Harness 的核心子系统逐个重新实现的 Agent 框架。它跑得起来：有 Web 界面、有 CLI、有流式输出、有工具调用、有插件系统。</p>
         <p>但它的第一身份是<strong>压力测试</strong>。每写一个子系统，都会撞上「这门语言写不出来 / 写出来是错的 / 绕不过去」的地方，这些地方就是光明要改的清单。所以这个项目的产出有两份：一个能用的框架，和一份诚实的语言缺陷账。</p>
+        <p>当前版本 <strong>v0.7.0-rc1</strong>，规模已经不小：280+ 个光明模块、9 万行 <span class="code-inline">.light</span> 代码、640+ 个示例，Windows / FreeBSD / Linux 三平台都有回归门禁，登记在册的语言缺陷 110+ 条。功能对标清单 380+ 条，每一条都能在仓库里查到证据。</p>
 
         <h3>能力范围</h3>
         <ul>
-          <li><strong>流式对话</strong>：逐字返回，支持多轮上下文、随时停止生成。</li>
-          <li><strong>插件系统</strong>：侧栏可启停内置插件（状态落盘），展开卡片能看该插件给 Agent 挂了哪些工具；输入 <span class="code-inline">owner/repo</span> 就能从 GitHub 克隆并动态加载外部插件。</li>
-          <li><strong>模型无关</strong>：任何 OpenAI 兼容接口都能接——DeepSeek、智谱、通义、本地 Ollama 都行。</li>
-          <li><strong>热更新配置</strong>：页面上填 API Key、Base URL、模型名，保存即生效，不用重启服务。</li>
-          <li><strong>零门槛试跑</strong>：首次启动默认 mock 模式，不需要任何 Key 就能看清界面和交互。</li>
+          <li><strong>流式对话</strong>：逐字返回，支持多轮上下文、随时停止生成；停止后可以接着切会话，不卡界面。</li>
+          <li><strong>多模式</strong>：4 种 Agent 模式 × 5 种工作方法正交组合，默认 <span class="code-inline">standard+default</span>；头脑风暴模式只读不写，适合先想清楚再动手。</li>
+          <li><strong>plan 模式与目标续跑</strong>：<span class="code-inline">/plan</span> 先出计划、确认后再执行；一个目标可以最多续跑 64 轮，不用反复敲「继续」。</li>
+          <li><strong>MCP 生态</strong>：挂载外部 MCP 服务器，工具面不再局限内置；系统提示会把 MCP 服务器名、技能、环境一起带进真实会话。</li>
+          <li><strong>jet hub 与模型无关</strong>：任何 OpenAI 兼容接口都能接（DeepSeek、智谱、通义、本地 Ollama）；jet hub 把多个提供商聚成本地网关，每个会话可以单独选模型。</li>
+          <li><strong>插件系统</strong>：侧栏可启停内置插件（状态落盘），展开卡片能看该插件给 Agent 挂了哪些工具；输入 <span class="code-inline">owner/repo</span> 就能从 Git 克隆并动态加载外部插件。</li>
+          <li><strong>任务队列</strong>：运行中可以排队、可以插话；流式输出时允许先中止当前流再切换会话。</li>
+          <li><strong>跨平台</strong>：Windows（原生 PowerShell，免装 Git Bash）、FreeBSD、Linux 都跑过回归；Web 端口可固定，方便长期挂着。</li>
         </ul>
 
         <h3>跑起来</h3>
-        <pre class="code">cd dswork/lightharness
+        <p>它依赖光明编译器和 lightplugin 插件仓。别手搓目录，用仓库里的一键脚本把三仓拉齐：</p>
+        <pre class="code"><span class="c"># Linux / macOS / FreeBSD</span>
+bash scripts/fetch-deps.sh
+<span class="c"># Windows 原生 PowerShell（不需要 Git Bash）</span>
+powershell -File scripts\fetch-deps.ps1
+
+cd lightharness-deps/lightharness
 python 运行.py examples/运行Web服务器.light
 <span class="c"># 自动打开浏览器：http://127.0.0.1:54321/?token=…</span></pre>
-        <p style="margin-top:16px">配置也可以直接写进 <span class="code-inline">.env</span>：</p>
+        <p style="margin-top:16px">首次启动默认 mock 模式，不需要任何 Key 就能看清界面和交互。接真实模型可以在设置页填，也可以直接写进 <span class="code-inline">.env</span>：</p>
         <pre class="code" style="margin-top:14px">OPENAI_API_KEY=sk-xxxxxxxx
 OPENAI_BASE_URL=https://api.deepseek.com
 OPENAI_MODEL=deepseek-chat</pre>
@@ -86,11 +97,14 @@ OPENAI_MODEL=deepseek-chat</pre>
 
       <div>
         <dl class="spec">
+          <div><dt>当前版本</dt><dd>v0.7.0-rc1</dd></div>
           <div><dt>实现语言</dt><dd>光明（LightLang）</dd></div>
-          <div><dt>状态</dt><dd>在研 · 子系统逐步补齐</dd></div>
+          <div><dt>状态</dt><dd>在研 · 功能对标 70+ 张卡完成</dd></div>
+          <div><dt>代码规模</dt><dd>280+ 模块 · 9 万行 .light</dd></div>
           <div><dt>入口</dt><dd>Web 服务 / CLI</dd></div>
-          <div><dt>模型协议</dt><dd>OpenAI 兼容</dd></div>
-          <div><dt>扩展方式</dt><dd>光明插件 · Git 动态加载</dd></div>
+          <div><dt>模型协议</dt><dd>OpenAI 兼容 · jet hub 网关</dd></div>
+          <div><dt>生态</dt><dd>MCP · 光明插件 · Git 动态加载</dd></div>
+          <div><dt>平台</dt><dd>Windows / FreeBSD / Linux</dd></div>
           <div><dt>依赖</dt><dd>light + lightplugin（兄弟目录）</dd></div>
         </dl>
 
@@ -171,6 +185,7 @@ OPENAI_MODEL=deepseek-chat</pre>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
           <li><a href="/about.html">关于我们</a></li>
           <li><a href="/ai/">AI 平台</a></li>
           <li><a href="/contact.html">联系方式</a></li>
@@ -188,7 +203,8 @@ OPENAI_MODEL=deepseek-chat</pre>
     </div>
     <div class="foot-bottom">
       <span>© <span data-year>2026</span> {{公司.全称}}</span>
-      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
     </div>
   </div>
 </footer>

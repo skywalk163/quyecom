@@ -15,7 +15,7 @@
     <header class="top">…</header>
     <!-- /片段:头 -->
 
-「当前」决定哪一项带 aria-current="page"。取值：projects / about / contact / ai / -
+「当前」决定哪一项带 aria-current="page"。取值：projects / start / solutions / case / updates / about / contact / ai / -
 """
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
     "/solutions/video.html": "solutions",
     "/solutions/dev.html": "solutions",
     "/case.html": "case",
+    "/updates.html": "updates",
     "/about.html": "about",
     "/contact.html": "contact",
     "/ai/": "ai",
@@ -121,7 +122,8 @@ def 主(argv: list[str]) -> int:
     插标记 = "--插入标记" in argv
 
     页列表 = sorted(
-        p for p in ROOT.rglob("*.html") if "deploy" not in p.parts and "模板" not in p.parts
+        p for p in ROOT.rglob("*.html")
+        if not {"出", "deploy", "模板"} & set(p.parts)
     )
     if not 页列表:
         print("没有找到页面")

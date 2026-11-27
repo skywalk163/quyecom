@@ -19,6 +19,7 @@
     06 站内死链
     07 零外部请求
     08 位图禁令
+    08b 源码/文档禁令（产物不得含 .md/.py/.ini/点文件）
     09 体积预算（单页 gzip / 单文件 / 首页首访）
     10 sitemap 与页面数一致
     11 结构化数据（JSON-LD）可解析
@@ -64,6 +65,7 @@ OUT = ROOT / "出"
     "projects/lightharness.html",
     "projects/lightmem.html",
     "case.html",
+    "updates.html",
     "solutions.html",
     "solutions/live.html",
     "solutions/video.html",
@@ -257,6 +259,15 @@ def 主(argv: list[str]) -> bool:
                 and p.relative_to(OUT).as_posix() != "ghs.png"]
         if 位图:
             阻断.append(f"产物出现位图 {len(位图)} 个：{'、'.join(位图[:6])}")
+
+        # 源码/文档不得混进 web 根：README、docs、脚本、配置一律不该被访问到
+        源码泄漏 = [
+            p.relative_to(OUT).as_posix()
+            for p in OUT.rglob("*")
+            if p.is_file() and (p.suffix.lower() in {".md", ".py", ".pyc", ".ini"} or p.name.startswith("."))
+        ]
+        if 源码泄漏:
+            阻断.append(f"产物混入源码/文档文件：{'、'.join(源码泄漏[:8])}")
 
         体积问题 = []
         最大页 = None

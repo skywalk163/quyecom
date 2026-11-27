@@ -20,11 +20,15 @@
 sudo mkdir -p /srv/quyecom /etc/nginx/ssl /etc/nginx/snippets
 sudo chown -R $USER:$USER /srv/quyecom
 
-# 上传站点（在项目目录执行；deploy/ 不必上线）
-rsync -avz --delete --exclude 'deploy/' ./ user@<ECS-IP>:/srv/quyecom/
+# 构建（仓库根目录），门禁通过再上传
+python3 工具/构建.py && python3 工具/自检.py
+# 只上传构建产物 出/；源码、README、deploy/ 都不进 web root
+rsync -avz --delete ./出/ user@<ECS-IP>:/srv/quyecom/
 ```
 
 > `deploy/` 里有 nginx 配置与证书路径说明，属于运维物料，不要放进 web root。
+> 站点发布目录永远只有 `出/`：`README.md`、`docs/`、`工具/`、`config.ini` 不在其中。
+> 仓库根目录执行 `rsync ./` 会把源码和说明文档一起传上去——不要那样做。
 
 ## 2. 域名与证书
 
@@ -270,8 +274,9 @@ curl -sI https://quye.com | grep -Ei 'content-security|x-frame|strict-transport'
 ## 6. 更新与回滚
 
 ```bash
-# 发布：静态站发布就是覆盖文件，无构建步骤
-rsync -avz --delete --exclude 'deploy/' ./ user@host:/srv/quyecom/
+# 发布：构建产物覆盖（想一步到位可直接用 工具/部署.py）
+python3 工具/构建.py && python3 工具/自检.py
+rsync -avz --delete ./出/ user@host:/srv/quyecom/
 
 # 回滚：上线前先留一份 tar
 ssh user@host 'cd /srv && tar czf quyecom-$(date +%F-%H%M).tar.gz quyecom'

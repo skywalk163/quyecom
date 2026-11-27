@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技术资产 — quye.com</title>
-<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、hive 多机协同任务总线。含定位、关键机制、当前状态与明确边界。">
+<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、lightmem 共享记忆、hive 多机协同任务总线。含定位、关键机制、当前状态与明确边界。">
 <link rel="canonical" href="https://quye.com/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="技术资产 — quye.com">
-<meta property="og:description" content="三个开源项目，一条 Agent 工程流水线。">
+<meta property="og:description" content="四个开源项目，一条 Agent 工程流水线。">
 <meta name="theme-color" content="#12161a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -29,6 +29,7 @@
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
       <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
       <a href="/about.html">关于</a>
       <a href="/contact.html">联系</a>
       <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
@@ -62,7 +63,7 @@
           <span class="n">A—02</span>
           <div>
             <h3><a href="/projects/lightharness.html">lightharness · 用光明复刻的 Agent 框架</a></h3>
-            <p>流式对话、工具调用、插件启停与热加载，兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。复刻不是目的，目的是验证：一门中文语言到底能不能承载一个真实规模的智能体系统，以及哪些地方必须改进。</p>
+            <p>流式对话、工具调用、插件启停与热加载，已接 MCP 生态与 jet hub 多提供商网关；plan 模式、目标续跑、4×5 模式组合、任务队列都跑通了。兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。复刻不是目的，目的是验证：一门中文语言到底能不能承载一个真实规模的智能体系统，以及哪些地方必须改进。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/lightharness.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -98,6 +99,41 @@
   </section>
 
   <section class="section-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="idx">最近更新</span>
+          <h2>2026 年 11 月，两个项目同时跨了一档</h2>
+        </div>
+        <p class="sec-desc">只写能对上仓库记录的事。每次更新后我们都会复核这一页，数字对不上就改这一页。</p>
+      </div>
+      <div class="stack">
+        <div class="stack-item">
+          <span class="n">11-25</span>
+          <div>
+            <h3>光明 v0.4.2：把「AI 能写」做成可验证的闭环</h3>
+            <p>入口文档三件套（AGENTS.md / llms.txt / SKILL.md）+ 三层速查卡 + <span class="code-inline">light ai check --json</span> 机器可读诊断 + <span class="code-inline">light-mcp</span>（check / run / patch 三工具）。同时公开 AI 友好度实测报告：deepseek-flash 两臂、首轮通过率 65%、三轮内 80% 的任务产出可运行代码，原始数据与失败清单都在仓库里，可逐条复算。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">11-21</span>
+          <div>
+            <h3>lightharness v0.7.0-rc1：从骨架可用到肌肉丰满</h3>
+            <p>接 MCP 生态与 jet hub 多提供商网关；plan 模式、目标续跑、4×5 模式组合、任务队列闭环；Windows 原生 PowerShell 一键拉三仓。280+ 个光明模块、9 万行 <span class="code-inline">.light</span>、640+ 个示例，三平台都有回归门禁。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">持续</span>
+          <div>
+            <h3>口径纪律：路线图不算已交付</h3>
+            <p>版本号以仓库 <span class="code-inline">CHANGELOG.md</span> 为准，测试数字以全量门禁快照为准，能力边界写在每个项目的档案页里。这一页只做摘要，有争议以仓库记录为准。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap two-col">
       <div>
         <span class="idx">组合方式</span>
@@ -146,6 +182,7 @@
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
           <li><a href="/about.html">关于我们</a></li>
           <li><a href="/ai/">AI 平台</a></li>
           <li><a href="/contact.html">联系方式</a></li>
@@ -163,7 +200,8 @@
     </div>
     <div class="foot-bottom">
       <span>© <span data-year>2026</span> {{公司.全称}}</span>
-      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
     </div>
   </div>
 </footer>

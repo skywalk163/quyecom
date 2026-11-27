@@ -47,6 +47,7 @@
       <a href="/start.html" aria-current="page">上手</a>
       <a href="/solutions.html">方案</a>
       <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
       <a href="/about.html">关于</a>
       <a href="/contact.html">联系</a>
       <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
@@ -247,15 +248,20 @@ python3 hive.py --dir . doctor</pre>
 
       <div class="two-col">
         <div class="prose">
-          <h3>前置：三个仓库并排放</h3>
-          <p>这是它唯一一个硬性要求：<strong>光明编译器、插件生态、lightharness 必须在同一个父目录下</strong>。缺了不会报「缺仓库」，而是报一堆 <span class="code-inline">No module named</span>，很有迷惑性。</p>
-          <pre class="code">工作目录/
+          <h3>前置：一键拉齐三个仓库</h3>
+          <p>它唯一的硬性要求是：<strong>光明编译器、插件生态、lightharness 必须在同一个父目录下</strong>。别手搓，用仓库自带的脚本：</p>
+          <pre class="code"><span class="c"># Linux / macOS / FreeBSD</span>
+bash scripts/fetch-deps.sh
+<span class="c"># Windows 原生 PowerShell（不需要 Git Bash）</span>
+powershell -File scripts\fetch-deps.ps1</pre>
+          <p style="margin-top:14px">脚本会把三个仓克隆到同一层目录，并冒烟一次。手动摆放时目录长这样——缺了不会报「缺仓库」，而是报一堆 <span class="code-inline">No module named</span>，很有迷惑性：</p>
+          <pre class="code">lightharness-deps/
 ├── light/           <span class="c"># 光明编译器</span>
 ├── lightplugin/     <span class="c"># 插件生态</span>
 └── lightharness/    <span class="c"># 本工程</span></pre>
 
           <h3>起服务</h3>
-          <pre class="code">cd lightharness
+          <pre class="code">cd lightharness-deps/lightharness
 python 运行.py examples/运行Web服务器.light
 
 <span class="c"># 放别处也行，用环境变量指路：</span>
@@ -308,12 +314,14 @@ python 运行.py examples/运行Web服务器.light
 
 <span class="c"># 验证</span>
 light --version
-<span class="c"># 光明编译器 v0.4.0</span>
+<span class="c"># 光明编译器 v0.4.2</span>
 
 <span class="c"># hello.light 里写一行：</span>
 <span class="c">#   打印 "你好，世界！"</span>
 light run hello.light
 <span class="c"># 输出：你好，世界！</span></pre>
+
+          <p style="margin-top:16px">想让 AI 帮你写的话，先让它读仓库里的 <span class="code-inline">AGENTS.md</span>、<span class="code-inline">llms.txt</span>、<span class="code-inline">skills/light/SKILL.md</span>，再用 <span class="code-inline">light ai card</span> 取速查卡、<span class="code-inline">light ai check --json</span> 拿结构化诊断做自查。</p>
 
           <p style="margin-top:16px">想改编译器本身，就用源码装：</p>
           <pre class="code">git clone https://github.com/skywalk163/light.git
@@ -407,6 +415,7 @@ pip install -e .</pre>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
           <li><a href="/about.html">关于我们</a></li>
           <li><a href="/ai/">AI 平台</a></li>
           <li><a href="/contact.html">联系方式</a></li>
@@ -424,7 +433,8 @@ pip install -e .</pre>
     </div>
     <div class="foot-bottom">
       <span>© <span data-year>2026</span> {{公司.全称}}</span>
-      <span>内容快照 {{快照}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
     </div>
   </div>
 </footer>

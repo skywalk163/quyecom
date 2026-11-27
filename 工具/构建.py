@@ -26,9 +26,11 @@ OUT = ROOT / "出"
 工具目录 = ROOT / "工具"
 
 # 不进产物的东西
-排除目录 = {"工具", "模板", "deploy", "出", ".git", "数据", "__pycache__"}
+排除目录 = {"工具", "模板", "deploy", "出", ".git", "数据", "docs", "__pycache__"}
 排除文件 = {"config.ini"}
 排除后缀 = {".md", ".pyc"}
+# 目录复制时也要按后缀清洗一层：避免以后新增的子目录把 .md 带进 web 根
+忽略 = shutil.ignore_patterns(".*", *[f"*{后缀}" for 后缀 in 排除后缀])
 
 sys.path.insert(0, str(工具目录))
 import 同步片段  # noqa: E402  复用片段渲染与标记正则
@@ -58,10 +60,8 @@ def 复制源():
             continue
         if 项.name.startswith("."):   # .gitignore / .env 之类不该进 web 根目录
             continue
-        if 项.name.startswith("."):   # .gitignore / .env 之类不该进 web 根目录
-            continue
         if 项.is_dir():
-            shutil.copytree(项, OUT / 项.name)
+            shutil.copytree(项, OUT / 项.name, ignore=忽略)
         else:
             shutil.copy2(项, OUT / 项.name)
 
