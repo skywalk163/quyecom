@@ -88,7 +88,7 @@ OUT = ROOT / "出"
 硬编码规则 = [
     (re.compile(r"鲁ICP备[0-9]+号"), "备案号"),
     (re.compile(r"hello@[a-z0-9.-]+"), "邮箱"),
-    (re.compile(r"济宁极快软件科技"), "公司全称"),
+    (re.compile(r"济宁市?极快软件科技"), "公司全称"),
     (re.compile(r"山东 · 济宁"), "所在地"),
 ]
 
