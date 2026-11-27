@@ -141,6 +141,14 @@ def 主(argv: list[str]) -> int:
             总缺[文件.relative_to(OUT).as_posix()] = sorted(set(缺))
         文件.write_text(文本, encoding="utf-8")
 
+    # 统一产物权限：nginx 以 www 用户读取，任何 600 的文件都会 403。
+    # 新建页面若 umask 较严（如 600）会继承错误权限，这里统一拉回 644 / 755。
+    for 目录 in [OUT] + [p for p in OUT.rglob("*") if p.is_dir()]:
+        目录.chmod(0o755)
+    for 文件 in OUT.rglob("*"):
+        if 文件.is_file():
+            文件.chmod(0o644)
+
     # 产物里不应再有 {{…}}；片段标记里的 {{当前:xx}} 已随片段渲染替换掉
     残留 = []
     for 文件 in 页:

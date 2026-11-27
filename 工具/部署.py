@@ -14,10 +14,10 @@ from __future__ import annotations
 
 import configparser
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
-import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -95,12 +95,18 @@ def 主(argv: list[str]) -> int:
         # jail 的站点目录在 host 上属 root（skeleton 挂载点），quye 写不进去，
         # 必须走免密 sudo；否则 tar 会报 "Can't restore time: Operation not permitted"。
         前缀 = "sudo " if 到jail else ""
+        # setsid 是 Linux util-linux 的工具，FreeBSD 本机没有；它只为让 ssh 脱离 TTY
+        # 走 askpass。这里 ssh 的 stdin 是 tar 管道（非 TTY）且已强制 SSH_ASKPASS_REQUIRE，
+        # 不需要 setsid。有就用，没有就直连，保持脚本跨平台可用。
+        会话前缀 = ["setsid", "-w"] if shutil.which("setsid") else []
         打包 = subprocess.Popen(["tar", "czf", "-", "-C", str(OUT), "."], stdout=subprocess.PIPE)
+        # 静态文件解压到 docroot 即生效，无需重启 nginx（部署记录已核实）。
+        # 之前硬编码的 `service quyejail_web start` 在 jail 主机上服务名不存在，
+        # 会让整条命令链返回非 0、误判上传失败——去掉。
         上传 = subprocess.run(
-            ["setsid", "-w", "ssh", "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=accept-new",
+            会话前缀 + ["ssh", "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=accept-new",
              远端, f"{前缀}mkdir -p {目录} && {前缀}find {目录} -mindepth 1 -delete"
-                   f" && {前缀}tar xzf - -C {目录}"
-                   + (" && sudo service quyejail_web start" if 到jail else "")],
+                   f" && {前缀}tar xzf - -C {目录}"],
             stdin=打包.stdout, env=环境, capture_output=True, text=True,
         )
         打包.stdout.close()
@@ -112,20 +118,22 @@ def 主(argv: list[str]) -> int:
     位置 = f"{远端}:{目录}" + ("（jail 内 /usr/local/www/quyecom）" if 到jail else "")
     print(f"[部署] {计数} 个文件 → {位置}")
 
-    # 3. 远程校验
-    if 域名:
-        try:
-            with urllib.request.urlopen(f"http://{域名}/", timeout=10) as r:
-                体 = r.read().decode("utf-8", "ignore")
-            状态 = r.status
-        except Exception as e:  # noqa: BLE001
-            打印 = f"  ! 远程校验失败：{e}"
-            print(打印)
+    # 3. 远程校验：直接读远端 docroot 的 index.html，验证文件确实落地。
+    # 不再用 urllib 访问域名——测试机的 aitest.quye.com 被 host nginx 的
+    # catch-all(444) 断开，会让成功的部署误报失败；读文件才是部署该验的事。
+    站点名 = 配置.get("站点", "名称", fallback="")
+    备案号 = 配置.get("公司", "备案号", fallback="")
+    if 站点名 or 备案号:
+        检查 = subprocess.run(
+            ["ssh", "-o", "ConnectTimeout=15", "-o", "StrictHostKeyChecking=accept-new",
+             远端, f"{前缀}cat {目录}/index.html"],
+            env=环境, capture_output=True, text=True,
+        )
+        if 检查.returncode != 0:
+            print(f"  ! 远程校验失败：{检查.stderr.strip()[:200]}")
             return 1
-        站点名 = 配置.get("站点", "名称", fallback="")
-        备案号 = 配置.get("公司", "备案号", fallback="")
-        命中 = [x for x in (站点名, 备案号) if x and x in 体]
-        print(f"  http://{域名}/ → {状态} · 页面命中：{'、'.join(命中) or '（未命中品牌字，检查渲染）'}")
+        命中 = [x for x in (站点名, 备案号) if x and x in 检查.stdout]
+        print(f"  远端 {目录}/index.html · 页面命中：{'、'.join(命中) or '（未命中品牌字，检查渲染）'}")
     return 0
 
 
