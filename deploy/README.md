@@ -235,6 +235,28 @@ ld-elf.so.1: /usr/local/lib/libpcre2-8.so.0: version PCRE2_10.47 required by
 
 ---
 
+## 3.8 ai.quye.com：由 GitHub Pages 承载（2026-12-15 起）
+
+`ai.quye.com` **不走这台 ECS**：DNS 上是 CNAME 到 `skywalk163.github.io`，页面由 GitHub Pages 提供，自定义域名绑在仓库 `skywalk163/skywalk163.github.io`。因此部署多了一步：
+
+- 该页内容的**唯一真源仍是本仓 `ai/index.html`**，由 `工具/构建.py` 渲染成 `出/ai/index.html`；`出/` 是唯一产物。
+- 每次部署 jail 后，若 ai 页有改动，必须把它同步到 Pages 仓，否则 ai.quye.com 会停在旧版：
+
+```bash
+# 前提：已跑过 工具/构建.py（出/ 是渲染产物，不含占位符）
+git clone https://github.com/skywalk163/skywalk163.github.io.git /tmp/ghio
+cp 出/ai/index.html 出/ai/robots.txt 出/ai/sitemap.xml /tmp/ghio/
+mkdir -p /tmp/ghio/assets
+cp 出/assets/site.css 出/assets/site.js /tmp/ghio/assets/
+cp 出/favicon.svg 出/ghs.png /tmp/ghio/
+cd /tmp/ghio && git add -A && git commit -m "sync: ai 页同步至 quyecom <站点版本>" && git push origin main
+```
+
+- 旧的 quye 门户仓 `skywalk163/quye` 已在该仓 Pages 设置里**释放 `ai.quye.com` 自定义域名**（2026-12-15），它仍按原 workflow 构建，但不再对外绑定该域名。
+- 若以后想把 ai 页也搬回 ECS 托管，三件事要一起做：DNS 把 CNAME 改成 A `39.97.8.60`；证书 SAN 加上 `ai.quye.com`（现有证书只含 quye.com / www）；jail 内 nginx 增加 `server_name ai.quye.com` 且 `index ai/index.html`。
+
+---
+
 ## 4. 阿里云控制台必做项
 
 1. **安全组**：入方向放行 80、443（22 只放行你的固定 IP）。
