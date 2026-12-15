@@ -35,7 +35,8 @@
       {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-    <nav class="nav" id="site-nav" aria-label="主导航">
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
       <a href="/projects.html" aria-current="page">技术资产</a>
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
@@ -128,6 +129,13 @@
           <h3>分派是能力感知的</h3>
           <p><span class="code-inline">dispatch</span> 不是轮询：它看 agent 的能力标签、当前负载、任务依赖、以及 <span class="code-inline">paths</span> 声明的路径冲突。Windows 机器没有 CLI agent，就只接 <span class="code-inline">verify</span> 卡；写代码的卡留给有执行能力的机器。平台差异不是例外处理，是任务属性。</p>
 
+          <h3>12 月补的三道闸门：从「能排队」到「排得干净」</h3>
+          <ul>
+            <li><strong>路径漏登即拒</strong>：<span class="code-inline">hive submit</span> 默认拒绝「diff 里出现、卡面 <span class="code-inline">paths</span> 没写」的文件；要放行必须显式写 <span class="code-inline">allow_outside_paths</span>，放行了哪几个会写进结果，事后查得到。</li>
+            <li><strong>路径反推</strong>：<span class="code-inline">hive task new --paths-from-commit &lt;sha&gt;</span> / <span class="code-inline">--paths-from-diff</span>，从已有改动生成 paths，少一道手算漏项。</li>
+            <li><strong>协调仓自理</strong>：<span class="code-inline">hive prune --coord</span> 清理协调仓自己的 <span class="code-inline">task/&lt;tid&gt;</span>、<span class="code-inline">res/&lt;tid&gt;</span> 分支，三条判据全满足才删，默认 dry-run。协调仓别线性膨胀，是这套东西能不能长期跑的前提。</li>
+          </ul>
+
           <h3>给 Agent 用的接口</h3>
           <p>自带 MCP server，Agent 可以通过标准协议查任务、领任务、交结果、终止任务；也可以让 LLM 当总控，用同一套工具面逐轮决策。人在终端里看 <span class="code-inline">status</span>，机器在协议里干活。</p>
         </div>
@@ -135,7 +143,7 @@
         <div>
           <dl class="spec">
             <div><dt>语言</dt><dd>Python（核心纯标准库）</dd></div>
-            <div><dt>状态</dt><dd>可用 · 按任务卡迭代</dd></div>
+            <div><dt>状态</dt><dd>v0.16.11 · 按任务卡迭代</dd></div>
             <div><dt>基础设施</dt><dd>只需一个 Git 远程仓</dd></div>
             <div><dt>并发模型</dt><dd>拉取式 worker · 每机一 agent</dd></div>
             <div><dt>一致性</dt><dd>push 原子性 + 租约 + fencing</dd></div>
@@ -208,11 +216,12 @@ python3 hive/hive.py --dir hive work --agent fb88</pre>
           <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
           {{公司.全称}}
         </div>
-        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
       </div>
       <div>
         <h4>站点</h4>
         <ul>
+<li><a href="/super.html">超级个体</a></li>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
@@ -229,6 +238,7 @@ python3 hive/hive.py --dir hive work --agent fb88</pre>
           <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

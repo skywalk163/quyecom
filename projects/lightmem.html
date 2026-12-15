@@ -36,7 +36,8 @@
       {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-    <nav class="nav" id="site-nav" aria-label="主导航">
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
       <a href="/projects.html" aria-current="page">技术资产</a>
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
@@ -81,6 +82,9 @@
 
         <h3>计划、步骤、总结是一等公民</h3>
         <p>这是它和笔记类工具最不一样的地方。除了 <span class="code-inline">save</span> / <span class="code-inline">recall</span>，它还有一整套工作流记忆：建计划（<span class="code-inline">goal_create</span>）、推进度（<span class="code-inline">goal_progress</span>）、记步骤（<span class="code-inline">step_add</span>）、写总结（<span class="code-inline">summary_add</span>）。多步任务因此有了「进度条」，而不是每次重头问「我们做到哪了」。</p>
+
+        <h3>12 月这一轮：从「在我的机器上」到「在别人的机器上」</h3>
+        <p>一个记忆服务只有跨机器跨平台可用，才算真的服务。这一轮补的四件事都很朴素：Linux 适配收口；启动自检加显式逃生开关（默认强制，起不来时能查能关）；rc.d 守护进程修掉跨实例撞车；档位能力矩阵补上向量检索在规模化之后的退化实测。四档部署口径不变——solo 档仍然是一个 SQLite 文件、零外部依赖。</p>
       </div>
 
       <div>
@@ -225,11 +229,12 @@ sh integrations/quickstart/install.sh
           <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
           {{公司.全称}}
         </div>
-        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
       </div>
       <div>
         <h4>站点</h4>
         <ul>
+<li><a href="/super.html">超级个体</a></li>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
@@ -246,6 +251,7 @@ sh integrations/quickstart/install.sh
           <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

@@ -36,7 +36,8 @@
       {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-    <nav class="nav" id="site-nav" aria-label="主导航">
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
       <a href="/projects.html" aria-current="page">技术资产</a>
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
@@ -94,14 +95,14 @@
 
       <div>
         <dl class="spec">
-          <div><dt>当前版本</dt><dd>v0.4.2（智能原语版）</dd></div>
+          <div><dt>当前版本</dt><dd>v0.4.4（Agent 友善版）</dd></div>
           <div><dt>状态</dt><dd>活跃开发 · 缺陷账公开</dd></div>
           <div><dt>核心字</dt><dd>30（L0，永久冻结）</dd></div>
           <div><dt>原生能力</dt><dd>711 项（内置 411 + 运行时 262）</dd></div>
           <div><dt>标准库</dt><dd>119 个模块（stdlib/*.light 顶层）</dd></div>
-          <div><dt>测试</dt><dd>9400+ 用例 · 全量门 0 失败</dd></div>
+          <div><dt>测试</dt><dd>9400+ 用例 · 全量门 0 失败（FreeBSD 快照）</dd></div>
           <div><dt>编译器</dt><dd>自举（用光明写光明）</dd></div>
-          <div><dt>AI 接入</dt><dd>MCP · 机器可读诊断 · 三层卡</dd></div>
+          <div><dt>AI 接入</dt><dd>MCP · 机器可读诊断 · 三层卡 · 自查预设</dd></div>
           <div><dt>许可</dt><dd>见仓库</dd></div>
         </dl>
 
@@ -132,7 +133,10 @@
           <li><strong>入口文档</strong>：<span class="code-inline">AGENTS.md</span>、<span class="code-inline">llms.txt</span>、<span class="code-inline">skills/light/SKILL.md</span> 三件套，模型一进仓就知道语法骨架和标准库该查哪里。</li>
           <li><strong>三层卡</strong>：<span class="code-inline">light ai card --level compact|standard|full</span>，按上下文预算给 300 字符 / 3000 字符 / 全量三档，不再靠人肉剪提示词。</li>
           <li><strong>机器可读诊断</strong>：<span class="code-inline">light ai check --json</span> 输出结构化 diagnostics（错误码、行列、修复建议、fix_edits）并带退出码，Agent 可以自己跑「生成 → 检查 → 修 → 再检查」。</li>
-          <li><strong>MCP 服务</strong>：<span class="code-inline">mcp/light_mcp.py</span> 一个文件、纯标准库、只走 stdio，对外提供 <span class="code-inline">light_check</span> / <span class="code-inline">light_run</span> / <span class="code-inline">light_patch</span> 三个工具，Cursor、Claude Code 等宿主配好即用。</li>
+<li><strong>MCP 服务</strong>：<span class="code-inline">mcp/light_mcp.py</span> 一个文件、纯标准库、只走 stdio，对外提供 <span class="code-inline">light_check</span> / <span class="code-inline">light_run</span> / <span class="code-inline">light_patch</span> 三个工具，Cursor、Claude Code 等宿主配好即用。</li>
+          <li><strong>自查预设（0.4.4）</strong>：<span class="code-inline">light ai check --agent</span> 把 <span class="code-inline">--strict --fast</span> 打成一个预设，退出码契约不变，Agent 高频自查不用每次拼参数。</li>
+          <li><strong>文体收敛（0.4.4）</strong>：<span class="code-inline">light ai lint --style=工程体|教学体</span> 只告警不阻塞，让机写代码在风格上先过一遍。</li>
+          <li><strong>评测可溯源（0.4.4）</strong>：LightAgentBench 123 题的 <span class="code-inline">contains</span> 判据全部挂上 <span class="code-inline">grounded_by</span> 溯源门禁，反跑可红——成绩不是自己报的，是门禁判的。</li>
         </ul>
         <p>效果也公开：<span class="code-inline">docs/bench/AI友好度_20261126.md</span> 用 deepseek-flash 做了两臂实测——注入入口文档后，首轮通过率 65%、三轮内 80% 的任务能产出跑得通的代码；原始数据、失败清单和归因全部在仓库里，可以逐条复算。报告同时写明了没做到的部分：自愈目前靠人话错误文案，细粒度错误码还在补。</p>
       </div>
@@ -170,11 +174,12 @@
           <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
           {{公司.全称}}
         </div>
-        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
       </div>
       <div>
         <h4>站点</h4>
         <ul>
+<li><a href="/super.html">超级个体</a></li>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
@@ -191,6 +196,7 @@
           <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

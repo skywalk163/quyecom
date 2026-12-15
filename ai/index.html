@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ai.quye.com — 一人公司的 AI 工程底座</title>
-<meta name="description" content="把 Agent 从「会聊天」变成「能干活的团队」：hive 多机协同任务总线、lightharness 可改的智能体框架、光明中文编程语言。一个人、三台机器，跑出一条工程流水线。全部开源，不用注册。">
+<title>ai.quye.com — 让一个人成为超级个体</title>
+<meta name="description" content="把 Agent 从「会聊天」变成「能干活的团队」：光明中文编程语言、lightharness 可改的智能体框架、lightmem 共享记忆、hive 多机任务总线、hiveteam 公开看板。一个人、三台机器，跑出一条可验收的工程流水线。全部开源，不用注册。">
 <link rel="canonical" href="https://ai.quye.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ai.quye.com">
 <meta property="og:title" content="ai.quye.com — 一人公司的 AI 工程底座">
-<meta property="og:description" content="一个人 + 三台机器 = 一条业务线。Agent 的调度层、执行层、表达层，全部开源。">
+<meta property="og:description" content="一个人的判断 + 一队可验收的 Agent + 一份不会随人离开的记忆。全部开源。">
 <meta property="og:url" content="https://ai.quye.com/">
 <meta name="theme-color" content="#12161a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -40,8 +40,9 @@
       <a href="#problem">问题</a>
       <a href="#capability">能力</a>
       <a href="#scenario">场景</a>
-      <a href="#start">入场</a>
+<a href="#start">入场</a>
       <a href="#limit">边界</a>
+      <a href="https://quye.com/super.html">超级个体 <span aria-hidden="true">↗</span></a>
       <a href="https://quye.com/">quye.com <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
@@ -53,9 +54,9 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Oneperson Company · Agent Engineering</p>
-        <h1 class="display">一人公司的<br><em>AI 工程底座</em>。</h1>
-        <p class="lead">把 Agent 从「会聊天」变成「能干活的团队」。四个开源组件分别负责表达、执行、记忆和调度：会写、会做、记得住、能并行。你不需要雇运维团队，也不需要买 SaaS。</p>
+<p class="eyebrow">超级个体 · Agent Engineering</p>
+        <h1 class="display">让一个人，<br>也能是<em>一个团队</em>。</h1>
+        <p class="lead">把 Agent 从「会聊天」变成「能干活的团队」。五个开源组件分别负责表达、执行、记忆、调度和见证：会写、会做、记得住、能并行、可被核对。你不需要雇运维团队，也不需要买 SaaS。</p>
         <div class="hero-actions">
           <a class="btn" href="#start">怎么开始 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="https://github.com/skywalk163/hive" rel="noopener">看源码 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -161,17 +162,24 @@
 
       <div class="cards two-up">
         <article class="card">
-          <div class="card-top"><span class="card-name">lightmem</span><span class="tag">自托管</span></div>
+          <div class="card-top"><span class="card-name">lightmem</span><span class="tag tag-live">v2.4.1</span></div>
           <h3>让它记住你的业务，而不是每次重新认识你</h3>
           <p>一个常驻的记忆服务，所有 AI 通过 MCP 连到同一个它。客户背景、历史决策、业务规则沉淀一次持续复用；四层温度让该忘的按时忘，让该记的一直在。</p>
           <a class="card-link" href="https://quye.com/projects/lightmem.html">记忆层怎么工作 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">hive</span><span class="tag tag-live">可用</span></div>
+<div class="card-top"><span class="card-name">hive</span><span class="tag tag-live">v0.16.11</span></div>
           <h3>把活分出去，且不会打起来</h3>
-          <p>任务写成卡片放进 Git 仓库，多台机器上的 Agent 自己来领。领取靠 push 的原子性，一个任务只会被领走一次；机器挂了，租约到期自动重派。</p>
+          <p>任务写成卡片放进 Git 仓库，多台机器上的 Agent 自己来领。领取靠 push 的原子性，一个任务只会被领走一次；机器挂了，租约到期自动重派。12 月起还多一道闸门：卡面没登记的路径，提交会被直接拒绝。</p>
           <a class="card-link" href="https://quye.com/projects/hive.html">工作机制 <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="card-name">hiveteam</span><span class="tag tag-live">看板已上线</span></div>
+          <h3>让客户看见活是怎么干的</h3>
+          <p>hive 管卡片调度，Buzz 频道留签名证据，公开看板把「谁领了哪张卡、走到哪一步、交付了什么」实时摆出来。不用注册就能看，也不用相信我们的截图。</p>
+          <a class="card-link" href="https://quye.com/projects/hiveteam.html">看这个台面 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
@@ -182,7 +190,7 @@
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">light</span><span class="tag tag-live">v0.4.2</span></div>
+          <div class="card-top"><span class="card-name">light</span><span class="tag tag-live">v0.4.4</span></div>
           <h3>让中文成为一等公民</h3>
           <p>30 个永久冻结的核心字，向上叠出白话体、文言体、领域嵌入。写得像中文，编译出来是原生程序，还能直接引用 Python、C、Go 的库。</p>
           <a class="card-link" href="https://quye.com/projects/light.html">语言档案 <span class="arrow" aria-hidden="true">→</span></a>
@@ -417,7 +425,7 @@ python 运行.py examples/运行Web服务器.light
           <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
           {{公司.全称}}
         </div>
-        <p class="foot-desc">ai.quye.com 是极快软件的 AI 产品入口。母公司站点：<a href="https://quye.com/">quye.com</a>。</p>
+        <p class="foot-desc">ai.quye.com 是「超级个体」这套底座的产品入口。母公司站点：<a href="https://quye.com/">quye.com</a>。</p>
       </div>
       <div>
         <h4>平台</h4>
@@ -425,7 +433,8 @@ python 运行.py examples/运行Web服务器.light
           <li><a href="#problem">问题</a></li>
           <li><a href="#capability">能力</a></li>
           <li><a href="#scenario">场景</a></li>
-          <li><a href="#start">入场</a></li>
+<li><a href="#start">入场</a></li>
+          <li><a href="https://quye.com/super.html" rel="noopener">超级个体 ↗</a></li>
           <li><a href="https://quye.com/updates.html" rel="noopener">更新日志 ↗</a></li>
         </ul>
       </div>
@@ -436,6 +445,7 @@ python 运行.py examples/运行Web服务器.light
           <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/light" rel="noopener">light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

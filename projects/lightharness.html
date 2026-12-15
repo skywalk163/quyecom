@@ -35,7 +35,8 @@
       {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-    <nav class="nav" id="site-nav" aria-label="主导航">
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
       <a href="/projects.html" aria-current="page">技术资产</a>
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
@@ -66,6 +67,7 @@
         <p>lightharness 是用<strong>光明</strong>把 DeepSeek Harness 的核心子系统逐个重新实现的 Agent 框架。它跑得起来：有 Web 界面、有 CLI、有流式输出、有工具调用、有插件系统。</p>
         <p>但它的第一身份是<strong>压力测试</strong>。每写一个子系统，都会撞上「这门语言写不出来 / 写出来是错的 / 绕不过去」的地方，这些地方就是光明要改的清单。所以这个项目的产出有两份：一个能用的框架，和一份诚实的语言缺陷账。</p>
         <p>当前版本 <strong>v0.7.0-rc1</strong>，规模已经不小：280+ 个光明模块、9 万行 <span class="code-inline">.light</span> 代码、640+ 个示例，Windows / FreeBSD / Linux 三平台都有回归门禁，登记在册的语言缺陷 110+ 条。功能对标清单 380+ 条，每一条都能在仓库里查到证据。</p>
+        <p>12 月这一轮补的是<strong>「接得上自己的供应商」</strong>：自定义供应商的模型能进会话模型选择器、发送时按供应商路由、密钥单独落盘；模型声明按上游清单对齐（1M 上下文 / 256k 输出 / addition-only 工具更新），声明了才透传，没声明不写键。这类活看起来琐碎，但它决定了一个人能不能把手上三四个模型混着用而不串号。</p>
 
         <h3>能力范围</h3>
         <ul>
@@ -74,6 +76,7 @@
           <li><strong>plan 模式与目标续跑</strong>：<span class="code-inline">/plan</span> 先出计划、确认后再执行；一个目标可以最多续跑 64 轮，不用反复敲「继续」。</li>
           <li><strong>MCP 生态</strong>：挂载外部 MCP 服务器，工具面不再局限内置；系统提示会把 MCP 服务器名、技能、环境一起带进真实会话。</li>
           <li><strong>jet hub 与模型无关</strong>：任何 OpenAI 兼容接口都能接（DeepSeek、智谱、通义、本地 Ollama）；jet hub 把多个提供商聚成本地网关，每个会话可以单独选模型。</li>
+          <li><strong>自定义供应商</strong>：providers.json 里加的模型会出现在会话选择器，按供应商路由请求；密钥写 <span class="code-inline">provider-keys.json</span>，不勾「设为当前」也不会被丢掉。</li>
           <li><strong>插件系统</strong>：侧栏可启停内置插件（状态落盘），展开卡片能看该插件给 Agent 挂了哪些工具；输入 <span class="code-inline">owner/repo</span> 就能从 Git 克隆并动态加载外部插件。</li>
           <li><strong>任务队列</strong>：运行中可以排队、可以插话；流式输出时允许先中止当前流再切换会话。</li>
           <li><strong>跨平台</strong>：Windows（原生 PowerShell，免装 Git Bash）、FreeBSD、Linux 都跑过回归；Web 端口可固定，方便长期挂着。</li>
@@ -177,11 +180,12 @@ OPENAI_MODEL=deepseek-chat</pre>
           <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
           {{公司.全称}}
         </div>
-        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
       </div>
       <div>
         <h4>站点</h4>
         <ul>
+<li><a href="/super.html">超级个体</a></li>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
@@ -198,6 +202,7 @@ OPENAI_MODEL=deepseek-chat</pre>
           <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

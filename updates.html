@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — quye.com</title>
-<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.0.2。">
+<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.1.0。">
 <link rel="canonical" href="https://quye.com/updates.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="更新日志 — quye.com">
@@ -34,7 +34,8 @@
       {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
-    <nav class="nav" id="site-nav" aria-label="主导航">
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
       <a href="/projects.html">技术资产</a>
       <a href="/start.html">上手</a>
       <a href="/solutions.html">方案</a>
@@ -91,7 +92,21 @@
         </div>
         <p class="sec-desc">按版本倒序排列。只写能对上仓库记录的改动，改不了的不写。</p>
       </div>
-      <div class="stack">
+<div class="stack">
+        <div class="stack-item">
+          <span class="n">0.1.0</span>
+          <div>
+            <h3>2026-12-15 · 主线换成「超级个体」，项目版本与能力同步</h3>
+            <ul>
+              <li><strong>新增板块</strong>：超级个体页（<a href="/super.html">/super.html</a>），写定义、三个刻度、组织会发生的四次位移，以及六种「这套说法不成立」的情况；导航与页脚同步接入。结构性调整进次版本。</li>
+              <li><strong>新增项目</strong>：蜂巢小队 hiveteam 档案页（P0–P3 完成、P4 打磨中；线上看板 hiveteam.quye.com/dashboard；557 张卡的现场快照注明为 2026-12-08 实测，未达成项如实列出）。</li>
+              <li><strong>版本同步</strong>：光明 light 升至 v0.4.4（Agent 友善版：<span class="code-inline">--agent</span> 自查预设、文体 linter、123 题评测的 grounded_by 溯源门禁）；hive 更正为 v0.16.11 并补上 12 月三道闸门（路径漏登即拒、<span class="code-inline">prune --coord</span>、<span class="code-inline">--paths-from-commit</span>）；lightharness 补自定义供应商与 1M 上下文 / 256k 输出对齐；lightmem 补 Linux 适配、启动自检逃生开关与档位能力矩阵实测。</li>
+              <li><strong>叙事收敛</strong>：首页主张改为「让每个人都能成为超级个体」，能力区由四件扩为五件（表达 / 执行 / 记忆 / 协同 / 见证），资产表加 hiveteam 行，案例与边界口径不变。</li>
+              <li><strong>口径纪律</strong>：所有版本与数字以各自仓库的 CHANGELOG / STATUS 为唯一真源；快照日期改为 2026-12-15，sitemap 与页面数同步（19 条 / 21 页，含 404 不计入）。</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="stack-item">
           <span class="n">0.0.2</span>
           <div>
@@ -143,11 +158,12 @@
           <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
           {{公司.全称}}
         </div>
-        <p class="foot-desc">AI Agent 基础设施研发。{{公司.所在地}}。</p>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
       </div>
       <div>
         <h4>站点</h4>
         <ul>
+<li><a href="/super.html">超级个体</a></li>
           <li><a href="/start.html">上手</a></li>
           <li><a href="/projects.html">技术资产</a></li>
           <li><a href="/compare.html">选型对比</a></li>
@@ -164,6 +180,7 @@
           <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

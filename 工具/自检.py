@@ -60,7 +60,8 @@ OUT = ROOT / "出"
 产物必需 = [
     "index.html",
     "projects.html",
-    "projects/hive.html",
+"projects/hive.html",
+    "projects/hiveteam.html",
     "projects/light.html",
     "projects/lightharness.html",
     "projects/lightmem.html",
