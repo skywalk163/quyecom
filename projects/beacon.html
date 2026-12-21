@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯台 Beacon — OPC 编排层与治理层 | quye.com</title>
+<meta name="description" content="灯台 Beacon 是 OPC 底座的编排层与治理层：收目标、拆任务、派卡片、看进度、收结果；与 lightharness 是「灯台与灯」。2026-12-18 Windows 值守机定时器真触发夜跑：领 5 卡、完 5 张、失败 0、零人工；全量基线 1031 passed / 1 skipped / 0 failed。">
+<link rel="canonical" href="https://quye.com/projects/beacon.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="灯台 Beacon — 你不在的时候，公司还在运转">
+<meta property="og:description" content="OPC 编排层与治理层：收目标、拆任务、派卡片、看进度、收结果。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "灯台 Beacon",
+  "alternateName": "beacon",
+  "programmingLanguage": "Python",
+  "codeRepository": "https://github.com/skywalk163/beacon",
+  "description": "OPC 底座的编排层与治理层：收目标、拆任务、派卡片、看进度、收结果。",
+  "author": { "@type": "Organization", "name": "{{公司.全称}}" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=projects -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
+      <a href="/projects.html" aria-current="page">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/projects.html">技术资产</a><span>/</span>灯台 beacon</p>
+      <h1>你不在的时候，公司还在运转</h1>
+      <p class="lead">灯台 Beacon 是 OPC（一人公司）底座的<strong>编排层与治理层</strong>：不写代码、不干活，只做五件事——<strong>收目标、拆任务、派卡片、看进度、收结果</strong>。执行仍走既有链路（hive 派活 → agent 干活 → lightmem 沉淀 → 看板展示）。它与执行体 lightharness 的关系，是「灯台与灯」。</p>
+      <p class="lead" style="font-size:14.5px;color:var(--ink-3)">三远端公开仓库：GitHub · GitCode · Gitea（内网开发主仓）</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>它解决什么问题</h2>
+        <p>组件都有（任务总线、Agent、记忆、看板），但<strong>人肉当总线</strong>——手动领卡、手动沉淀、手动汇总——公司就只在你在线时运转。灯台把这根线自动化：</p>
+        <p><span class="code-inline">一句话目标 → 目标队列 → LLM 分解 → 风险分级审批 → 派活 → 看门狗值守 → 收口 → 共脑沉淀 → 晨间日报</span></p>
+        <p>整个过程人只出现在两处：<strong>高风险草稿审批</strong>和<strong>晨报阅读</strong>。</p>
+
+        <h3>一条链路的六段</h3>
+        <ul>
+          <li><strong>目标队列</strong>：一个目标一个 Markdown 文件（frontmatter + 正文），支持 CLI / cron / webhook 三种入口。</li>
+          <li><strong>智能分解</strong>：读目标 + 仓状态 + lightmem 共脑，拆成「一个 agent 一个会话」粒度的卡片草稿。</li>
+          <li><strong>风险分级审批</strong>：配置驱动（不是代码）；低风险自动发布，高风险（编译器核心 / main / 删数据 / 外发 / 凭据）人审。</li>
+          <li><strong>派活与看门狗</strong>：按 agent 能力表 + 拓扑排序发布到 hive；轮询超时、阻塞、失败、沉默四类异常，心跳 + 租约双判据。</li>
+          <li><strong>收口与汇报</strong>：landed → 读结果 → lightmem 沉淀（visibility=tenant）→ 更新目标状态；实时状态走看板 SSE，阶段结果走晨间日报。</li>
+          <li><strong>账本与安全治理</strong>：三级预算影子（目标 / 团队 / agent）、成本归属到卡；审批哈希链、岗位隔离、租户隔离、密钥零泄漏扫描。</li>
+        </ul>
+
+        <h3>治理版图：V11 ~ V14</h3>
+        <ul>
+          <li><strong>V11 组织权限</strong>：org / team / position、租户隔离、权限矩阵。</li>
+          <li><strong>V12 共脑知识库</strong>：五类知识产品、生命周期、检索增强、反馈闭环。</li>
+          <li><strong>V13 预设计三契约</strong>：应用模板 / 工作流 / 插件 SDK（目前只到 schema + 校验器，不创建实际「应用」实体）。</li>
+          <li><strong>V14 合规层</strong>：审批哈希链、岗位隔离、合规驾驶舱六维。</li>
+        </ul>
+      </div>
+
+      <div>
+        <dl class="spec">
+          <div><dt>定位</dt><dd>OPC 编排层与治理层</dd></div>
+          <div><dt>形态</dt><dd>Python CLI + 定时值守 + Web 控制台（八视图，2026-12-20 落地，见 docs/console.md）</dd></div>
+          <div><dt>全量基线</dt><dd>1031 passed / 1 skipped / 0 failed（Windows，2026-12-21 仓库基线）</dd></div>
+          <div><dt>真机夜跑</dt><dd>2026-12-18 Windows 值守机定时器真触发：5 卡 / 5 完成 / 0 失败 / 零人工</dd></div>
+          <div><dt>查缺补漏</dt><dd>scripts/audit_realistic.py 0 GAP</dd></div>
+          <div><dt>远端</dt><dd>GitHub · GitCode · Gitea 三远端同步 main</dd></div>
+          <div><dt>阶段</dt><dd>V11~V14 能力已落 · 预算与知识注入影子期进行中</dd></div>
+          <div><dt>许可</dt><dd>见仓库</dd></div>
+        </dl>
+
+        <div class="note" style="margin-top:22px">
+          <h3>真机夜跑的证据</h3>
+          <p>2026-12-18，Windows 值守机计划任务 <span class="code-inline">BeaconNightly</span> 真触发（LastTaskResult=0）：领 5 卡、完 5 张、失败 0、零人工；<span class="code-inline">verify_nogateway.json</span> 为 <span class="code-inline">ok=true</span>，并沉淀 5 条真 lightmem 记忆。仓库与值守机上目前只有 <span class="code-inline">night-2026-12-18</span> 一夜真产物——「连续 3 夜」还没有达成。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>和 lightharness、hive 是什么关系</h2>
+        <p>lightharness 是<strong>执行体</strong>，灯台是<strong>决定光投向哪条航线</strong>的那一层；hive 是<strong>任务总线</strong>，灯台是往总线上<strong>派活并盯到底</strong>的调度大脑。三者各管一段，可以分开用，也可以串成闭环。</p>
+        <p>灯台不产生新的执行能力，也不替代人的审批与验收——它只让「目标 → 卡片 → 结果 → 记忆」这条线在人不在的时候继续流动。</p>
+      </div>
+      <div class="note">
+        <h3>未达成项（如实列）</h3>
+        <ul>
+          <li><strong>预算影子期未满</strong>：三级预算仍是影子模式（只告警不熔断），≥2 周校准期预计约 2027-01-01 后结束。</li>
+          <li><strong>知识注入影子期未满</strong>：需连续 14 夜无误拆劣化，按当前进度预计约 2027-01-02 满期。</li>
+          <li><strong>V13 正式卡未开</strong>：目前只有预设计契约与校验器，未创建实际应用 / 工作流 / 插件实体。</li>
+          <li><strong>真人外部试测待补</strong>：控制台走查记录（docs/console.md §5）仍是待填模板，执行 agent 不冒充真人。</li>
+          <li><strong>连续夜跑未达成</strong>：真触发目前只有 2026-12-18 一夜；「连续 3 夜」仍需值守机继续跑。</li>
+        </ul>
+        <p style="margin-top:12px">列在这里，是为了让「真机夜跑 5 卡零人工」这句话有边界。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>相关阅读</h2>
+        <ul>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">GitHub 仓库 skywalk163/beacon</a>（README / docs/console.md / docs/runbook.md / scripts/audit_realistic.py）</li>
+          <li><a href="https://gitcode.com/skywalk163/beacon" rel="noopener">GitCode 镜像 skywalk163/beacon</a></li>
+          <li><a href="/projects/lightharness.html">lightharness · 与灯台互为「灯台与灯」的执行体 <span class="arrow" aria-hidden="true">→</span></a></li>
+          <li><a href="/projects/hive.html">hive · 灯台派活所走的任务总线 <span class="arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+        <p style="margin-top:18px">想看看这套东西怎么落到你自己的业务上？<a href="/contact.html">直接聊 <span class="arrow" aria-hidden="true">→</span></a>，或先读 <a href="/super.html">超级个体</a>。</p>
+      </div>
+      <div>
+        <p style="margin-top:6px">
+          <a class="btn" href="https://github.com/skywalk163/beacon" rel="noopener">GitHub 仓库 <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+        <p style="margin-top:14px">
+          <a class="btn btn-ghost" href="https://gitcode.com/skywalk163/beacon" rel="noopener">GitCode 镜像 <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+        <p style="margin-top:14px">
+          <a class="btn btn-ghost" href="/projects.html">回到技术资产 <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+<li><a href="/super.html">超级个体</a></li>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

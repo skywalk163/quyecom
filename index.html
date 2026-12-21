@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>去也 quye.com — {{公司.全称}} · 让每个人成为超级个体</title>
-<meta name="description" content="{{公司.全称}}官方网站。我们做让「一个人成为超级个体」的那层底座：中文编程语言光明、智能体框架 lightharness、共享记忆 lightmem、多机任务总线 hive。个体的能力上限不再等于他的工时。">
+<meta name="description" content="{{公司.全称}}官方网站。我们做让「一个人成为超级个体」的那层底座：中文编程语言光明、智能体框架 lightharness、共享记忆 lightmem、多机任务总线 hive、公开协作台 hiveteam、编排治理层灯台 beacon。个体的能力上限不再等于他的工时。">
 <link rel="canonical" href="https://quye.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="去也 quye.com">
@@ -61,7 +61,7 @@
       <div>
 <p class="eyebrow">{{公司.全称}}</p>
         <h1 class="display">让每个人，<br>都能成为<em>超级个体</em>。</h1>
-        <p class="lead">极快软件是一家很小的软件公司。我们把四件事做成了可运行的开源工程：中文能不能被直接写成程序、Agent 的执行层能不能被读懂和改写、干完的活记不记得住、多台机器上的 Agent 能不能不打架地协同。合起来，它改变的不是「AI 有多聪明」，而是<strong>一个人能交出去多少活、又能验收多少活</strong>。</p>
+        <p class="lead">极快软件是一家很小的软件公司。我们把六件事做成了可运行的开源工程：中文能不能被直接写成程序、Agent 的执行层能不能被读懂和改写、干完的活记不记得住、多台机器上的 Agent 能不能不打架地协同、过程能不能被公开核对，以及你不在的时候它们能不能自己运转。合起来，它改变的不是「AI 有多聪明」，而是<strong>一个人能交出去多少活、又能验收多少活</strong>。</p>
         <div class="hero-actions">
           <a class="btn" href="/super.html">超级个体是怎么长的 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/start.html">十分钟装一个</a>
@@ -118,7 +118,7 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
 
   <div class="facts">
     <div class="wrap facts-grid">
-<div class="fact"><span class="fact-num">05</span><span class="fact-label">活跃开源项目</span></div>
+<div class="fact"><span class="fact-num">06</span><span class="fact-label">活跃开源项目</span></div>
       <div class="fact"><span class="fact-num">30</span><span class="fact-label">光明 L0 核心字（永久冻结）</span></div>
       <div class="fact"><span class="fact-num">9400+</span><span class="fact-label">光明全量门用例（0 失败快照）</span></div>
       <div class="fact"><span class="fact-num">0</span><span class="fact-label">hive 需要的中央数据库</span></div>
@@ -168,9 +168,9 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
       <div class="sec-head">
         <div>
 <span class="idx">01 / 能力</span>
-<h2>五件东西，拼成「一个人的工程团队」</h2>
+<h2>六件东西，拼成「一个人的工程团队」</h2>
         </div>
-        <p class="sec-desc">它们不是五个互不相干的仓库。语言负责表达，框架负责执行，记忆负责延续，总线负责让多台机器一起执行，看板负责让过程可核。缺任何一件，个体就退回「高级一点的对话框」。</p>
+        <p class="sec-desc">它们不是六个互不相干的仓库。语言负责表达，框架负责执行，记忆负责延续，总线负责让多台机器一起执行，看板负责让过程可核，灯台负责编排与治理。缺任何一件，个体就退回「高级一点的对话框」。</p>
       </div>
 
       <div class="cards two-up">
@@ -207,6 +207,13 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <h3>蜂巢小队 · 把过程摆到台面上</h3>
           <p>一张卡一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。一个人干完整个项目这句话，因此变得可核——不靠规模背书，靠过程背书。</p>
           <a class="card-link" href="/projects/hiveteam.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><span class="card-name">beacon</span><span class="tag tag-live">控制台已落地</span></div>
+          <h3>灯台 · OPC 编排层与治理层</h3>
+          <p>收目标、拆任务、派卡片、看进度、收结果。2026-12-18 Windows 值守机定时器真触发：领 5 卡、完 5 张、失败 0、零人工；V11~V14 补齐组织权限、共脑知识库、预设计契约与合规层。它与 lightharness 的关系，是「灯台与灯」。</p>
+          <a class="card-link" href="/projects/beacon.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -278,6 +285,12 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
             <td>一人公司的 Agent 协作工作台，签名证据 · 公开看板</td>
             <td class="mono">P0–P3 完成 · P4 中</td>
             <td class="mono"><a href="https://github.com/skywalk163/hiveteam" rel="noopener">github/skywalk163/hiveteam</a></td>
+          </tr>
+          <tr>
+            <td><a href="/projects/beacon.html">灯台 beacon</a></td>
+            <td>OPC 编排层与治理层，收目标 · 拆任务 · 派卡片 · 收结果</td>
+            <td class="mono">1031 passed · 控制台八视图</td>
+            <td class="mono"><a href="https://github.com/skywalk163/beacon" rel="noopener">github/skywalk163/beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></td>
           </tr>
           <tr>
             <td><a href="https://github.com/skywalk163/lighting" rel="noopener">积木库 lighting</a></td>
@@ -353,6 +366,7 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

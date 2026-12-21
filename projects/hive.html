@@ -128,6 +128,7 @@
 
           <h3>分派是能力感知的</h3>
           <p><span class="code-inline">dispatch</span> 不是轮询：它看 agent 的能力标签、当前负载、任务依赖、以及 <span class="code-inline">paths</span> 声明的路径冲突。Windows 机器没有 CLI agent，就只接 <span class="code-inline">verify</span> 卡；写代码的卡留给有执行能力的机器。平台差异不是例外处理，是任务属性。</p>
+          <p>12-18 启动的性能批次（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）与声誉影子（T-0890，只写影子日志、不改真实排序、默认关闭）属于未发布批次；当前版本口径仍以仓库 <span class="code-inline">hive.py VERSION = 0.16.11</span> 为准，等发布批次归集后再升版本号。</p>
 
           <h3>12 月补的三道闸门：从「能排队」到「排得干净」</h3>
           <ul>
@@ -239,6 +240,7 @@ python3 hive/hive.py --dir hive work --agent fb88</pre>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

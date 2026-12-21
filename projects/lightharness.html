@@ -67,7 +67,7 @@
         <p>lightharness 是用<strong>光明</strong>把 DeepSeek Harness 的核心子系统逐个重新实现的 Agent 框架。它跑得起来：有 Web 界面、有 CLI、有流式输出、有工具调用、有插件系统。</p>
         <p>但它的第一身份是<strong>压力测试</strong>。每写一个子系统，都会撞上「这门语言写不出来 / 写出来是错的 / 绕不过去」的地方，这些地方就是光明要改的清单。所以这个项目的产出有两份：一个能用的框架，和一份诚实的语言缺陷账。</p>
         <p>当前版本 <strong>v0.7.0-rc1</strong>，规模已经不小：280+ 个光明模块、9 万行 <span class="code-inline">.light</span> 代码、640+ 个示例，Windows / FreeBSD / Linux 三平台都有回归门禁，登记在册的语言缺陷 110+ 条。功能对标清单 380+ 条，每一条都能在仓库里查到证据。</p>
-        <p>12 月这一轮补的是<strong>「接得上自己的供应商」</strong>：自定义供应商的模型能进会话模型选择器、发送时按供应商路由、密钥单独落盘；模型声明按上游清单对齐（1M 上下文 / 256k 输出 / addition-only 工具更新），声明了才透传，没声明不写键。这类活看起来琐碎，但它决定了一个人能不能把手上三四个模型混着用而不串号。</p>
+        <p>12 月这一轮补的是<strong>「接得上自己的供应商」</strong>：自定义供应商的模型能进会话模型选择器、发送时按供应商路由、密钥单独落盘；模型声明按上游清单对齐（1M 上下文 / 256k 输出 / addition-only 工具更新），声明了才透传，没声明不写键。这类活看起来琐碎，但它决定了一个人能不能把手上三四个模型混着用而不串号。随后 T-1133~T-1136 把四平台全量 CI 收口（Windows / POSIX 回归清零、超时与并行护栏），T-1147 修复了旧会话迁移路径重复拼接导致的启动崩溃。</p>
 
         <h3>能力范围</h3>
         <ul>
@@ -203,6 +203,7 @@ OPENAI_MODEL=deepseek-chat</pre>
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技术资产 — quye.com</title>
-<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、lightmem 共享记忆、hive 多机协同任务总线、hiveteam 协作工作台。含定位、关键机制、当前状态与明确边界。">
+<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、lightmem 共享记忆、hive 多机协同任务总线、hiveteam 协作工作台、灯台 beacon 编排治理层。含定位、关键机制、当前状态与明确边界。">
 <link rel="canonical" href="https://quye.com/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="技术资产 — quye.com">
-<meta property="og:description" content="四个开源项目，一条 Agent 工程流水线。">
+<meta property="og:description" content="六个开源项目，一条从表达、执行、协同到治理的 Agent 工程流水线。">
 <meta name="theme-color" content="#12161a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -43,7 +43,7 @@
   <div class="page-head">
     <div class="wrap">
       <p class="crumb"><a href="/">首页</a><span>/</span>技术资产</p>
-      <h1>五个仓库，一条从表达到见证的链路</h1>
+      <h1>六个仓库，一条从表达到治理的链路</h1>
       <p class="lead">这里的每一个项目都按「档案」写，不按「宣传」写：它是什么、怎么做到的、现在到哪一步、以及它明确做不到什么。</p>
     </div>
   </div>
@@ -99,6 +99,15 @@
         <article class="stack-item">
           <span class="n">A—06</span>
           <div>
+            <h3><a href="/projects/beacon.html">灯台 beacon · OPC 编排层与治理层</a></h3>
+            <p>不写代码、不干活，只做五件事：收目标、拆任务、派卡片、看进度、收结果。2026-12-18 Windows 值守机定时器真触发：领 5 卡、完 5 张、失败 0、零人工；V11~V14 补齐组织权限、共脑知识库、预设计三契约与合规层；2026-12-20 Web 控制台八视图落地。它与 lightharness 的关系，是「灯台与灯」。</p>
+            <p style="margin-top:10px"><a class="card-link" href="/projects/beacon.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
+
+        <article class="stack-item">
+          <span class="n">A—07</span>
+          <div>
             <h3><a href="https://github.com/skywalk163/lighting" rel="noopener">积木库 lighting · 光明生态的可复用件</a></h3>
             <p>按领域归类的光明代码积木，覆盖排序、数据、类型、系统、统计、数学、密码、网络等方向，规模在万个文件量级。定位是「拿来即用的零件」，不是标准库的替代品。</p>
             <p style="margin-top:10px"><a class="card-link" href="https://github.com/skywalk163/lighting" rel="noopener">前往仓库 <span class="arrow" aria-hidden="true">↗</span></a></p>
@@ -113,13 +122,20 @@
       <div class="sec-head">
         <div>
           <span class="idx">最近更新</span>
-          <h2>2026 年 12 月：四个项目各跨一档</h2>
+          <h2>2026 年 12 月：从表达、执行到治理，各跨一档</h2>
         </div>
         <p class="sec-desc">只写能对上仓库记录的事。每次更新后我们都会复核这一页，数字对不上就改这一页。</p>
       </div>
       <div class="stack">
         <div class="stack-item">
-<span class="n">12-15</span>
+          <span class="n">12-21</span>
+          <div>
+            <h3>灯台 beacon：真机夜跑 5 卡零人工，Web 控制台八视图落地</h3>
+            <p>2026-12-18 Windows 值守机定时器真触发：领 5 卡、完 5 张、失败 0、零人工，<span class="code-inline">verify_nogateway ok=true</span>，5 条真 lightmem 记忆；全量基线 1031 passed / 1 skipped / 0 failed。2026-12-20 控制台八视图（总览 / 目标 / 审批 / 派活 / 看板 / 知识库 / 夜跑 / 合规与成本）落地，见 docs/console.md。预算与知识注入影子期未满，V13 正式卡未开，真人外部试测待补。</p>
+          </div>
+        </div>
+        <div class="stack-item">
+          <span class="n">12-15</span>
           <div>
             <h3>lightharness v0.7.0-rc1：自定义供应商打通，模型声明对齐 1M</h3>
             <p>自定义供应商的模型进入会话模型选择器、发送时按供应商路由、密钥单独落盘（<span class="code-inline">provider-keys.json</span>）；设置-模型补齐「编辑」卡。模型面按上游清单对齐 DeepSeek-V4.1-Flash 的能力声明：1,048,576 上下文、256k 输出、addition-only 工具更新，声明了才透传，没声明不写键。</p>
@@ -162,12 +178,12 @@
       <div>
         <span class="idx">组合方式</span>
         <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:14px">它们怎么拼在一起</h2>
-        <p style="color:var(--ink-2);font-size:15px;max-width:34em">语言是表达层，框架是执行层，记忆是延续层，总线是调度层。单看任何一个都只是「又一个开源项目」，合起来才是一种生产方式的雏形：一个人写需求，Agent 带着上下文去干，多台机器并行执行，结果回到一个可审计的队列里。</p>
+        <p style="color:var(--ink-2);font-size:15px;max-width:34em">语言是表达层，框架是执行层，记忆是延续层，总线是调度层，看板是见证层，灯台是编排与治理层。单看任何一个都只是「又一个开源项目」，合起来才是一种生产方式的雏形：一个人写需求，Agent 带着上下文去干，多台机器并行执行，结果回到一个可审计的队列里。</p>
       </div>
       <div class="note">
         <h3>关于「还在开发中」</h3>
         <ul>
-          <li>四个项目都在活跃迭代，接口和行为会变。</li>
+          <li>六个项目都在活跃迭代，接口和行为会变。</li>
           <li>我们不会把路线图说成已交付的功能。</li>
           <li>用于生产前，请先在自己的环境里跑通最小闭环。</li>
           <li>发现问题欢迎直接开 issue，比邮件快。</li>
@@ -221,6 +237,7 @@
           <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
           <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
         </ul>
       </div>
     </div>
