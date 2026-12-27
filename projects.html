@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>技术资产 — quye.com</title>
-<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、lightmem 共享记忆、hive 多机协同任务总线、hiveteam 协作工作台、灯台 beacon 编排治理层。含定位、关键机制、当前状态与明确边界。">
+<meta name="description" content="极快软件的开源技术资产档案：光明中文编程语言、lightharness 智能体框架、lightmem 共享记忆、hive 多机协同任务总线、hiveteam 协作工作台、灯台 beacon 编排治理层、liang 量化研究底座。含定位、关键机制、当前状态与明确边界。">
 <link rel="canonical" href="https://quye.com/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="技术资产 — quye.com">
-<meta property="og:description" content="六个开源项目，一条从表达、执行、协同到治理的 Agent 工程流水线。">
+<meta property="og:description" content="七个开源项目，一条从表达、执行、协同、治理到研究的 Agent 工程流水线。">
 <meta name="theme-color" content="#12161a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
@@ -43,7 +43,7 @@
   <div class="page-head">
     <div class="wrap">
       <p class="crumb"><a href="/">首页</a><span>/</span>技术资产</p>
-      <h1>六个仓库，一条从表达到治理的链路</h1>
+      <h1>七个仓库，一条从表达到治理与研究的链路</h1>
       <p class="lead">这里的每一个项目都按「档案」写，不按「宣传」写：它是什么、怎么做到的、现在到哪一步、以及它明确做不到什么。</p>
     </div>
   </div>
@@ -64,7 +64,7 @@
           <span class="n">A—02</span>
           <div>
             <h3><a href="/projects/lightharness.html">lightharness · 用光明复刻的 Agent 框架</a></h3>
-            <p>流式对话、工具调用、插件启停与热加载，已接 MCP 生态与 jet hub 多提供商网关；plan 模式、目标续跑、4×5 模式组合、任务队列都跑通了。兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。复刻不是目的，目的是验证：一门中文语言到底能不能承载一个真实规模的智能体系统，以及哪些地方必须改进。</p>
+            <p>流式对话、工具调用、插件启停与热加载，已接 MCP 生态与 jet hub 多提供商网关；plan 模式、目标续跑、4×5 模式组合、任务队列都跑通了。12 月批 A 原生编译 30/30 通过、属性式残留清零，四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）。兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/lightharness.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -73,7 +73,7 @@
           <span class="n">A—03</span>
           <div>
             <h3><a href="/projects/lightmem.html">光明记忆 lightmem · 多 Agent 共享的记忆服务</a></h3>
-            <p>一个常驻进程，不是某个 AI 的插件。所有 AI 通过 MCP 连到同一个它，一个 AI 定下的结论另一个 AI 直接查得到。四层温度分层管住「什么该忘」，多路信号融合负责「什么该想起」，每个 Agent 一份 token 决定「谁看得见」。</p>
+            <p>一个常驻进程，不是某个 AI 的插件。所有 AI 通过 MCP 连到同一个它，一个 AI 定下的结论另一个 AI 直接查得到。四层温度分层管住「什么该忘」，多路信号融合负责「什么该想起」，每个 Agent 一份 token 决定「谁看得见」。12 月轻量升级合入（默认关闭），安全升级 0.88 有条件 GO、蓝绿隔离 GO（生产未启用）。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/lightmem.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -82,7 +82,7 @@
           <span class="n">A—04</span>
           <div>
             <h3><a href="/projects/hive.html">蜂巢 hive · 多机 Agent 协同的任务总线</a></h3>
-            <p>把 Git 仓库当任务队列：总控写任务卡，worker 自己拉取、原子领取、在独立 worktree 里干活、把结构化结果推回。没有中央数据库，没有入站端口，没有共享目录。一台机器关机，任务会被租约回收重派。</p>
+            <p>把 Git 仓库当任务队列：总控写任务卡，worker 自己拉取、原子领取、在独立 worktree 里干活、把结构化结果推回。没有中央数据库，没有入站端口，没有共享目录。一台机器关机，任务会被租约回收重派。12-22 发布 v0.17.00（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/hive.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -91,7 +91,7 @@
           <span class="n">A—05</span>
           <div>
             <h3><a href="/projects/hiveteam.html">蜂巢小队 hiveteam · 一人公司的 Agent 协作工作台</a></h3>
-            <p>hive 管卡片调度，这里把过程摆到台面上：一张卡 = 一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。它的用途只有一个——让「一个人干完整个项目」这句话变得可核，而不是靠规模背书。</p>
+            <p>hive 管卡片调度，这里把过程摆到台面上：一张卡 = 一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。12 月 Demo Agent 改为零配置开箱即用并上线 <span class="code-inline">/agents.html</span> 对外接入页；真实外部 agent 试用反馈待补。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/hiveteam.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a> <a class="card-link" style="margin-left:14px" href="https://hiveteam.quye.com/dashboard" rel="noopener">线上看板 <span class="arrow" aria-hidden="true">↗</span></a></p>
           </div>
         </article>
@@ -100,7 +100,7 @@
           <span class="n">A—06</span>
           <div>
             <h3><a href="/projects/beacon.html">灯台 beacon · OPC 编排层与治理层</a></h3>
-            <p>不写代码、不干活，只做五件事：收目标、拆任务、派卡片、看进度、收结果。2026-12-18 Windows 值守机定时器真触发：领 5 卡、完 5 张、失败 0、零人工；V11~V14 补齐组织权限、共脑知识库、预设计三契约与合规层；2026-12-20 Web 控制台八视图落地。它与 lightharness 的关系，是「灯台与灯」。</p>
+            <p>不写代码、不干活，只做五件事：收目标、拆任务、派卡片、看进度、收结果。V11 组织权限、V12 知识管线、V13 应用平台、V14 合规层 43 卡收口，全量基线 1255 passed / 2 skipped / 0 failed；Web 控制台八视图落地。预算与知识注入影子期未到期，真人外部试测待补。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/beacon.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -113,6 +113,15 @@
             <p style="margin-top:10px"><a class="card-link" href="https://github.com/skywalk163/lighting" rel="noopener">前往仓库 <span class="arrow" aria-hidden="true">↗</span></a></p>
           </div>
         </article>
+
+        <article class="stack-item">
+          <span class="n">A—08</span>
+          <div>
+            <h3><a href="/projects/liang.html">liang 量化研究 · 从数据到虚拟模拟盘的策略研究底座</a></h3>
+            <p>12 月从零做到 v0.5：数据校验、无未来函数对拍、防过拟合、组合风控、PIT 历史成分股快照、虚拟模拟盘与自动研究流水线。仅虚拟资金模拟，不接真钱、不荐股；真实 PIT 数据验收报告与 paper→online 观察期仍待补。</p>
+            <p style="margin-top:10px"><a class="card-link" href="/projects/liang.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -122,11 +131,18 @@
       <div class="sec-head">
         <div>
           <span class="idx">最近更新</span>
-          <h2>2026 年 12 月：从表达、执行到治理，各跨一档</h2>
+          <h2>2026 年 12 月：从表达、执行到治理与研究，各跨一档</h2>
         </div>
         <p class="sec-desc">只写能对上仓库记录的事。每次更新后我们都会复核这一页，数字对不上就改这一页。</p>
       </div>
       <div class="stack">
+        <div class="stack-item">
+          <span class="n">12-25</span>
+          <div>
+            <h3>一周进展（12-18~12-25）：原生编译、记忆升级、灯台收口、量化 v0.5</h3>
+            <p>窗口内创建或关闭 290 张卡、266 张有 results 记录、合计 76.8 小时、12 个 agent。lightharness 批 A 原生 30/30 通过、四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）；light v0.4.5 tag/wheel 就绪、v0.4.6 补 <span class="code-inline">python -m light</span>（PyPI 待办）；lightmem 轻量升级合入，安全升级 0.88 有条件 GO、蓝绿隔离 GO（生产未启用）；beacon V11~V14 43 卡收口、1255 passed；liang 从零到 v0.5（仅虚拟资金模拟）；hiveteam Demo Agent 零配置 + <span class="code-inline">/agents.html</span>；hive 0.17.00；lightplugin JEPA 视觉插件。</p>
+          </div>
+        </div>
         <div class="stack-item">
           <span class="n">12-21</span>
           <div>

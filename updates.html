@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — quye.com</title>
-<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.2.0。">
+<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.3.0。">
 <link rel="canonical" href="https://quye.com/updates.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="更新日志 — quye.com">
@@ -93,6 +93,23 @@
         <p class="sec-desc">按版本倒序排列。只写能对上仓库记录的改动，改不了的不写。</p>
       </div>
 <div class="stack">
+        <div class="stack-item">
+          <span class="n">0.3.0</span>
+          <div>
+            <h3>2026-12-26 · 同步 12-18~12-25 一周进展：原生编译、记忆升级、灯台收口、量化 v0.5</h3>
+            <ul>
+              <li><strong>一周总览</strong>：hive 看板窗口内创建或关闭 <strong>290 张卡</strong>（done 283、closed 5、assigned 1、ready 1），其中 266 张有 results 记录，在案执行时长合计 <strong>76.8 小时</strong>，参与 agent 12 个——统计覆盖顶层与 beacon / hiveteam / liang 子板。</li>
+              <li><strong>lightharness</strong>：批 A 原生编译 <strong>30/30 通过、0 失败</strong>，属性式残留 16 → 0（Windows 实跑 1177.5 秒）；四平台独立产物（Linux x64、Windows x64、macOS x64/arm64）均 <strong>built</strong>，签名 / 公证 / 真实 LLM API 验收仍 blocked / pending；<span class="code-inline">scripts/ci_test.py</span> 全量 0 failed。</li>
+              <li><strong>light 编译器</strong>：补 runtime / codegen 与一批内建，修 <span class="code-inline">open().readline()</span> 挂起、<span class="code-inline">尝试</span> 栈泄漏等缺陷；<strong>v0.4.5 tag/wheel</strong> 已就绪（REPL 修复 + <span class="code-inline">python -m light</span> 入口补全为 v0.4.6），<strong>PyPI 上传待办</strong>。</li>
+              <li><strong>lightmem</strong>：轻量升级合入（上下文卸载 + 任务画布，6 个 MCP 工具，相对全量输出减少 54.01%，默认关闭）；安全升级第一层 <strong>0.88 真机有条件 GO</strong>（统一升级 7 阶段 / 16 项验证，回滚演练通过，MinIO 远端归档 BLOCKED）；蓝绿热替换第二层隔离真机复验 <strong>GO</strong>（主流量 829 + 回滚 367 请求原始 5xx=0、断连 0、单写者 134 次采样 0 违反），<strong>0.88 生产仍直连内核，第二层默认不部署</strong>。</li>
+              <li><strong>beacon 灯台</strong>：V11 组织权限、V12 知识管线、V13 应用平台、V14 合规层 <strong>43 卡收口</strong>，全量基线 1031 → <strong>1255 passed / 2 skipped / 0 failed</strong>；Web 控制台八视图落地。边界：预算影子期约 2027-01-01、知识注入影子期约 2027-01-02 未到期，真人外部试测待补，连续 3 夜在周报窗口内未达。</li>
+              <li><strong>liang 量化研究</strong>：从零到 <strong>v0.5</strong>（M0–M8 基础能力、PIT 历史成分股快照、策略注册表与虚拟模拟盘、研究到上线五阶段演练）；<strong>仅虚拟资金模拟，不接真钱、不荐股</strong>，真实 PIT 数据验收报告与 paper→online 观察期仍待补。</li>
+              <li><strong>hiveteam / hive / lightplugin</strong>：hiveteam Demo Agent <strong>零配置开箱即用</strong>（defaults.json）并上线 <span class="code-inline">/agents.html</span> 对外接入页（含三种接入方式、Demo 一键上手、看板入口、部署清单），真实外部 agent 试用反馈待补；hive 发布 <strong>v0.17.00</strong>；lightplugin 落地 JEPA 视觉插件三工具、以图搜图 TopK 与缓存复用。</li>
+              <li><strong>站点同步</strong>：新增 <a href="/projects/liang.html">liang 量化研究档案页</a>，刷新 beacon / lightharness / lightmem / hiveteam / hive / light 档案数字与首页、项目页、AI 落地页版本；版本真源见 <span class="code-inline">数据/版本.json</span>，快照更新为 2026-12-26。</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="stack-item">
           <span class="n">0.2.0</span>
           <div>

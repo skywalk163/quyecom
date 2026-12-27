@@ -95,7 +95,8 @@
 
       <div>
         <dl class="spec">
-          <div><dt>当前版本</dt><dd>v0.4.4（Agent 友善版）</dd></div>
+          <div><dt>当前版本</dt><dd>v0.4.6（0.4.5 REPL 修复 + 0.4.6 模块入口）</dd></div>
+          <div><dt>发行状态</dt><dd>v0.4.5 tag / wheel 已就绪，PyPI 上传待办</dd></div>
           <div><dt>状态</dt><dd>活跃开发 · 缺陷账公开</dd></div>
           <div><dt>核心字</dt><dd>30（L0，永久冻结）</dd></div>
           <div><dt>原生能力</dt><dd>711 项（内置 411 + 运行时 262）</dd></div>
@@ -137,7 +138,9 @@
           <li><strong>自查预设（0.4.4）</strong>：<span class="code-inline">light ai check --agent</span> 把 <span class="code-inline">--strict --fast</span> 打成一个预设，退出码契约不变，Agent 高频自查不用每次拼参数。</li>
           <li><strong>文体收敛（0.4.4）</strong>：<span class="code-inline">light ai lint --style=工程体|教学体</span> 只告警不阻塞，让机写代码在风格上先过一遍。</li>
           <li><strong>评测可溯源（0.4.4）</strong>：LightAgentBench 123 题的 <span class="code-inline">contains</span> 判据全部挂上 <span class="code-inline">grounded_by</span> 溯源门禁，反跑可红——成绩不是自己报的，是门禁判的。</li>
+          <li><strong>REPL 与模块入口（0.4.5 / 0.4.6）</strong>：修掉 <span class="code-inline">light repl</span> 启动崩溃并把 banner 版本号接到唯一真源；0.4.6 补齐顶层 <span class="code-inline">light</span> 包，<span class="code-inline">python -m light repl</span> 与 <span class="code-inline">python -m light --version</span> 真正可用。v0.4.5 tag / wheel 已就绪，<strong>PyPI 上传待办</strong>。</li>
         </ul>
+        <p>12 月这一轮为 lightharness 原生腿补了一批 runtime / codegen 与内建（进程 / 管道 / 流句柄、线程与 os 门面、类构造关键字实参按形参名绑定、LLVM14 兼容），修复 <span class="code-inline">open().readline()</span> 原生挂起、<span class="code-inline">尝试</span> 块内返回 / 跳出 / 继续未弹 try 栈导致的 SIGSEGV 等缺陷，并完成跨平台 CI 与 CRLF 行尾治理。</p>
         <p>效果也公开：<span class="code-inline">docs/bench/AI友好度_20261126.md</span> 用 deepseek-flash 做了两臂实测——注入入口文档后，首轮通过率 65%、三轮内 80% 的任务能产出跑得通的代码；原始数据、失败清单和归因全部在仓库里，可以逐条复算。报告同时写明了没做到的部分：自愈目前靠人话错误文案，细粒度错误码还在补。</p>
       </div>
       <div class="note">

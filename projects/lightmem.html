@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光明记忆 lightmem — 多 Agent 共享的记忆服务 | quye.com</title>
-<meta name="description" content="lightmem（光明记忆 LIMS）是一个独立运行的记忆服务：原生 MCP、13 个工具、四层温度分层、多信号融合检索，多个 AI 连同一个它即可共享记忆。四档可缩放部署，solo 档零外部依赖。">
+<meta name="description" content="lightmem（光明记忆 LIMS）是一个独立运行的记忆服务：原生 MCP、13 个工具、四层温度分层、多信号融合检索；轻量升级合入，安全升级 0.88 有条件 GO，蓝绿隔离 GO（生产未启用）。">
 <link rel="canonical" href="https://quye.com/projects/lightmem.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="光明记忆 lightmem — 多 Agent 共享的记忆服务">
@@ -85,6 +85,14 @@
 
         <h3>12 月这一轮：从「在我的机器上」到「在别人的机器上」</h3>
         <p>一个记忆服务只有跨机器跨平台可用，才算真的服务。这一轮补的四件事都很朴素：Linux 适配收口；启动自检加显式逃生开关（默认强制，起不来时能查能关）；rc.d 守护进程修掉跨实例撞车；档位能力矩阵补上向量检索在规模化之后的退化实测。四档部署口径不变——solo 档仍然是一个 SQLite 文件、零外部依赖。</p>
+
+        <h3>12-18~12-25：轻量升级、安全升级与蓝绿热替换</h3>
+        <ul>
+          <li><strong>轻量升级（已合入，默认关闭）</strong>：上下文卸载 + 任务画布（6 个 <span class="code-inline">lightmem_canvas_*</span> MCP 工具，按需下钻，相对全量输出减少 <strong>54.01%</strong> UTF-8 字节、16/16 关键细节可恢复）；版本化 Skill 资产与治理状态机 + 持久审计；召回硬预算与 Loadout 装配。异步提炼 / 混合检索任务判 <strong>defer</strong>（证据不足，未实现）。</li>
+          <li><strong>安全升级第一层（0.88 真机有条件 GO）</strong>：升级状态机 / 清单 / 锁 / 回滚、PG 与 SQLite 备份隔离恢复演练、原子安装、rc.d 与 MCP 鉴权保留；统一命令升级 7 阶段、16 项验证全 true，备份 8 项，回滚演练 <span class="code-inline">rolled_back / restored / verified</span> 且数据未被覆盖。MinIO 远端归档 <strong>BLOCKED</strong> 如实记录。</li>
+          <li><strong>蓝绿热替换第二层（隔离真机 GO，生产未启用）</strong>：修掉写门控根因（handoff 窗口写请求有界排队 + 在途写 drain，switch / rollback 同保护）后真机复验：主流量 829 + 回滚 367 请求原始 5xx=0、断连 0、单写者 134 次采样 0 违反、幂等重复 0、<span class="code-inline">production_untouched=true</span>。<strong>0.88 生产仍直连内核，第二层默认不部署</strong>；首次接管仍需维护窗口，不承诺网关自身升级零停机或 Solo SQLite 严格零中断。</li>
+          <li><strong>JEPA 视觉插件</strong>：可选图像向量与 <span class="code-inline">jepa-server</span> 真机 e2e，不改变默认 solo 路径。</li>
+        </ul>
       </div>
 
       <div>
@@ -96,6 +104,7 @@
           <div><dt>真实使用</dt><dd>family · PostgreSQL + pgvector</dd></div>
           <div><dt>隔离</dt><dd>tenant / private + 每 Agent 一份 token</dd></div>
           <div><dt>可缩放</dt><dd>solo / family / smb / enterprise</dd></div>
+          <div><dt>升级与蓝绿</dt><dd>0.88 有条件 GO · 蓝绿隔离 GO（生产未启用）</dd></div>
           <div><dt>SDK</dt><dd>JavaScript · Python</dd></div>
         </dl>
 

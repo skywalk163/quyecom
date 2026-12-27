@@ -128,7 +128,7 @@
 
           <h3>分派是能力感知的</h3>
           <p><span class="code-inline">dispatch</span> 不是轮询：它看 agent 的能力标签、当前负载、任务依赖、以及 <span class="code-inline">paths</span> 声明的路径冲突。Windows 机器没有 CLI agent，就只接 <span class="code-inline">verify</span> 卡；写代码的卡留给有执行能力的机器。平台差异不是例外处理，是任务属性。</p>
-          <p>12-18 启动的性能批次（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）与声誉影子（T-0890，只写影子日志、不改真实排序、默认关闭）属于未发布批次；当前版本口径仍以仓库 <span class="code-inline">hive.py VERSION = 0.16.11</span> 为准，等发布批次归集后再升版本号。</p>
+          <p>12-18 启动的性能批次（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）已随 <strong>v0.17.00</strong>（12-22 发布收口）发布；声誉影子（T-0890，只写影子日志、不改真实排序、默认关闭）仍属观察能力。当前版本口径以仓库 <span class="code-inline">hive.py VERSION = 0.17.00</span> 为准。</p>
 
           <h3>12 月补的三道闸门：从「能排队」到「排得干净」</h3>
           <ul>
@@ -144,7 +144,7 @@
         <div>
           <dl class="spec">
             <div><dt>语言</dt><dd>Python（核心纯标准库）</dd></div>
-            <div><dt>状态</dt><dd>v0.16.11 · 按任务卡迭代</dd></div>
+            <div><dt>状态</dt><dd>v0.17.00 · 按任务卡迭代</dd></div>
             <div><dt>基础设施</dt><dd>只需一个 Git 远程仓</dd></div>
             <div><dt>并发模型</dt><dd>拉取式 worker · 每机一 agent</dd></div>
             <div><dt>一致性</dt><dd>push 原子性 + 租约 + fencing</dd></div>

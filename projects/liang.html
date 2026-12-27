@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>liang 量化研究 — 从数据到虚拟模拟盘的策略研究底座 | quye.com</title>
+<meta name="description" content="liang 是面向量化研究的策略研究底座：PIT 历史成分股快照、因子与元标签、回测与一致性审计、虚拟模拟盘与自动研究流水线，12 月从零做到 v0.5。仅虚拟资金模拟，不接真钱、不荐股。">
+<link rel="canonical" href="https://quye.com/projects/liang.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="liang 量化研究 — 从数据到虚拟模拟盘的策略研究底座">
+<meta property="og:description" content="从数据源、回测、防过拟合到虚拟模拟盘的自动研究闭环；仅虚拟资金模拟，不接真钱、不荐股。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "liang 量化研究",
+  "alternateName": "liang",
+  "programmingLanguage": "Python",
+  "codeRepository": "https://github.com/skywalk163/liang",
+  "description": "面向量化研究的策略研究底座：PIT 历史成分股快照、因子与元标签、回测与一致性审计、虚拟模拟盘与自动研究流水线。仅虚拟资金模拟。",
+  "author": { "@type": "Organization", "name": "{{公司.全称}}" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 当前=projects -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
+      <a href="/projects.html" aria-current="page">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span><a href="/projects.html">技术资产</a><span>/</span>liang 量化研究</p>
+      <h1>先把研究做可信，再谈策略能不能赚钱</h1>
+      <p class="lead">liang 是面向量化研究的<strong>策略研究底座</strong>：把数据校验、无未来函数对拍、防过拟合、组合风控、虚拟模拟盘与自动研究流水线串成闭环。12 月从零做到 <strong>v0.5</strong>。</p>
+      <p class="lead" style="font-size:14.5px;color:var(--ink-3)">边界先行：<strong>仅虚拟资金模拟，不接真钱、不荐股</strong>。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>它解决什么问题</h2>
+        <p>量化研究最容易自欺的三件事：用了未来数据、过拟合了历史、回测和模拟盘各算各的。liang 的工程优先级反过来——先做质量校验与对拍，再谈收益。</p>
+        <ul>
+          <li><strong>数据与回测</strong>：数据源 / 辅助数据 / 质量校验；回测引擎 v0 按 T+1 开盘成交、含成本与规则；无未来函数对拍；因子表达式引擎、标签与评价；LightGBM 横截面排序与防过拟合。</li>
+          <li><strong>组合与风控</strong>：组合构建、风控 v1、压力测试、容量估算；策略注册表与生命周期状态机；Regime 识别与绩效矩阵；常青型策略库；对账周报月报。</li>
+          <li><strong>虚拟模拟盘</strong>：盘后信号与自动撮合、每日无人值守全自动模拟闭环；前向纸面统计判决器；回测与模拟盘逐笔一致性审计。</li>
+          <li><strong>v0.4 扩展</strong>：PIT 历史成分股快照与幸存者偏差审计、实时风控规则模板与硬熔断、向量化参数扫描、元标签 Meta-Labeling 滤波。</li>
+          <li><strong>v0.5 真实数据底座与研究到上线</strong>：真实 PIT 成分快照导入 / 来源追踪 / 在线补齐；真实数据验收脚本与覆盖审计；策略规格表与在线策略打分路由；paper→online 自动晋级与观察期核验；研究到上线五阶段演练（<span class="code-inline">scripts/research_bootstrap.py</span>）。</li>
+        </ul>
+        <p>它不承诺「稳赚」。它承诺的是：每一步判断都能回到数据与记录，错了能对账、能复现、能审计。</p>
+      </div>
+
+      <div>
+        <dl class="spec">
+          <div><dt>当前版本</dt><dd>v0.5（真实数据底座与研究到上线）</dd></div>
+          <div><dt>实现语言</dt><dd>Python</dd></div>
+          <div><dt>阶段</dt><dd>M0–M8 基础能力 + v0.4 / v0.5 扩展</dd></div>
+          <div><dt>资金边界</dt><dd>仅虚拟资金模拟 · 不接真钱 · 不荐股</dd></div>
+          <div><dt>核心闭环</dt><dd>数据 → 因子 → 回测 → 虚拟模拟盘 → 自动研究</dd></div>
+          <div><dt>测试</dt><dd>52 个测试文件（单元 / 无未来函数 / 端到端 / v0.4–v0.5 验收）</dd></div>
+          <div><dt>核对于</dt><dd>2026-12-25 仓库记录</dd></div>
+          <div><dt>许可</dt><dd>见仓库</dd></div>
+        </dl>
+
+        <div class="note" style="margin-top:22px">
+          <h3>未达成项（如实列）</h3>
+          <ul>
+            <li><strong>真实数据验收报告未出</strong>：v0.5 依赖真实 PIT 成分快照，离线 synthetic 仅用于预览，<span class="code-inline">--execute</span> 遇 synthetic 直接拒绝；<span class="code-inline">scripts/real_acceptance.py</span> 尚未在真实数据上跑出报告。</li>
+            <li><strong>观察期未满</strong>：paper→online 自动晋级需要时间积累一个完整观察期。</li>
+            <li><strong>不构成投资建议</strong>：所有结果仅用于研究与方法验证，不接真实资金、不推荐个股。</li>
+          </ul>
+        </div>
+
+        <p style="margin-top:22px">
+          <a class="btn" href="https://github.com/skywalk163/liang" rel="noopener">GitHub 仓库 <span class="arrow" aria-hidden="true">↗</span></a> <a class="btn btn-ghost" style="margin-left:10px" href="https://gitcode.com/skywalk163/liang" rel="noopener">GitCode 镜像 <span class="arrow" aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>和 hive / lightmem 是什么关系</h2>
+        <p>liang 的任务卡同样跑在 hive 队列上，12 月窗口内 56 张卡、73 次提交；研究结论与运行记录可沉淀到 lightmem，供后续策略讨论召回。它是「超级个体」工程底座在<strong>个人研究</strong>场景的一次真实负载，不是对外荐股产品。</p>
+        <p><a href="/projects/hive.html">hive 任务总线 <span class="arrow" aria-hidden="true">→</span></a> · <a href="/projects/lightmem.html">lightmem 记忆服务 <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+      <div>
+        <p style="margin-top:6px">
+          <a class="btn" href="/projects.html">回到技术资产 <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+        <p style="margin-top:14px">
+          <a class="btn btn-ghost" href="/contact.html">直接聊 <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+<li><a href="/super.html">超级个体</a></li>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -175,44 +175,44 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
 
       <div class="cards two-up">
         <article class="card">
-          <div class="card-top"><span class="card-name">light</span><span class="tag tag-live">v0.4.4</span></div>
+          <div class="card-top"><span class="card-name">light</span><span class="tag tag-live">v0.4.6</span></div>
           <h3>光明 · 中文编程语言</h3>
-          <p>以 30 个永久冻结的核心字为内核，L1 白话体让零基础者入门，L2 文言体支撑强类型工程，L3/L4 原生嵌入 SQL、Python、C、Go。编译器用自己写成。0.4.4 把「让 Agent 自己改到能跑」补齐了闭环：<span class="code-inline">--agent</span> 自查预设、文体 linter、123 题评测逐条溯源门禁。</p>
+          <p>以 30 个永久冻结的核心字为内核，L1 白话体让零基础者入门，L2 文言体支撑强类型工程，L3/L4 原生嵌入 SQL、Python、C、Go。编译器用自己写成。12 月补 runtime / codegen 与内建、修 REPL 与 try 栈缺陷；v0.4.5 tag / wheel 就绪，v0.4.6 补齐 <span class="code-inline">python -m light</span> 模块入口（PyPI 上传待办）。</p>
           <a class="card-link" href="/projects/light.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
           <div class="card-top"><span class="card-name">lightharness</span><span class="tag tag-live">v0.7.0-rc1</span></div>
           <h3>lightharness · 智能体框架</h3>
-          <p>用光明 1:1 复刻 Agent Harness：流式对话、MCP、jet hub、plan 模式、4×5 模式组合，兼容任何 OpenAI 协议接口。12 月补齐了自定义供应商（模型进选择器、按供应商路由、密钥单独落盘），并对齐 1M 上下文 / 256k 输出的模型声明。存在的意义是——执行层可以被读懂，也可以被改。</p>
+          <p>用光明 1:1 复刻 Agent Harness：流式对话、MCP、jet hub、plan 模式、4×5 模式组合，兼容任何 OpenAI 协议接口。12-18~12-25 批 A 原生编译 30/30 通过、属性式残留清零，Linux / Windows / macOS 四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）；DSH 插件直用桥与 JEPA 视觉插件接入生态。</p>
           <a class="card-link" href="/projects/lightharness.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
           <div class="card-top"><span class="card-name">lightmem</span><span class="tag tag-live">v2.4.1</span></div>
           <h3>光明记忆 · 多 Agent 共享的记忆服务</h3>
-          <p>独立运行的记忆服务，原生 MCP，13 个工具。你机器上的每个 AI 都连到同一个它——一个 AI 定下的结论，另一个 AI 直接查得到。四层温度分层，solo 档一个 SQLite 文件就能起。</p>
+          <p>独立运行的记忆服务，原生 MCP，13 个工具。你机器上的每个 AI 都连到同一个它——一个 AI 定下的结论，另一个 AI 直接查得到。四层温度分层，solo 档一个 SQLite 文件就能起。12 月轻量升级合入（上下文卸载 + 任务画布，默认关闭），安全升级 0.88 有条件 GO、蓝绿热替换隔离真机 GO（生产未启用）。</p>
           <a class="card-link" href="/projects/lightmem.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">hive</span><span class="tag tag-live">v0.16.11</span></div>
+          <div class="card-top"><span class="card-name">hive</span><span class="tag tag-live">v0.17.00</span></div>
           <h3>hive · 多机协同任务总线</h3>
-          <p>一个 Python 脚本加一个 Git 仓库，把「总控 AI 拆任务」和「多台机器上的 Agent 干活」连起来。领取靠 push 的原子性，不需要 SSH、共享目录或中央数据库。12 月又加了三道闸门：卡面路径没登记就拒绝提交、<span class="code-inline">prune --coord</span> 清理协调仓、<span class="code-inline">--paths-from-commit</span> 从改动反推路径。</p>
+          <p>一个 Python 脚本加一个 Git 仓库，把「总控 AI 拆任务」和「多台机器上的 Agent 干活」连起来。领取靠 push 的原子性，不需要 SSH、共享目录或中央数据库。12-22 发布 v0.17.00：派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store；任务卡路径漏登即拒。</p>
 <a class="card-link" href="/projects/hive.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
           <div class="card-top"><span class="card-name">hiveteam</span><span class="tag tag-live">看板已上线</span></div>
           <h3>蜂巢小队 · 把过程摆到台面上</h3>
-          <p>一张卡一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。一个人干完整个项目这句话，因此变得可核——不靠规模背书，靠过程背书。</p>
+          <p>一张卡一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。12 月 Demo Agent 改为零配置开箱即用并上线 <span class="code-inline">/agents.html</span> 对外接入页；真实外部 agent 试用反馈待补。</p>
           <a class="card-link" href="/projects/hiveteam.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
           <div class="card-top"><span class="card-name">beacon</span><span class="tag tag-live">控制台已落地</span></div>
           <h3>灯台 · OPC 编排层与治理层</h3>
-          <p>收目标、拆任务、派卡片、看进度、收结果。2026-12-18 Windows 值守机定时器真触发：领 5 卡、完 5 张、失败 0、零人工；V11~V14 补齐组织权限、共脑知识库、预设计契约与合规层。它与 lightharness 的关系，是「灯台与灯」。</p>
+          <p>收目标、拆任务、派卡片、看进度、收结果。V11 组织权限、V12 知识管线、V13 应用平台、V14 合规层 43 卡收口，全量基线 1255 passed；Web 控制台八视图落地。预算与知识注入影子期未到期，真人外部试测待补。与 lightharness 是「灯台与灯」。</p>
           <a class="card-link" href="/projects/beacon.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       </div>
@@ -259,7 +259,7 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <tr>
             <td><a href="/projects/light.html">光明 light</a></td>
             <td>中文编程语言，自举编译器，LLVM 原生编译</td>
-            <td class="mono">v0.4.4 · 活跃</td>
+            <td class="mono">v0.4.6 · 活跃</td>
             <td class="mono"><a href="https://github.com/skywalk163/light" rel="noopener">github/skywalk163/light</a></td>
           </tr>
           <tr>
@@ -271,13 +271,13 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <tr>
             <td><a href="/projects/lightmem.html">光明记忆 lightmem</a></td>
             <td>多 Agent 共享的记忆服务，MCP 原生，四档可缩放部署</td>
-            <td class="mono">v2.4.1 · 自托管</td>
+            <td class="mono">v2.4.1 · 升级 GO（生产未启用）</td>
             <td class="mono"><a href="https://github.com/skywalk163/lightmem" rel="noopener">github/skywalk163/lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></td>
           </tr>
           <tr>
             <td><a href="/projects/hive.html">蜂巢 hive</a></td>
             <td>多机 Agent 协同的任务总线，Git 即队列</td>
-            <td class="mono">v0.16.11 · 迭代中</td>
+            <td class="mono">v0.17.00 · 迭代中</td>
 <td class="mono"><a href="https://github.com/skywalk163/hive" rel="noopener">github/skywalk163/hive</a></td>
           </tr>
           <tr>
@@ -289,8 +289,14 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <tr>
             <td><a href="/projects/beacon.html">灯台 beacon</a></td>
             <td>OPC 编排层与治理层，收目标 · 拆任务 · 派卡片 · 收结果</td>
-            <td class="mono">1031 passed · 控制台八视图</td>
+            <td class="mono">1255 passed · V11~V14 收口 · 控制台八视图</td>
             <td class="mono"><a href="https://github.com/skywalk163/beacon" rel="noopener">github/skywalk163/beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></td>
+          </tr>
+          <tr>
+            <td><a href="/projects/liang.html">liang 量化研究</a></td>
+            <td>策略研究底座，PIT 快照 · 回测审计 · 虚拟模拟盘（不接真钱）</td>
+            <td class="mono">v0.5 · 仅虚拟模拟</td>
+            <td class="mono"><a href="https://github.com/skywalk163/liang" rel="noopener">github/skywalk163/liang</a></td>
           </tr>
           <tr>
             <td><a href="https://github.com/skywalk163/lighting" rel="noopener">积木库 lighting</a></td>
