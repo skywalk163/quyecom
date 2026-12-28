@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>灯台 Beacon — OPC 编排层与治理层 | quye.com</title>
-<meta name="description" content="灯台 Beacon 是 OPC 底座的编排层与治理层：收目标、拆任务、派卡片、看进度、收结果；与 lightharness 是「灯台与灯」。2026-12-18 Windows 值守机定时器真触发夜跑：领 5 卡、完 5 张、失败 0、零人工；V11~V14 四能力 43 卡收口，全量基线 1255 passed / 2 skipped / 0 failed。">
+<meta name="description" content="灯台 Beacon 是 OPC 底座的编排层与治理层：收目标、拆任务、派卡片、看进度、收结果；与 lightharness 是「灯台与灯」。V11~V14 四能力 43 卡收口，全量基线 1255 passed / 2 skipped / 0 failed；知识注入影子期 85.09h/336h（4/14 夜）未到期，12-22~12-27 连续 6 夜真产物达标，真人外部试测待执行。">
 <link rel="canonical" href="https://quye.com/projects/beacon.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="灯台 Beacon — 你不在的时候，公司还在运转">
@@ -88,6 +88,15 @@
           <li><strong>V14 合规层</strong>：审批哈希链、岗位权限隔离下沉、合规驾驶舱数据层、数据分级正式熔断进真外发路径、预算硬顶 enforce、四类合规演练框架（断网 / 越权 / 超预算 / 篡改）。</li>
         </ul>
         <p>全量测试基线由 1031 涨到 <strong>1255 passed / 2 skipped / 0 failed</strong>（Windows，2026-12-22 收口快照）。</p>
+
+        <h3>12-26~12-28：影子期评估、连续 6 夜达标与防重复门禁</h3>
+        <ul>
+          <li><strong>影子期到期只读评估（T-1333）</strong>：新增 <span class="code-inline">scripts/shadow_review.py</span>、<span class="code-inline">docs/shadow-review-20261226.md</span> 与 runbook 第 9 节。真实快照（2026-12-26）：预算配置已 <span class="code-inline">enforce=true</span>；知识注入仍 <span class="code-inline">off</span>——<strong>85.09h/336h、连续 4/14 夜</strong>、误拆率样本 0；网关仍 mock；结论 <span class="code-inline">insufficient_data_rerun</span>（未到期、数据不足），不自动开开关。</li>
+          <li><strong>连续 3 夜真产物核对（T-1334）</strong>：<strong>已达成</strong>——<span class="code-inline">.beacon-data/reports</span> 中 12-22~12-27 <strong>连续 6 夜</strong>达标（<span class="code-inline">verify_streak.py --nights 3 --json</span> rc=0；每晚 claimed=5 / done=5 / failed=0，无合成夜）；12-18~12-21 历史未达标如实留档、不计入。</li>
+          <li><strong>真人外部试测包（T-1335）</strong>：试测手册、反馈模板、邀请文案、只读自检脚本 <span class="code-inline">external_trial_check.py</span>（23 例测试）已交付；<strong>真人外部试测待执行</strong>（试测本身待真人执行，台账 <span class="code-inline">pending_human_trial</span>；T-1349 待执行）。</li>
+          <li><strong>分解防重复门禁（T-1336）</strong>：草稿指纹 + 持久化发布台账 <span class="code-inline">state/publish_ledger.json</span> + hive 存量卡扫描三层去重，只有 <span class="code-inline">force</span> 才强制发布，修掉同一目标重复发布卡（T-1042~T-1046 作废根因）。</li>
+          <li><strong>待执行</strong>：T-1349（影子期复跑 + 真人外部试测执行与反馈入台账，当前 <span class="code-inline">pending_human_trial</span>）已建卡 ready。</li>
+        </ul>
       </div>
 
       <div>
@@ -95,16 +104,17 @@
           <div><dt>定位</dt><dd>OPC 编排层与治理层</dd></div>
           <div><dt>形态</dt><dd>Python CLI + 定时值守 + Web 控制台（八视图，2026-12-20 落地，见 docs/console.md）</dd></div>
           <div><dt>全量基线</dt><dd>1255 passed / 2 skipped / 0 failed（Windows，2026-12-22 收口基线）</dd></div>
-          <div><dt>真机夜跑</dt><dd>2026-12-18 Windows 值守机定时器真触发：5 卡 / 5 完成 / 0 失败 / 零人工</dd></div>
+          <div><dt>真机夜跑</dt><dd>2026-12-22~12-27 连续 6 夜真产物达标（每晚 5 卡 / 0 失败 / 零人工；T-1334 verify_streak rc=0）</dd></div>
+          <div><dt>影子期</dt><dd>知识注入 85.09h/336h · 连续 4/14 夜（2026-12-26 评估，未到期）</dd></div>
           <div><dt>查缺补漏</dt><dd>scripts/audit_realistic.py 0 GAP</dd></div>
           <div><dt>远端</dt><dd>GitHub · GitCode · Gitea 三远端同步 main</dd></div>
-          <div><dt>阶段</dt><dd>V11~V14 43 卡收口 · 预算与知识注入影子期未到期</dd></div>
+          <div><dt>阶段</dt><dd>V11~V14 43 卡收口 · T-1333~T-1336 交付 · 真人外部试测待执行</dd></div>
           <div><dt>许可</dt><dd>见仓库</dd></div>
         </dl>
 
         <div class="note" style="margin-top:22px">
           <h3>真机夜跑的证据</h3>
-          <p>2026-12-18，Windows 值守机计划任务 <span class="code-inline">BeaconNightly</span> 真触发（LastTaskResult=0）：领 5 卡、完 5 张、失败 0、零人工；<span class="code-inline">verify_nogateway.json</span> 为 <span class="code-inline">ok=true</span>，并沉淀 5 条真 lightmem 记忆。仓库与值守机上目前核实到 <span class="code-inline">night-2026-12-18</span> 单夜真产物；周报窗口（12-18~12-25）内「连续 3 夜」未达，12-22 起的连续达标核对由后续 T-1334 另行收口。</p>
+          <p>2026-12-18，Windows 值守机计划任务 <span class="code-inline">BeaconNightly</span> 真触发（LastTaskResult=0）：领 5 卡、完 5 张、失败 0、零人工；<span class="code-inline">verify_nogateway.json</span> 为 <span class="code-inline">ok=true</span>，并沉淀 5 条真 lightmem 记忆。T-1334 复核：12-22~12-27 <strong>连续 6 夜</strong>真产物达标（<span class="code-inline">verify_streak.py --nights 3</span> rc=0，每晚 5 卡 / 0 失败）；12-18~12-21 历史未达标留档，不计入连续夜。</p>
         </div>
       </div>
     </div>
@@ -120,10 +130,10 @@
       <div class="note">
         <h3>未达成项（如实列）</h3>
         <ul>
-          <li><strong>预算影子期未满</strong>：三级预算仍是影子模式（只告警不熔断），≥2 周校准期预计约 2027-01-01 后结束。</li>
-          <li><strong>知识注入影子期未满</strong>：需连续 14 夜无误拆劣化，按当前进度预计约 2027-01-02 满期。</li>
-          <li><strong>真人外部试测待补</strong>：控制台走查记录（docs/console.md §5）仍是待填模板，执行 agent 不冒充真人。</li>
-          <li><strong>连续 3 夜窗口内未达</strong>：周报窗口（12-18~12-25）内核实到 2026-12-18 单夜真触发；12-22 起的连续真产物核对由 T-1334 另行收口，不在 0.3.0 周报口径内。</li>
+          <li><strong>预算影子期：预算配置已 enforce=true（已非影子）</strong>：仓与数据根均无 <span class="code-inline">budget_shadow.jsonl</span> 流水。</li>
+          <li><strong>知识注入影子期未满</strong>：知识注入仍 <span class="code-inline">off</span>，<strong>85.09h/336h、连续 4/14 夜</strong>（2026-12-26 评估快照），误拆率样本 0，网关仍 mock；结论 <span class="code-inline">insufficient_data_rerun</span>（未到期、数据不足），需连续 14 夜无误拆劣化。</li>
+          <li><strong>真人外部试测待执行</strong>：试测包已交付（T-1335），试测本身待真人执行（台账 <span class="code-inline">pending_human_trial</span>，T-1349）；执行 agent 不冒充真人。</li>
+          <li><strong>连续 3 夜已达成（12-22~12-27 连续 6 夜）</strong>：周报窗口（12-18~12-25）内曾只核实到 12-18 单夜；T-1334 复核 12-22~12-27 连续 6 夜达标（verify_streak rc=0），12-18~12-21 历史未达标留档。</li>
         </ul>
         <p style="margin-top:12px">列在这里，是为了让「真机夜跑 5 卡零人工」这句话有边界。</p>
       </div>

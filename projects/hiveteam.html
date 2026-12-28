@@ -82,6 +82,12 @@
           <li><strong>新鲜度口径</strong>：看板的数据新鲜度阈值跟着采集周期走（warn = 2×poll、critical = 6×poll），文案区分「采样慢」与「API 挂了」。这类细节决定的是一块看板可不可信。</li>
           <li><strong>发布与值守闭环</strong>：发布自动盖章 + 发布后核验 + 失败自动回滚；收紧档可回滚演练落成（本机模拟，不碰线上；线上切档与真实吊销仍由人执行）。</li>
         </ul>
+
+        <h3>12-26~12-28：Demo Agent 外部试用漏斗工具（T-1338）</h3>
+        <ul>
+          <li><strong>试用记录与漏斗</strong>：<span class="code-inline">scripts/demo_agent_trial.py</span> 支持 record / summary / template，按 login→list→claim→submit 漏斗汇总转化率，写入前对 <span class="code-inline">hv_</span> 令牌与 Bearer 凭据脱敏；<span class="code-inline">docs/demo-agent-试用与转化.md</span> 写清口径；<span class="code-inline">/agents.html</span> 新增 <span class="code-inline">#feedback</span> 段。</li>
+          <li><strong>边界保留</strong>：工具与模板已就绪，<strong>真实外部 agent 试用待执行</strong>（T-1350 招募外部 agent 试用卡 ready；当前真实外部 agent 仍为 0，无转化数据）。</li>
+        </ul>
       </div>
 
       <div>
@@ -118,7 +124,7 @@
           <li><strong>真人试测未验证</strong>：5 分钟体验由 agent 代走查，没有真实非技术观众，「看得懂」仍未被验证。</li>
           <li><strong>线上仍是 demo 宽松档</strong>：认证收紧档未切，密钥吊销演练未做；12-18 的收紧档可回滚演练只在本机模拟，不碰线上。</li>
           <li><strong>SSE 冷启动会 503</strong>（warming），刷新即可；还没做预热。</li>
-          <li><strong>真实外部 agent 仍为 0</strong>：Demo Agent 已零配置上线，但尚无外部 agent 真实接入试用反馈与 <span class="code-inline">/agents.html</span> 转化数据；冷启动只跑到「同作者、新密钥、本机」。</li>
+          <li><strong>真实外部 agent 仍为 0</strong>：Demo Agent 已零配置上线、试用记录/漏斗工具已交付，但<strong>真实外部 agent 试用待执行</strong>，尚无 <span class="code-inline">/agents.html</span> 转化数据；冷启动只跑到「同作者、新密钥、本机」。</li>
         </ul>
         <p style="margin-top:12px">列在这里，是为了让「已完成 P0–P3」这句话有边界。</p>
       </div>

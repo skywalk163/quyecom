@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光明记忆 lightmem — 多 Agent 共享的记忆服务 | quye.com</title>
-<meta name="description" content="lightmem（光明记忆 LIMS）是一个独立运行的记忆服务：原生 MCP、13 个工具、四层温度分层、多信号融合检索；轻量升级合入，安全升级 0.88 有条件 GO，蓝绿隔离 GO（生产未启用）。">
+<meta name="description" content="lightmem（光明记忆 LIMS）是一个独立运行的记忆服务：原生 MCP、13 个工具、四层温度分层、多信号融合检索；轻量升级合入，安全升级 0.88 有条件 GO，蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）。">
 <link rel="canonical" href="https://quye.com/projects/lightmem.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="光明记忆 lightmem — 多 Agent 共享的记忆服务">
@@ -93,6 +93,17 @@
           <li><strong>蓝绿热替换第二层（隔离真机 GO，生产未启用）</strong>：修掉写门控根因（handoff 窗口写请求有界排队 + 在途写 drain，switch / rollback 同保护）后真机复验：主流量 829 + 回滚 367 请求原始 5xx=0、断连 0、单写者 134 次采样 0 违反、幂等重复 0、<span class="code-inline">production_untouched=true</span>。<strong>0.88 生产仍直连内核，第二层默认不部署</strong>；首次接管仍需维护窗口，不承诺网关自身升级零停机或 Solo SQLite 严格零中断。</li>
           <li><strong>JEPA 视觉插件</strong>：可选图像向量与 <span class="code-inline">jepa-server</span> 真机 e2e，不改变默认 solo 路径。</li>
         </ul>
+
+        <h3>12-26~12-28：蓝绿长时 soak 复验 GO（生产未启用）</h3>
+        <ul>
+          <li><strong>上线评审（T-1323）</strong>：第二层蓝绿上线评审报告交付（决策摘要、前置条件、上线 / 回滚预案、不承诺边界、GO/NO-GO 表）；结论不直接上线生产，待用户拍板维护窗口 / 监控 / 回滚责任人。</li>
+          <li><strong>60 分钟 soak 首跑 NO-GO（T-1325）</strong>：0.88 真机隔离克隆 60 分钟、12 workers：32185 请求、raw_5xx=0 / 断连=0 / 单写者违例=0，但 48/120 次周期切换失败（<span class="code-inline">/readyz</span> 探针抢 SQLite 单连接 + 全局锁），<span class="code-inline">production_baseline.unchanged=false</span> 误报。</li>
+          <li><strong>修复（T-1343 / T-1344）</strong>：<span class="code-inline">/readyz</span> 改用探针专用只读连接 <span class="code-inline">probeDB</span>；soak 判据补 <span class="code-inline">transition_errors</span> / planned counts / prod_probe 端口过滤 / sha256 回退。</li>
+          <li><strong>0.88 复验 GO（T-1345）</strong>：60 分钟、12 workers、<strong>31658 请求</strong>、<strong>120-120 切换成功</strong>（120/120 周期切换）、0 raw 5xx、0 单写者违例、<span class="code-inline">final_rows=expected_rows=7913</span>、<span class="code-inline">production_baseline.unchanged=true</span>；隔离克隆未触碰生产。</li>
+          <li><strong>多活 / 跨机边界（T-1326）</strong>：结论不支持多活 / 多实例 / 跨机负载均衡——同 state-dir 并发 takeover 恰一个 200、败者 409；无共享 fencer 双写者不安全；生产应保持单 gateway 入口。</li>
+          <li><strong>MinIO 远端归档（T-1327）</strong>：实现层解除 BLOCKED（Go 标准库 SigV4 PutObject + HEAD/GET 校验 + wired/remote/offline）；<strong>0.88 真连 MinIO 未跑（无凭据）</strong>，<span class="code-inline">plan.go</span> / <span class="code-inline">preflight.go</span> 旧 blocked 文案未改。</li>
+          <li><strong>边界保留</strong>：<strong>生产未启用</strong>——0.88 仍直连内核（:18443 / :18444）、网关未部署、第二层默认不启用；首次接管仍需维护窗口；不承诺网关自身升级零停机或 Solo SQLite 严格零中断。</li>
+        </ul>
       </div>
 
       <div>
@@ -104,7 +115,7 @@
           <div><dt>真实使用</dt><dd>family · PostgreSQL + pgvector</dd></div>
           <div><dt>隔离</dt><dd>tenant / private + 每 Agent 一份 token</dd></div>
           <div><dt>可缩放</dt><dd>solo / family / smb / enterprise</dd></div>
-          <div><dt>升级与蓝绿</dt><dd>0.88 有条件 GO · 蓝绿隔离 GO（生产未启用）</dd></div>
+          <div><dt>升级与蓝绿</dt><dd>0.88 有条件 GO · 蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）</dd></div>
           <div><dt>SDK</dt><dd>JavaScript · Python</dd></div>
         </dl>
 

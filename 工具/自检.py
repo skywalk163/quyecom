@@ -25,6 +25,7 @@
     11 结构化数据（JSON-LD）可解析
     12 产物无残留 {{占位}}
     13 上线检查（备案号示例值）+ 快照新鲜度
+    14 0.3.0 关键数字一致性（版本/快照/关键口径在 数据/版本.json 与页面一致）
 """
 from __future__ import annotations
 
@@ -148,6 +149,100 @@ def 解析链接(url: str, 当前文件: Path) -> Path | None:
 
 def gzip大小(路径: Path) -> int:
     return len(gzip.compress(路径.read_bytes()))
+
+
+def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
+    """0.3.0 关键数字一致性守卫：版本、快照与关键口径在真源与页面之间必须一致。
+
+    只增一致性检查，不改 数据/版本.json 里的门禁阈值；发现不一致记入 阻断。
+    """
+    版本文件 = ROOT / "数据" / "版本.json"
+    if not 版本文件.exists():
+        return
+    try:
+        数据 = json.loads(版本文件.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return
+
+    问题: list[str] = []
+
+    def 读(相对: str) -> str:
+        路径 = ROOT / 相对
+        return 路径.read_text(encoding="utf-8") if 路径.exists() else ""
+
+    站点版本 = 配置.get("站点", "版本", fallback="").strip()
+    数据版本 = str(数据.get("站点版本", "")).strip()
+    if 站点版本 != "0.3.0":
+        问题.append(f"config.ini [站点]版本={站点版本!r}，0.3.0 站点应保持 0.3.0")
+    if 数据版本 != 站点版本:
+        问题.append(f"数据/版本.json 站点版本={数据版本!r} 与 config.ini [站点]版本={站点版本!r} 不一致")
+
+    更新页 = 读("updates.html")
+    if f"当前站点版本 {站点版本}" not in 更新页:
+        问题.append(f"updates.html meta 描述未写当前站点版本 {站点版本}")
+    if f'<span class="n">{站点版本}</span>' not in 更新页:
+        问题.append(f"updates.html 版本记录缺 {站点版本} 条目")
+
+    快照 = 配置.get("站点", "快照", fallback="").strip()
+    数据快照 = str(数据.get("内容快照", "")).strip()
+    if 数据快照 != 快照:
+        问题.append(f"数据/版本.json 内容快照={数据快照!r} 与 config.ini [站点]快照={快照!r} 不一致")
+    if 快照 and 快照 not in 更新页:
+        问题.append(f"updates.html 未体现快照日期 {快照}")
+    for 图 in ("sitemap.xml", "ai/sitemap.xml"):
+        文本 = 读(图)
+        lastmods = re.findall(r"<lastmod>([^<]+)</lastmod>", 文本)
+        if not lastmods:
+            问题.append(f"{图} 缺 <lastmod>（应与快照 {快照} 一致）")
+        elif any(x.strip() != 快照 for x in lastmods):
+            问题.append(f"{图} lastmod 与 config.ini 快照 {快照} 不一致：{'、'.join(sorted(set(lastmods)))}")
+
+    项目 = 数据.get("项目", {})
+    必需 = {
+        "light": ["v0.4.6", "PyPI 上传待办"],
+        "lightharness": ["30/30", "built", "待办"],
+        "hive": ["v0.17.00"],
+        "hiveteam": ["Demo Agent", "真实外部 agent 试用待执行"],
+        "lightmem": ["生产未启用", "31658 请求", "120-120 切换"],
+        "beacon": ["1255 passed / 2 skipped / 0 failed", "85.09h/336h", "4/14 夜", "连续 6 夜", "真人外部试测待执行"],
+        "liang": ["仅虚拟资金模拟", "不接真钱", "不荐股", "459 只 × 1934 交易日"],
+    }
+    for 项目名, 片段表 in 必需.items():
+        条目 = 项目.get(项目名)
+        if not isinstance(条目, dict):
+            问题.append(f"数据/版本.json 缺项目 {项目名}")
+            continue
+        版本串 = str(条目.get("版本", ""))
+        for 片段 in 片段表:
+            if 片段 not in 版本串:
+                问题.append(f"数据/版本.json 项目 {项目名} 版本串缺关键口径「{片段}」")
+
+    页面口径 = [
+        ("index.html", ["1255 passed", "85.09h/336h", "4/14 夜", "真人外部试测待执行", "生产未启用",
+                        "Demo Agent", "真实外部 agent 试用待执行", "30/30", "built", "v0.4.6", "v0.17.00"]),
+        ("projects.html", ["1255 passed", "85.09h/336h", "4/14 夜", "真人外部试测待执行", "生产未启用",
+                           "Demo Agent", "真实外部 agent 试用待执行", "30/30", "built", "v0.4.6", "v0.17.00"]),
+        ("ai/index.html", ["1255 passed", "85.09h/336h", "4/14 夜", "真人外部试测待执行", "生产未启用",
+                           "Demo Agent", "真实外部 agent 试用待执行", "30/30", "built", "v0.4.6", "v0.17.00"]),
+        ("projects/beacon.html", ["1255 passed / 2 skipped / 0 failed", "85.09h/336h", "4/14 夜", "真人外部试测待执行"]),
+        ("projects/lightmem.html", ["生产未启用", "31658 请求", "120-120 切换"]),
+        ("projects/hiveteam.html", ["Demo Agent", "真实外部 agent 试用待执行"]),
+        ("projects/lightharness.html", ["30/30", "built", "待办"]),
+        ("projects/light.html", ["v0.4.6", "PyPI 上传待办"]),
+        ("projects/hive.html", ["v0.17.00"]),
+        ("projects/liang.html", ["仅虚拟资金模拟", "不接真钱", "不荐股", "459 只 × 1934 交易日"]),
+    ]
+    for 相对, 片段表 in 页面口径:
+        文本 = 读(相对)
+        if not 文本:
+            问题.append(f"缺页面 {相对}（关键数字一致性检查）")
+            continue
+        for 片段 in 片段表:
+            if 片段 not in 文本:
+                问题.append(f"{相对} 缺关键口径「{片段}」（与 数据/版本.json 不一致或未同步）")
+
+    if 问题:
+        阻断.append("0.3.0 关键数字不一致：\n    " + "\n    ".join(问题[:20]))
 
 
 def 主(argv: list[str]) -> bool:
@@ -333,6 +428,9 @@ def 主(argv: list[str]) -> bool:
                 提醒.append(f"内容快照 {快照} 已 {天数} 天未复核（上限 {限制['快照最长天数']} 天）")
         except ValueError:
             提醒.append(f"快照日期无法解析：{快照!r}")
+
+    # ---------- 14 0.3.0 关键数字一致性 ----------
+    关键数字一致性检查(配置)
 
     # ---------- 输出 ----------
     print(f"[quyecom 自检] 源 {len(源页)} 页 · 产物 {len(页)} 页 · 首页首访 {首访KB:.1f}KB(gzip)")

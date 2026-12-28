@@ -64,7 +64,7 @@
           <span class="n">A—02</span>
           <div>
             <h3><a href="/projects/lightharness.html">lightharness · 用光明复刻的 Agent 框架</a></h3>
-            <p>流式对话、工具调用、插件启停与热加载，已接 MCP 生态与 jet hub 多提供商网关；plan 模式、目标续跑、4×5 模式组合、任务队列都跑通了。12 月批 A 原生编译 30/30 通过、属性式残留清零，四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）。兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。</p>
+            <p>流式对话、工具调用、插件启停与热加载，已接 MCP 生态与 jet hub 多提供商网关；plan 模式、目标续跑、4×5 模式组合、任务队列都跑通了。12 月批 A 原生编译 30/30 通过、属性式残留清零，四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）；T-1320 原生产物走完整预设注册表 / 工具闭包（stub 跑通）、T-1322 HTTP 并发、T-1340 / T-1342 / T-1346 修复已合入。兼容 DeepSeek、智谱、通义、Ollama 等任何 OpenAI 协议接口。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/lightharness.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -73,7 +73,7 @@
           <span class="n">A—03</span>
           <div>
             <h3><a href="/projects/lightmem.html">光明记忆 lightmem · 多 Agent 共享的记忆服务</a></h3>
-            <p>一个常驻进程，不是某个 AI 的插件。所有 AI 通过 MCP 连到同一个它，一个 AI 定下的结论另一个 AI 直接查得到。四层温度分层管住「什么该忘」，多路信号融合负责「什么该想起」，每个 Agent 一份 token 决定「谁看得见」。12 月轻量升级合入（默认关闭），安全升级 0.88 有条件 GO、蓝绿隔离 GO（生产未启用）。</p>
+            <p>一个常驻进程，不是某个 AI 的插件。所有 AI 通过 MCP 连到同一个它，一个 AI 定下的结论另一个 AI 直接查得到。四层温度分层管住「什么该忘」，多路信号融合负责「什么该想起」，每个 Agent 一份 token 决定「谁看得见」。12 月轻量升级合入（默认关闭），安全升级 0.88 有条件 GO、蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/lightmem.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -82,7 +82,7 @@
           <span class="n">A—04</span>
           <div>
             <h3><a href="/projects/hive.html">蜂巢 hive · 多机 Agent 协同的任务总线</a></h3>
-            <p>把 Git 仓库当任务队列：总控写任务卡，worker 自己拉取、原子领取、在独立 worktree 里干活、把结构化结果推回。没有中央数据库，没有入站端口，没有共享目录。一台机器关机，任务会被租约回收重派。12-22 发布 v0.17.00（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）。</p>
+            <p>把 Git 仓库当任务队列：总控写任务卡，worker 自己拉取、原子领取、在独立 worktree 里干活、把结构化结果推回。没有中央数据库，没有入站端口，没有共享目录。一台机器关机，任务会被租约回收重派。12-22 发布 v0.17.00（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）；T-1337 新增四板口径周报统计脚本并归档 beacon-night 5 张 closed 卡。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/hive.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -91,7 +91,7 @@
           <span class="n">A—05</span>
           <div>
             <h3><a href="/projects/hiveteam.html">蜂巢小队 hiveteam · 一人公司的 Agent 协作工作台</a></h3>
-            <p>hive 管卡片调度，这里把过程摆到台面上：一张卡 = 一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。12 月 Demo Agent 改为零配置开箱即用并上线 <span class="code-inline">/agents.html</span> 对外接入页；真实外部 agent 试用反馈待补。</p>
+            <p>hive 管卡片调度，这里把过程摆到台面上：一张卡 = 一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。12 月 Demo Agent 改为零配置开箱即用并上线 <span class="code-inline">/agents.html</span> 对外接入页；试用记录 / 漏斗工具已交付，真实外部 agent 试用待执行。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/hiveteam.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a> <a class="card-link" style="margin-left:14px" href="https://hiveteam.quye.com/dashboard" rel="noopener">线上看板 <span class="arrow" aria-hidden="true">↗</span></a></p>
           </div>
         </article>
@@ -100,7 +100,7 @@
           <span class="n">A—06</span>
           <div>
             <h3><a href="/projects/beacon.html">灯台 beacon · OPC 编排层与治理层</a></h3>
-            <p>不写代码、不干活，只做五件事：收目标、拆任务、派卡片、看进度、收结果。V11 组织权限、V12 知识管线、V13 应用平台、V14 合规层 43 卡收口，全量基线 1255 passed / 2 skipped / 0 failed；Web 控制台八视图落地。预算与知识注入影子期未到期，真人外部试测待补。</p>
+            <p>不写代码、不干活，只做五件事：收目标、拆任务、派卡片、看进度、收结果。V11 组织权限、V12 知识管线、V13 应用平台、V14 合规层 43 卡收口，全量基线 1255 passed / 2 skipped / 0 failed；Web 控制台八视图落地。知识注入影子期 85.09h/336h（4/14 夜）未到期，连续 6 夜真产物达标（12-22~12-27），真人外部试测待执行。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/beacon.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -118,7 +118,7 @@
           <span class="n">A—08</span>
           <div>
             <h3><a href="/projects/liang.html">liang 量化研究 · 从数据到虚拟模拟盘的策略研究底座</a></h3>
-            <p>12 月从零做到 v0.5：数据校验、无未来函数对拍、防过拟合、组合风控、PIT 历史成分股快照、虚拟模拟盘与自动研究流水线。仅虚拟资金模拟，不接真钱、不荐股；真实 PIT 数据验收报告与 paper→online 观察期仍待补。</p>
+            <p>12 月从零做到 v0.5：数据校验、无未来函数对拍、防过拟合、组合风控、PIT 历史成分股快照、虚拟模拟盘与自动研究流水线。T-1310~T-1318 已合入：真实数据落地 459 只 × 1934 交易日（2019-01-02~2026-12-22）、首轮真实数据验收 exit 0（3 候选初筛全 rejected、online=0）；v0.6 列式数据湖 / 因子引擎 T-1347/T-1348 已建卡待执行。仅虚拟资金模拟，不接真钱、不荐股；paper→online 观察期仍待补。</p>
             <p style="margin-top:10px"><a class="card-link" href="/projects/liang.html">打开档案 <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
         </article>
@@ -136,6 +136,13 @@
         <p class="sec-desc">只写能对上仓库记录的事。每次更新后我们都会复核这一页，数字对不上就改这一页。</p>
       </div>
       <div class="stack">
+        <div class="stack-item">
+          <span class="n">12-28</span>
+          <div>
+            <h3>下一周更新（12-26~12-28）：21 卡收尾、蓝绿 60 分钟 soak GO、原生腿修复、liang 真实数据落地</h3>
+            <p>T-1319~T-1339 共 21 张卡全部交付并合入各自 main（T-1332 经人工确认完成；GitHub Actions 两次 run 全绿，但 Windows / 0.88 全量 <span class="code-inline">ci_test.py</span> 240 分钟预算内未收尾、T0553 / T0442 未修）；后续 T-1340~T-1346 已合入。light / lightharness：T-1320 原生产物走完整预设注册表 / 工具闭包（stub 非流式 + 流式 + 14 工具）、T-1322 HTTP 并发、T-1328 / T-1329 / T-1330 回归集与内建清单门禁、T-1331 / T-1332 CI 收口、T-1340 / T-1341 / T-1342 原生修复、T-1346 供应商增删 7 项缺陷修复（真实 LLM key 与签名 / 公证待办）。lightmem：T-1345 0.88 隔离克隆 60 分钟 soak 复验 GO（31658 请求、120/120 切换、0 5xx、0 单写者违例、final_rows=expected_rows=7913、production_baseline.unchanged=true），生产未启用；多活不支持；MinIO 0.88 真连待补。beacon：知识注入影子期 85.09h/336h（4/14 夜）未到期、连续 6 夜真产物达标（12-22~12-27）、真人外部试测待执行、分解防重复门禁；全量基线 1255 passed / 2 skipped / 0 failed。hiveteam：Demo Agent 试用记录 / 漏斗工具已交付，真实外部 agent 试用待执行。liang：真实数据 459 只 × 1934 交易日落地与首轮真实验收 exit 0（online=0），v0.6 列式数据湖 / 因子引擎 T-1347 / T-1348 待执行；仅虚拟资金模拟，不接真钱、不荐股。hive：T-1337 四板周报统计与归档收口。站点快照 2026-12-28，<span class="code-inline">工具/自检.py</span> 新增关键数字一致性守卫。</p>
+          </div>
+        </div>
         <div class="stack-item">
           <span class="n">12-25</span>
           <div>

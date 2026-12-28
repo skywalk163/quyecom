@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>liang 量化研究 — 从数据到虚拟模拟盘的策略研究底座 | quye.com</title>
-<meta name="description" content="liang 是面向量化研究的策略研究底座：PIT 历史成分股快照、因子与元标签、回测与一致性审计、虚拟模拟盘与自动研究流水线，12 月从零做到 v0.5。仅虚拟资金模拟，不接真钱、不荐股。">
+<meta name="description" content="liang 是面向量化研究的策略研究底座：PIT 历史成分股快照、因子与元标签、回测与一致性审计、虚拟模拟盘与自动研究流水线，12 月从零做到 v0.5；真实数据底座 459 只 × 1934 交易日，T-1310~T-1318 已合入，v0.6 列式数据湖/因子引擎 T-1347/T-1348 待执行。仅虚拟资金模拟，不接真钱、不荐股。">
 <link rel="canonical" href="https://quye.com/projects/liang.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="liang 量化研究 — 从数据到虚拟模拟盘的策略研究底座">
@@ -73,6 +73,14 @@
           <li><strong>v0.4 扩展</strong>：PIT 历史成分股快照与幸存者偏差审计、实时风控规则模板与硬熔断、向量化参数扫描、元标签 Meta-Labeling 滤波。</li>
           <li><strong>v0.5 真实数据底座与研究到上线</strong>：真实 PIT 成分快照导入 / 来源追踪 / 在线补齐；真实数据验收脚本与覆盖审计；策略规格表与在线策略打分路由；paper→online 自动晋级与观察期核验；研究到上线五阶段演练（<span class="code-inline">scripts/research_bootstrap.py</span>）。</li>
         </ul>
+
+        <h3>12-26~12-28：真实数据落地与 v0.6 列式栈建卡</h3>
+        <ul>
+          <li><strong>真实数据落地（T-1312）</strong>：复用主检出真实日线 <strong>459 只 × 1934 交易日</strong>（2019-01-02~2026-12-22）；通过 baostock 抓取 HS300 / ZZ500 历史成分 9 个查询日共 18 期并导入，覆盖原 3 期 synthetic 快照（<span class="code-inline">has_synthetic=false</span>，<span class="code-inline">sources={'baostock':18}</span>）。</li>
+          <li><strong>首轮真实数据验收（T-1312 / T-1310）</strong>：<span class="code-inline">scripts/real_acceptance.py --quick</span> exit 0（<span class="code-inline">usable_as_real_evidence=true</span>）与 <span class="code-inline">scripts/research_bootstrap.py --execute</span> 5 阶段 ok；但 3 候选初筛全 rejected、<span class="code-inline">paper_promoted=0</span>、online=0、fallback_s1=true，并如实保留告警：PIT 快照覆盖 57.4%、多期对齐 &lt;80%、16/18 期缺 as-of daily_status、无 2015/2018 压力窗口数据、全区间回测待补跑；证据包汇总脚本（T-1310）。</li>
+          <li><strong>其余 T-1310~T-1318 已合入</strong>：数据覆盖审计逐期对齐与可交易性（T-1311）、threshold_event 在线触发执行接线（T-1313）、策略 spec 版本化与回滚（T-1314）、paper→online 晋级证据升级（T-1315）、风控规则与元标签滤波影子 / 灰度（T-1316）、真实前向验收累积看板（T-1317）、自动闭环运行守卫与数据新鲜度告警（T-1318）。</li>
+          <li><strong>下一批（v0.6 列式栈，待执行）</strong>：T-1347 Polars / Arrow 列式日线数据湖与等价对拍、T-1348 快照式并行因子与横截面打分迁移已建卡 ready（T-1348 依赖 T-1347），尚未开始。</li>
+        </ul>
         <p>它不承诺「稳赚」。它承诺的是：每一步判断都能回到数据与记录，错了能对账、能复现、能审计。</p>
       </div>
 
@@ -80,20 +88,20 @@
         <dl class="spec">
           <div><dt>当前版本</dt><dd>v0.5（真实数据底座与研究到上线）</dd></div>
           <div><dt>实现语言</dt><dd>Python</dd></div>
-          <div><dt>阶段</dt><dd>M0–M8 基础能力 + v0.4 / v0.5 扩展</dd></div>
+          <div><dt>阶段</dt><dd>M0–M8 基础能力 + v0.4 / v0.5 扩展 + T-1310~T-1318 已合入 · v0.6 列式栈（T-1347/T-1348）待执行</dd></div>
           <div><dt>资金边界</dt><dd>仅虚拟资金模拟 · 不接真钱 · 不荐股</dd></div>
           <div><dt>核心闭环</dt><dd>数据 → 因子 → 回测 → 虚拟模拟盘 → 自动研究</dd></div>
-          <div><dt>测试</dt><dd>52 个测试文件（单元 / 无未来函数 / 端到端 / v0.4–v0.5 验收）</dd></div>
-          <div><dt>核对于</dt><dd>2026-12-25 仓库记录</dd></div>
+          <div><dt>测试</dt><dd>59 个测试文件（单元 / 无未来函数 / 端到端 / v0.4–v0.5 验收）</dd></div>
+          <div><dt>核对于</dt><dd>2026-12-28 仓库记录</dd></div>
           <div><dt>许可</dt><dd>见仓库</dd></div>
         </dl>
 
         <div class="note" style="margin-top:22px">
           <h3>未达成项（如实列）</h3>
           <ul>
-            <li><strong>真实数据验收报告未出</strong>：v0.5 依赖真实 PIT 成分快照，离线 synthetic 仅用于预览，<span class="code-inline">--execute</span> 遇 synthetic 直接拒绝；<span class="code-inline">scripts/real_acceptance.py</span> 尚未在真实数据上跑出报告。</li>
-            <li><strong>观察期未满</strong>：paper→online 自动晋级需要时间积累一个完整观察期。</li>
-            <li><strong>不构成投资建议</strong>：所有结果仅用于研究与方法验证，不接真实资金、不推荐个股。</li>
+            <li><strong>首轮真实数据验收已出，但尚未晋级</strong>：2026-12-28 <span class="code-inline">scripts/real_acceptance.py --quick</span> exit 0（<span class="code-inline">usable_as_real_evidence=true</span>）；3 候选初筛全 rejected、<span class="code-inline">paper_promoted=0</span>、online=0、fallback_s1=true；日线仅 459 只且自 2019 起（最新快照覆盖 57.4%，多期对齐 &lt;80%）、16/18 期缺 as-of daily_status、无 2015/2018 压力窗口数据、全区间回测待补跑。</li>
+            <li><strong>观察期未满</strong>：paper→online 自动晋级需要时间积累一个完整观察期；当前 online=0、paper_promoted=0。</li>
+            <li><strong>不构成投资建议</strong>：所有结果仅用于研究方法验证，仅虚拟资金模拟，不接真钱、不推荐个股。</li>
           </ul>
         </div>
 

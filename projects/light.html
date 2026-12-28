@@ -141,6 +141,7 @@
           <li><strong>REPL 与模块入口（0.4.5 / 0.4.6）</strong>：修掉 <span class="code-inline">light repl</span> 启动崩溃并把 banner 版本号接到唯一真源；0.4.6 补齐顶层 <span class="code-inline">light</span> 包，<span class="code-inline">python -m light repl</span> 与 <span class="code-inline">python -m light --version</span> 真正可用。v0.4.5 tag / wheel 已就绪，<strong>PyPI 上传待办</strong>。</li>
         </ul>
         <p>12 月这一轮为 lightharness 原生腿补了一批 runtime / codegen 与内建（进程 / 管道 / 流句柄、线程与 os 门面、类构造关键字实参按形参名绑定、LLVM14 兼容），修复 <span class="code-inline">open().readline()</span> 原生挂起、<span class="code-inline">尝试</span> 块内返回 / 跳出 / 继续未弹 try 栈导致的 SIGSEGV 等缺陷，并完成跨平台 CI 与 CRLF 行尾治理。</p>
+        <p><strong>12-26~12-28：原生腿回归集、内建门禁与对象引用修复</strong>：T-1319 深拷贝收敛（闭包句柄按实例去重 + 环检测，1500 闭包 0.162s）；T-1321 原生协程调度公平性与任务句柄 <span class="code-inline">done()/exception()</span>；T-1328 原生腿回归集（26 用例 / 26 次原生编译，macOS 26 passed）；T-1329 内建清单门禁（Python 腿 / 原生腿 / 运行时符号三源对拍 + 偏离清单）；T-1331 四平台 CI 收口（相关复跑 31 passed + 回归集 4 passed；0.88 全量 11516 passed / 99 failed 全为 legacy 存量用例，如实记录）；T-1341 原生腿对象字段按值拷贝 → cell 引用共享（写透 + <span class="code-inline">__class__</span> 适配）、同名遮蔽类名修复与 HTTP/1.1 空 OK 根因修复（<span class="code-inline">object_field_alias</span> / <span class="code-inline">http_empty_ok</span> 测试）。</p>
         <p>效果也公开：<span class="code-inline">docs/bench/AI友好度_20261126.md</span> 用 deepseek-flash 做了两臂实测——注入入口文档后，首轮通过率 65%、三轮内 80% 的任务能产出跑得通的代码；原始数据、失败清单和归因全部在仓库里，可以逐条复算。报告同时写明了没做到的部分：自愈目前靠人话错误文案，细粒度错误码还在补。</p>
       </div>
       <div class="note">

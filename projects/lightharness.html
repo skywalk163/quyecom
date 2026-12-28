@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lightharness — 用光明复刻的 Agent 智能体框架 | quye.com</title>
-<meta name="description" content="lightharness v0.7.0-rc1：用光明中文编程语言 1:1 复刻的 Agent 框架。Web 与 CLI、流式对话、MCP、jet hub 多提供商、4×5 模式组合；批A原生编译 30/30、四平台独立产物 built（签名待办）。">
+<meta name="description" content="lightharness v0.7.0-rc1：用光明中文编程语言 1:1 复刻的 Agent 框架。Web 与 CLI、流式对话、MCP、jet hub 多提供商、4×5 模式组合；批A原生编译 30/30、四平台独立产物 built（签名待办）；T-1320 原生产物走完整预设注册表/工具闭包 stub 跑通，T-1340/T-1342/T-1346 修复已合入。">
 <link rel="canonical" href="https://quye.com/projects/lightharness.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="lightharness — 用光明复刻的 Agent 智能体框架">
@@ -69,6 +69,7 @@
         <p>当前版本 <strong>v0.7.0-rc1</strong>，规模已经不小：280+ 个光明模块、9 万行 <span class="code-inline">.light</span> 代码、640+ 个示例，Windows / FreeBSD / Linux 三平台都有回归门禁，登记在册的语言缺陷 110+ 条。功能对标清单 380+ 条，每一条都能在仓库里查到证据。</p>
         <p>12 月这一轮补的是<strong>「接得上自己的供应商」</strong>：自定义供应商的模型能进会话模型选择器、发送时按供应商路由、密钥单独落盘；模型声明按上游清单对齐（1M 上下文 / 256k 输出 / addition-only 工具更新），声明了才透传，没声明不写键。这类活看起来琐碎，但它决定了一个人能不能把手上三四个模型混着用而不串号。随后 T-1133~T-1136 把四平台全量 CI 收口（Windows / POSIX 回归清零、超时与并行护栏），T-1147 修复了旧会话迁移路径重复拼接导致的启动崩溃。</p>
         <p><strong>原生编译与独立产物（12-18~12-25）</strong>：批 A 原生编译全量复跑 <strong>30/30 通过、0 失败</strong>，属性式残留 16 → 0（Windows 实跑 1177.5 秒）；原生入口契约 <span class="code-inline">--cli</span> + <span class="code-inline">/api/health</span> 与构建管线 <span class="code-inline">build_native_release.py --build</span> 就绪，Linux x64、Windows x64、macOS x64/arm64 <strong>四平台独立产物均 built</strong>。边界如实登记：Windows Authenticode、macOS codesign / 公证、Linux GPG 与真实 LLM API 端到端验收仍 blocked / pending；darwin-arm64 尚无实机运行验收。</p>
+        <p><strong>12-26~12-28：原生真实模型 stub 跑通与后续修复（T-1320 / T-1322 / T-1328~T-1332 / T-1340~T-1342 / T-1346）</strong>：Windows x64 原生独立产物不带 <span class="code-inline">HARNESS_WEB_MOCK</span> 时，<span class="code-inline">POST /v1/chat/completions</span> 走完整「取预设注册表 → 组装注册表」与工具闭包，由 OpenAI 兼容适配层完成非流式 / 流式（stub 命中 <span class="code-inline">STUB-REAL-OK</span> HTTP 200 + usage、SSE + <span class="code-inline">[DONE]</span>、standard 14 个工具、会话落 <span class="code-inline">sessions/</span>；产物 37,486,080 bytes；<span class="code-inline">HARNESS_WEB_MOCK=1</span> 轻量路径保留；<span class="code-inline">test_native_real_model_dialog.py</span> 2 passed）。T-1322 原生 HTTP 多连接并发恢复（16 并发短请求全 200、SSE 不互相阻塞、hex chunk size 统一）。T-1328 / T-1329 / T-1330 沉淀原生腿回归集与内建清单门禁（三源对拍 + 偏离清单）。T-1331 / T-1332 四平台 CI 收口：GitHub Actions 两次 run（52147169846 / 52150114706）4 分片退出码均 0；但 Windows 本机与 0.88 全量 <span class="code-inline">ci_test.py</span> 未在 240 分钟预算内收尾，0.88 仍留 T0553 / T0442 两个真实失败，<span class="code-inline">docs/ci-green-20261226.md</span> 保持 <span class="code-inline">overall_green=false</span>（T-1332 经人工确认完成）。T-1340 修原生字典列表包装与流块组装器别名回写；T-1342 代理会话对象副本修复（会话事件不丢失）；T-1346 供应商增删链路 7 项缺陷修复（UI 删除 / 保留路由 / 当前 provider 回退 / 端点规范化 / 换行注入；相关 20 passed）。边界保留：真实外部 LLM key 仍 pending，Windows Authenticode / macOS 公证待办。</p>
 
         <h3>能力范围</h3>
         <ul>
@@ -106,7 +107,9 @@ OPENAI_MODEL=deepseek-chat</pre>
           <div><dt>当前版本</dt><dd>v0.7.0-rc1</dd></div>
           <div><dt>原生编译</dt><dd>批 A 30/30 通过 · 属性式残留 0</dd></div>
           <div><dt>独立产物</dt><dd>四平台 built（Windows / Linux / macOS x64+arm64；签名与公证待办）</dd></div>
-          <div><dt>全量 CI</dt><dd>scripts/ci_test.py 全量 0 failed</dd></div>
+          <div><dt>全量 CI</dt><dd>GitHub Actions 两次 run 全绿（4 分片退出码均 0）；Windows/0.88 全量 ci_test 240 分钟预算内未收尾，overall_green=false</dd></div>
+          <div><dt>原生真实模型</dt><dd>Windows x64 stub 跑通（非流式 / 流式 / 14 工具；真实 LLM key pending）</dd></div>
+          <div><dt>最近修复</dt><dd>T-1340 / T-1342 / T-1346 已合入</dd></div>
           <div><dt>实现语言</dt><dd>光明（LightLang）</dd></div>
           <div><dt>状态</dt><dd>在研 · 功能对标 70+ 张卡完成</dd></div>
           <div><dt>代码规模</dt><dd>280+ 模块 · 9 万行 .light</dd></div>
