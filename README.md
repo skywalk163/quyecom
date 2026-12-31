@@ -1,10 +1,21 @@
 # quyecom — 去也官网源码仓
 
-`quye.com` 与 `ai.quye.com` 的源码。纯静态站点：没有框架、没有构建依赖、没有第三方脚本，
+`quye.com`、`ai.quye.com` 与 `sd.quye.com` 的源码。纯静态站点：没有框架、没有构建依赖、没有第三方脚本，
 用 Python 标准库完成「片段注入 → 占位替换 → 自检 → 上传」。
 
 线上看到的是**构建产物**（`出/`），不是这个仓库的目录树。这个 README、`docs/`、`工具/`
 都不会出现在网站上——原因和做法见下面「源码与展示」一节。
+
+> **2026-12-31 站点 0.5.0 升级**：山东交付落地——主域新增山东交付页与数据边界页，启用 `sd.quye.com` 最小站（3 页），并落地 `docs/交付模板/` 合同四件套与交付方法模板；依据规划文档 `docs/quye-2027-子域名与业务规划.md`（v0.6）。
+> - 新增 `shandong.html` **山东交付页**（三类合作方式、三步交付、结果度量、数据来源、政策适配判断、不做什么、`[sd]` 预约入口；JSON-LD：Service + FAQPage）与 `data.html` **数据边界页**（五条承诺、不出域怎么验证、权属协议要点、合作入口；WebPage + FAQPage）。
+> - 新增 `sd/` 子域最小站：`sd/index.html`、`sd/partner.html`、`sd/contact.html`、`sd/robots.txt`、`sd/sitemap.xml`（3 条）、`sd/404.html`（发布到 `sd.quye.com`；nginx server 块见 `deploy/nginx-quye.conf`）。
+> - 首页 `index.html` 加决策者 / 合作方入口块，Organization 固定 `@id` `https://quye.com/#org`（补 sameAs / contactPoint / areaServed / knowsAbout，sameAs 含 `https://sd.quye.com/`）；`contact.html` 加「如果你不是工程师」路径与 `[sd]` 主题 mailto 模板；导航 / 页脚模板加入「山东交付」「数据边界」入口（`工具/同步片段.py` 同步全站片段）。
+> - `sitemap.xml` 收录 `shandong.html`、`data.html`（lastmod `2026-12-31`，不收录 sd 子域页）；`updates.html` 追加 0.5.0 记录。
+> - 新增 `docs/交付模板/`（内部模板，不发布，共 9 个文件）：合同四件套《验收标准单》《变更单》《返工封顶与退出条款》《数据授权与权属协议》+ `诊断报告模板.md`、`第一次见面SOP.md`、`选单checklist.md`、`渠道名单.md`、`opc交付模板包/政策适配判断.md`。
+> - 源页数 24 → **30 页（产物 30 页）**；`工具/自检.py` 升 0.5.0 门禁：期望版本 `0.5.0`、`产物必需` 增 8 个（`shandong.html`、`data.html`、`sd/*` 6 件）、`sd/` 主机映射 `https://sd.quye.com/`、主域 sitemap 排除 `sd/` 与任意 404、新增 sd sitemap 检查、新增**规则 15「首屏锚点」**（H1 起 800 字须命中 `山东|济宁`、`验收|结果|交付`、`场景|30天`）。
+> - 验证命令不变：`python3 工具/构建.py && python3 工具/自检.py`、`python3 工具/同步片段.py --check`；本机实测自检输出 `[quyecom 自检] 源 30 页 · 产物 30 页 · 首页首访 15.7KB(gzip)` / `自检通过`（exit 0）。
+> - 升级说明见 **[docs/quye-v05-upgrade.md](docs/quye-v05-upgrade.md)**；规划依据 **[docs/quye-2027-子域名与业务规划.md](docs/quye-2027-子域名与业务规划.md)**（v0.6）。
+> - **部署由维护者按规划 §8 第 11–14 步执行**（nginx 的 sd 块、DNS A 记录 39.97.8.60、证书、`部署.py --jail`）；本系列不部署，`sd.quye.com` 未上线前不对外宣称已上线。
 
 > **2026-12-31 站点 0.4.0 升级**：FDE 十轮收官（v0.2~v0.8 合计 250 张卡），官网叙事从
 > 「六个开源组件」推进到可执行、有记忆、能协作、可验收、可治理、可外接的 AI 工程交付流水线。
@@ -30,13 +41,14 @@
 | `*.html` | 页面源文件，保留 `{{段.键}}` 占位与 `<!-- 片段:头 -->` 标记 | 会（渲染后） |
 | `updates.html` | 更新日志页：站点版本号 + 每次更新的记录 | 会（渲染后） |
 | `projects/`、`solutions/`、`ai/` | 子页面与 ai 落地页 | 会 |
+| `sd/` | `sd.quye.com` 子域最小站页面源（`index.html`、`partner.html`、`contact.html`、`robots.txt`、`sitemap.xml`、`404.html`） | 会（发布到 sd.quye.com） |
 | `assets/` | CSS / JS | 会 |
 | `config.ini` | 站点配置的唯一真源：公司名、备案号、邮箱、域名、快照日期、站点版本 | **不会** |
 | `工具/` | 构建、自检、片段同步、部署脚本 | **不会** |
 | `模板/` | 头/脚片段模板（导航、页脚只在这里改） | **不会** |
 | `数据/` | 版本台账等内部数据 | **不会** |
 | `deploy/` | nginx 配置与部署手册（运维物料） | **不会** |
-| `docs/` | 内部规划、调研文档 | **不会** |
+| `docs/` | 内部规划、调研文档；`docs/交付模板/` 为合同四件套与交付方法内部模板 | **不会** |
 | `出/` | 构建产物；部署只上传这一层 | 就是它 |
 | `README.md` | 本文件 | **不会** |
 
@@ -97,6 +109,8 @@ python3 工具/同步片段.py --check  # 确认一致
 | 公司名、备案号、邮箱、域名、快照日期 | `config.ini` |
 | 站点版本号 | `config.ini` 的 `[站点] 版本`，同时在 `updates.html` 顶部加一条记录 |
 | 页面正文 | 对应 `*.html` |
+| `sd.quye.com` 子域页面 | `sd/` 下对应文件（子域导航只链已上线页面；子域 sitemap 是 `sd/sitemap.xml`，与主域 sitemap 分开） |
+| 交付模板 / 合同四件套 | `docs/交付模板/`（内部模板，不发布）：验收标准单、变更单、返工封顶与退出条款、数据授权与权属协议、诊断报告模板、第一次见面SOP、选单checklist、渠道名单、opc交付模板包/政策适配判断 |
 | 导航 / 页脚 | `模板/片段-头*.html`、`模板/片段-脚*.html`，再跑 `同步片段.py` |
 | 项目版本号 | `数据/版本.json` + 页面里的版本字样 + 首页卡片/表格 |
 | 页面更新时间 | `sitemap.xml` 与 `ai/sitemap.xml` 的 `<lastmod>` |
