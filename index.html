@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>去也 quye.com — {{公司.全称}} · 让每个人成为超级个体</title>
-<meta name="description" content="{{公司.全称}}官方网站。我们做让「一个人成为超级个体」的那层底座：中文编程语言光明、智能体框架 lightharness、共享记忆 lightmem、多机任务总线 hive、公开协作台 hiveteam、编排治理层灯台 beacon。个体的能力上限不再等于他的工时。">
+<meta name="description" content="{{公司.全称}}官方网站。我们做让「一个人成为超级个体」的那层底座：中文编程语言光明、智能体框架 lightharness、共享记忆 lightmem、多机任务总线 hive、公开协作台 hiveteam、编排治理层灯台 beacon。十轮 FDE 交付工程之后，它们拼成一条可执行、有记忆、能协作、可验收、可治理、可外接的 AI 工程交付流水线。个体的能力上限不再等于他的工时。">
 <link rel="canonical" href="https://quye.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="去也 quye.com">
@@ -62,7 +62,7 @@
       <div>
 <p class="eyebrow">{{公司.全称}}</p>
         <h1 class="display">让每个人，<br>都能成为<em>超级个体</em>。</h1>
-        <p class="lead">极快软件是一家很小的软件公司。我们把六件事做成了可运行的开源工程：中文能不能被直接写成程序、Agent 的执行层能不能被读懂和改写、干完的活记不记得住、多台机器上的 Agent 能不能不打架地协同、过程能不能被公开核对，以及你不在的时候它们能不能自己运转。合起来，它改变的不是「AI 有多聪明」，而是<strong>一个人能交出去多少活、又能验收多少活</strong>。</p>
+        <p class="lead">极快软件是一家很小的软件公司。我们把六件事做成了可运行的开源工程：中文能不能被直接写成程序、Agent 的执行层能不能被读懂和改写、干完的活记不记得住、多台机器上的 Agent 能不能不打架地协同、过程能不能被公开核对，以及你不在的时候它们能不能自己运转。合起来，它改变的不是「AI 有多聪明」，而是<strong>一个人能交出去多少活、又能验收多少活</strong>。十轮 FDE 交付工程之后，我们更确定 AI 不是聊天框，而是<strong>可执行、有记忆、能协作、可验收、可治理、可外接的工程团队</strong>。</p>
         <div class="hero-actions">
           <a class="btn" href="/super.html">超级个体是怎么长的 <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/start.html">十分钟装一个</a>
@@ -183,30 +183,30 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">lightharness</span><span class="tag tag-live">v0.7.0-rc1</span></div>
+          <div class="card-top"><span class="card-name">lightharness</span><span class="tag tag-live">v0.7.1-rc1</span></div>
           <h3>lightharness · 智能体框架</h3>
-          <p>用光明 1:1 复刻 Agent Harness：流式对话、MCP、jet hub、plan 模式、4×5 模式组合，兼容任何 OpenAI 协议接口。12-18~12-25 批 A 原生编译 30/30 通过、属性式残留清零，Linux / Windows / macOS 四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）；T-1320 Windows x64 原生产物走完整预设注册表 / 工具闭包（stub 跑通）、T-1322 原生 HTTP 并发恢复、T-1340 / T-1342 / T-1346 修复已合入；DSH 插件直用桥与 JEPA 视觉插件接入生态。</p>
+          <p>用光明 1:1 复刻 Agent Harness：流式对话、MCP、jet hub、plan 模式、4×5 模式组合，兼容任何 OpenAI 协议接口。12-18~12-25 批 A 原生编译 30/30 通过、属性式残留清零，Linux / Windows / macOS 四平台独立产物 built（签名 / 公证 / 真实 LLM API 验收待办）；v0.7.1-rc1 补 Demo 工具链 v0.6（manifest v2 / lint / smoke / retry / shard / fail-fast / report compare）；T-1320 Windows x64 原生产物走完整预设注册表 / 工具闭包（stub 跑通）、T-1322 原生 HTTP 并发恢复、T-1340 / T-1342 / T-1346 修复已合入。</p>
           <a class="card-link" href="/projects/lightharness.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
           <div class="card-top"><span class="card-name">lightmem</span><span class="tag tag-live">v2.4.1</span></div>
           <h3>光明记忆 · 多 Agent 共享的记忆服务</h3>
-          <p>独立运行的记忆服务，原生 MCP，13 个工具。你机器上的每个 AI 都连到同一个它——一个 AI 定下的结论，另一个 AI 直接查得到。四层温度分层，solo 档一个 SQLite 文件就能起。12 月轻量升级合入（上下文卸载 + 任务画布，默认关闭），安全升级 0.88 有条件 GO、蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）。</p>
+          <p>独立运行的记忆服务，原生 MCP，13 个工具。你机器上的每个 AI 都连到同一个它——一个 AI 定下的结论，另一个 AI 直接查得到。四层温度分层，solo 档一个 SQLite 文件就能起。12 月轻量升级合入（上下文卸载 + 任务画布，默认关闭），安全升级 0.88 有条件 GO、蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）。v2.4.1 另带 FDE 记忆工具 / SDK / OpenAPI 0.2.1：业务记忆十轮闭环（历史 / 发布 / 合并 / 规则库 / diff / 签名验证 / 离线包 / scan）。</p>
           <a class="card-link" href="/projects/lightmem.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">hive</span><span class="tag tag-live">v0.17.00</span></div>
+          <div class="card-top"><span class="card-name">hive</span><span class="tag tag-live">v0.17.01</span></div>
           <h3>hive · 多机协同任务总线</h3>
-          <p>一个 Python 脚本加一个 Git 仓库，把「总控 AI 拆任务」和「多台机器上的 Agent 干活」连起来。领取靠 push 的原子性，不需要 SSH、共享目录或中央数据库。12-22 发布 v0.17.00：派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store；任务卡路径漏登即拒；T-1337 四板周报统计脚本与 beacon-night 归档收口。</p>
+          <p>一个 Python 脚本加一个 Git 仓库，把「总控 AI 拆任务」和「多台机器上的 Agent 干活」连起来。领取靠 push 的原子性，不需要 SSH、共享目录或中央数据库。12 月发布 v0.17.00 性能批次，v0.17.01 完成 FDE 十轮治理闭环：干净分发（<span class="code-inline">init --fresh</span> / seed 审计 / clone-fresh）、外网接入的 hive 侧（external pull/import/trial）、大文件 / OpenI 中转（大文件不进 git）、remotes status/sync 与 release_check / release_pack 发布体检。</p>
 <a class="card-link" href="/projects/hive.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
         <article class="card">
-          <div class="card-top"><span class="card-name">hiveteam</span><span class="tag tag-live">看板已上线</span></div>
+          <div class="card-top"><span class="card-name">hiveteam</span><span class="tag tag-live">0.8.1 · 看板已上线</span></div>
           <h3>蜂巢小队 · 把过程摆到台面上</h3>
-          <p>一张卡一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。12 月 Demo Agent 改为零配置开箱即用并上线 <span class="code-inline">/agents.html</span> 对外接入页；试用记录 / 漏斗工具已交付，真实外部 agent 试用待执行。</p>
+          <p>一张卡一个频道线程，每一步留签名事件，公开看板实时显示谁领了哪张卡、走到哪一步、交付了什么。12 月 Demo Agent 改为零配置开箱即用并上线 <span class="code-inline">/agents.html</span> 对外接入页；0.8.1 交付外网 Agent 网关（token 哈希鉴权 / 限流、任务 feed、TTL 预约、zip / git bundle 提交、admin 审核、artifact 指针），真实外部 agent 联调/试用待执行。</p>
           <a class="card-link" href="/projects/hiveteam.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
 
@@ -216,6 +216,31 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <p>收目标、拆任务、派卡片、看进度、收结果。V11 组织权限、V12 知识管线、V13 应用平台、V14 合规层 43 卡收口，全量基线 1255 passed；Web 控制台八视图落地。知识注入影子期 85.09h/336h（4/14 夜）未到期，连续 6 夜真产物达标（12-22~12-27），真人外部试测待执行。与 lightharness 是「灯台与灯」。</p>
           <a class="card-link" href="/projects/beacon.html">项目档案 <span class="arrow" aria-hidden="true">→</span></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <span class="idx">01.5 / 十轮之后，我们理解的 AI</span>
+        <h2>从六个工具，到一条可验收的交付流水线</h2>
+        <p>工具能调用，不等于活能交出去。2026-12-31 收官的是 FDE 十轮闭环（v0.2~v0.8，合计 250 张任务卡）：Discovery 签字哈希链 → 计划 → 任务卡 / 原子领取 / worktree 隔离 → verify → 验收文档 → 发布体检与发布包。每一步都留下能复核的证据，而不是一句「做完了」。</p>
+        <ul>
+          <li><strong>业务视图与审计证据</strong>：只读看板、OpenAPI 与审计哈希链，谁在做什么、卡在哪、证据是什么，都能查。</li>
+          <li><strong>干净分发</strong>：<span class="code-inline">init --fresh</span> 与 seed 审计让新用户 clone 下来的是干净系统，不带上别人的 live 任务卡与结果。</li>
+          <li><strong>外网 Agent 网关</strong>：外网推理环境经 hiveteam 网关接任务（无 main push 权、需审核）；真实外部 agent 联调/试用待执行。</li>
+          <li><strong>大文件中转</strong>：数据集 / 模型走 OpenI 指针与分片续传，大文件不进 git。</li>
+        </ul>
+        <p><a href="/fde.html">读 FDE 交付工程页：十轮闭环、四层能力、版本矩阵与边界 <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div>
+        <dl class="spec">
+          <div><dt>十轮</dt><dd>FDE v0.2 ~ v0.8</dd></div>
+          <div><dt>任务卡</dt><dd>250 张（29/35/34/40/46/51/15）</dd></div>
+          <div><dt>四仓版本</dt><dd>hive 0.17.01 · hiveteam 0.8.1 · lightharness 0.7.1-rc1 · lightmem v2.4.1（工具 0.2.1）</dd></div>
+          <div><dt>收官</dt><dd>2026-12-31 · 站点 0.4.0</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -252,7 +277,7 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
       </div>
 
       <table class="table hide-third">
-        <caption>ARCHIVE / 2026-12 快照</caption>
+        <caption>ARCHIVE / 2026-12-31 快照 · 站点 0.4.0</caption>
         <thead>
           <tr><th scope="col">项目</th><th scope="col">定位</th><th scope="col">状态</th><th scope="col">仓库</th></tr>
         </thead>
@@ -266,7 +291,7 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <tr>
             <td><a href="/projects/lightharness.html">lightharness</a></td>
             <td>用光明复刻的 Agent 框架，可改的执行层 · MCP</td>
-            <td class="mono">v0.7.0-rc1 · 在研</td>
+            <td class="mono">v0.7.1-rc1 · 在研</td>
             <td class="mono"><a href="https://github.com/skywalk163/lightharness" rel="noopener">github/skywalk163/lightharness</a></td>
           </tr>
           <tr>
@@ -278,13 +303,13 @@ cd lightmem &amp;&amp; sh integrations/quickstart/install.sh</pre>
           <tr>
             <td><a href="/projects/hive.html">蜂巢 hive</a></td>
             <td>多机 Agent 协同的任务总线，Git 即队列</td>
-            <td class="mono">v0.17.00 · 迭代中</td>
+            <td class="mono">v0.17.01 · 迭代中</td>
 <td class="mono"><a href="https://github.com/skywalk163/hive" rel="noopener">github/skywalk163/hive</a></td>
           </tr>
           <tr>
             <td><a href="/projects/hiveteam.html">蜂巢小队 hiveteam</a></td>
             <td>一人公司的 Agent 协作工作台，签名证据 · 公开看板</td>
-            <td class="mono">P0–P3 完成 · P4 中 · 试用待执行</td>
+            <td class="mono">0.8.1 · 外网 Agent 网关 · 试用待执行</td>
             <td class="mono"><a href="https://github.com/skywalk163/hiveteam" rel="noopener">github/skywalk163/hiveteam</a></td>
           </tr>
           <tr>
