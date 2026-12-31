@@ -232,6 +232,7 @@ python3 hive.py --dir . doctor</pre>
             <h3>下一步：让机器真的干活</h3>
             <p>建卡只是把活写进队列。要有人领，得跑 <span class="code-inline">work</span>——它需要一个能调用的模型。</p>
             <p><a href="/projects/hive.html">hive 档案页写了机制与边界 <span aria-hidden="true">→</span></a></p>
+            <p style="margin-top:10px">想拿到一份<strong>干净 hive</strong>：v0.17.01 的 <span class="code-inline">init --fresh</span> / <span class="code-inline">clone-fresh</span> 配合 seed 审计，clone 下来不带别人的 live 任务卡与结果（相关版本：hive 0.17.01 · hiveteam 0.8.1 · lightharness 0.7.1-rc1 · lightmem v2.4.1）。完整方法见 <a href="/fde.html">FDE 交付工程页 <span aria-hidden="true">→</span></a></p>
           </div>
         </div>
       </div>
@@ -316,7 +317,7 @@ python 运行.py examples/运行Web服务器.light
 
 <span class="c"># 验证</span>
 light --version
-<span class="c"># 光明编译器 v0.4.2</span>
+<span class="c"># 光明编译器 v0.4.6</span>
 
 <span class="c"># hello.light 里写一行：</span>
 <span class="c">#   打印 "你好，世界！"</span>
