@@ -16,7 +16,10 @@
 >   lightmem `v2.4.1`（FDE 记忆工具/SDK/OpenAPI `0.2.1`）。
 > - `工具/自检.py` 规则 14 升级为 0.4.0 关键数字一致性守卫（版本/快照/页面口径），
 >   `产物必需` 增加 `fde.html`。
-> - 验证命令不变：`python3 工具/构建.py && python3 工具/自检.py`、`python3 工具/同步片段.py --check`。
+> - 验证命令不变：`python3 工具/构建.py && python3 工具/自检.py`、`python3 工具/同步片段.py --check`；
+>   本机实测自检输出 `[quyecom 自检] 源 24 页 · 产物 24 页 · 首页首访 15.4KB(gzip)` / `自检通过`（exit 0）。
+> - 升级说明（页面改动清单、四仓版本真源表、FDE 内容摘要、诚实边界、验证与部署步骤）见
+>   **[docs/quye-v04-upgrade.md](docs/quye-v04-upgrade.md)**。
 
 ---
 
