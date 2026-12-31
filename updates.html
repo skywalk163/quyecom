@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — quye.com</title>
-<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.4.0，内容快照 2026-12-31。">
+<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.5.0，内容快照 2026-12-31。">
 <link rel="canonical" href="https://quye.com/updates.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="更新日志 — quye.com">
@@ -94,6 +94,20 @@
         <p class="sec-desc">按版本倒序排列。只写能对上仓库记录的改动，改不了的不写。</p>
       </div>
 <div class="stack">
+        <div class="stack-item">
+          <span class="n">0.5.0</span>
+          <div>
+            <h3>2026-12-31 · 站点 0.5.0：新增山东交付页 shandong.html、数据边界页 data.html、sd.quye.com 最小站与首屏锚点门禁（规则 15）</h3>
+            <ul>
+              <li><strong>新增页面</strong>：主域新增 <a href="/shandong.html">shandong.html</a>（山东交付页：三类合作方式、三步交付、政策适配判断、不做什么、预约入口，Service + FAQPage）与 <a href="/data.html">data.html</a>（数据边界页：五条承诺、不出域怎么验证、权属协议要点、合作入口，WebPage + FAQPage）；首页首屏加决策者 / 合作方入口块，联系页加「如果你不是工程师」路径与 <span class="code-inline">[sd]</span> 主题预约邮件模板。</li>
+              <li><strong>sd.quye.com 最小站</strong>：新增 <span class="code-inline">sd/</span> 子域最小站（首页、合作方页、预约页 + robots / sitemap / 404），导航与页脚模板加入「山东交付」「数据边界」入口并同步全站片段；主域 sitemap 收录 shandong.html 与 data.html，不收录子域页面。</li>
+              <li><strong>政策适配</strong>：山东交付页对照济宁中小企业数字化转型试点奖补（最高 60 万元、按投资额 50%–80%）、OPC 创业支持清单、省级模型券 / 算力券、创业担保贷款，只做「帮你判断能不能对上」的政策适配判断，不承诺获批、不代办、不编材料，并显著标注「政策口径待与主管部门核实 · 政策口径核实截止：2027-03-31」。</li>
+              <li><strong>结构化数据互指</strong>：主域 Organization 固定 <span class="code-inline">@id</span> <span class="code-inline">https://quye.com/#org</span>（补 sameAs / contactPoint / areaServed / knowsAbout），sd 子域 Organization 以 <span class="code-inline">parentOrganization</span> 指回主域；新页 JSON-LD 均可被 <span class="code-inline">json.loads</span> 解析。</li>
+              <li><strong>门禁</strong>：新增规则 15「首屏锚点」——对 <span class="code-inline">sd/*.html</span> 与 <span class="code-inline">shandong.html</span> 取 H1 起 800 字，须同时命中 <span class="code-inline">山东|济宁</span>、<span class="code-inline">验收|结果|交付</span>、<span class="code-inline">场景|30天</span> 三组词；产物必需增加 shandong.html、data.html；版本真源 <span class="code-inline">config.ini</span> 站点版本 0.5.0、快照 2026-12-31。</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="stack-item">
           <span class="n">0.4.0</span>
           <div>
