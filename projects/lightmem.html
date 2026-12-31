@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光明记忆 lightmem — 多 Agent 共享的记忆服务 | quye.com</title>
-<meta name="description" content="lightmem（光明记忆 LIMS）是一个独立运行的记忆服务：原生 MCP、13 个工具、四层温度分层、多信号融合检索；轻量升级合入，安全升级 0.88 有条件 GO，蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）。">
+<meta name="description" content="lightmem（光明记忆 LIMS）是一个独立运行的记忆服务：原生 MCP、13 个工具、四层温度分层、多信号融合检索；轻量升级合入，安全升级 0.88 有条件 GO，蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）；v2.4.1 配套 FDE 记忆工具 / SDK / OpenAPI 0.2.1 与业务记忆十轮闭环。">
 <link rel="canonical" href="https://quye.com/projects/lightmem.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="光明记忆 lightmem — 多 Agent 共享的记忆服务">
@@ -105,6 +105,9 @@
           <li><strong>MinIO 远端归档（T-1327）</strong>：实现层解除 BLOCKED（Go 标准库 SigV4 PutObject + HEAD/GET 校验 + wired/remote/offline）；<strong>0.88 真连 MinIO 未跑（无凭据）</strong>，<span class="code-inline">plan.go</span> / <span class="code-inline">preflight.go</span> 旧 blocked 文案未改。</li>
           <li><strong>边界保留</strong>：<strong>生产未启用</strong>——0.88 仍直连内核（:18443 / :18444）、网关未部署、第二层默认不启用；首次接管仍需维护窗口；不承诺网关自身升级零停机或 Solo SQLite 严格零中断。</li>
         </ul>
+        <h3>FDE 十轮：业务记忆工具链（工具 / SDK / OpenAPI 0.2.1）</h3>
+        <p>服务本体 <strong>v2.4.1</strong> 之外，FDE 十轮把记忆做成了可以交付的业务闭环：<strong>FDE 记忆工具</strong>、Python SDK 与 OpenAPI 契约的版本号统一为 <strong>0.2.1</strong>，围绕「历史 / 发布 / 合并 / 规则库 / diff / 签名验证 / 离线包 / scan」走通一条业务记忆十轮闭环。产品服务版本仍是 v2.4.1，<strong>生产未启用</strong> 的边界不变——蓝绿降级、不支持多活、首次接管仍需维护窗口这些照旧写在下面。</p>
+        <p>与干净分发、外网 Agent 网关一起，完整拼图见 <a href="/fde.html">FDE 交付工程页</a>（站点快照 2026-12-31 · 0.4.0）。</p>
       </div>
 
       <div>
@@ -117,7 +120,7 @@
           <div><dt>隔离</dt><dd>tenant / private + 每 Agent 一份 token</dd></div>
           <div><dt>可缩放</dt><dd>solo / family / smb / enterprise</dd></div>
           <div><dt>升级与蓝绿</dt><dd>0.88 有条件 GO · 蓝绿 60 分钟 soak 复验 GO（31658 请求 / 120-120 切换，生产未启用）</dd></div>
-          <div><dt>SDK</dt><dd>JavaScript · Python</dd></div>
+          <div><dt>SDK</dt><dd>JavaScript · Python · FDE 记忆工具 / OpenAPI 0.2.1（业务记忆十轮闭环）</dd></div>
         </dl>
 
         <div class="note" style="margin-top:22px">
