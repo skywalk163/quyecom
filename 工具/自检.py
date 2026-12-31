@@ -25,7 +25,8 @@
     11 结构化数据（JSON-LD）可解析
     12 产物无残留 {{占位}}
     13 上线检查（备案号示例值）+ 快照新鲜度
-    14 0.4.0 关键数字一致性（版本/快照/关键口径在 数据/版本.json 与页面一致）
+    14 0.5.0 关键数字一致性（版本/快照/关键口径在 数据/版本.json 与页面一致）
+    15 首屏锚点（规则 15：山东|济宁、验收|结果|交付、场景|30天 必须同时命中）
 """
 from __future__ import annotations
 
@@ -85,6 +86,14 @@ OUT = ROOT / "出"
     "sitemap.xml",
     "ai/robots.txt",
     "ai/sitemap.xml",
+    "shandong.html",
+    "data.html",
+    "sd/index.html",
+    "sd/partner.html",
+    "sd/contact.html",
+    "sd/sitemap.xml",
+    "sd/robots.txt",
+    "sd/404.html",
 ]
 
 # 源里不该出现的硬编码：这些值都该来自 config.ini
@@ -153,7 +162,7 @@ def gzip大小(路径: Path) -> int:
 
 
 def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
-    """0.4.0 关键数字一致性守卫：版本、快照与关键口径在真源与页面之间必须一致。
+    """0.5.0 关键数字一致性守卫：版本、快照与关键口径在真源与页面之间必须一致。
 
     只增一致性检查，不改 数据/版本.json 里的门禁阈值；发现不一致记入 阻断。
     """
@@ -171,12 +180,12 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
         路径 = ROOT / 相对
         return 路径.read_text(encoding="utf-8") if 路径.exists() else ""
 
-    期望版本 = "0.4.0"
+    期望版本 = "0.5.0"
     期望快照 = "2026-12-31"
     站点版本 = 配置.get("站点", "版本", fallback="").strip()
     数据版本 = str(数据.get("站点版本", "")).strip()
     if 站点版本 != 期望版本:
-        问题.append(f"config.ini [站点]版本={站点版本!r}，0.4.0 站点应保持 {期望版本}")
+        问题.append(f"config.ini [站点]版本={站点版本!r}，0.5.0 站点应保持 {期望版本}")
     if 数据版本 != 站点版本:
         问题.append(f"数据/版本.json 站点版本={数据版本!r} 与 config.ini [站点]版本={站点版本!r} 不一致")
 
@@ -189,7 +198,7 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
     快照 = 配置.get("站点", "快照", fallback="").strip()
     数据快照 = str(数据.get("内容快照", "")).strip()
     if 快照 != 期望快照:
-        问题.append(f"config.ini [站点]快照={快照!r}，0.4.0 快照应为 {期望快照}")
+        问题.append(f"config.ini [站点]快照={快照!r}，0.5.0 快照应为 {期望快照}")
     if 数据快照 != 快照:
         问题.append(f"数据/版本.json 内容快照={数据快照!r} 与 config.ini [站点]快照={快照!r} 不一致")
     if 快照 and 快照 not in 更新页:
@@ -255,7 +264,7 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
                 问题.append(f"{相对} 缺关键口径「{片段}」（与 数据/版本.json 不一致或未同步）")
 
     if 问题:
-        阻断.append("0.4.0 关键数字不一致：\n    " + "\n    ".join(问题[:20]))
+        阻断.append("0.5.0 关键数字不一致：\n    " + "\n    ".join(问题[:20]))
 
 
 def 主(argv: list[str]) -> bool:
@@ -320,10 +329,12 @@ def 主(argv: list[str]) -> bool:
             if not re.search(r"<title>[^<]{4,}</title>", 文本):
                 基础问题.append(f"{相对} title 缺失或过短")
             描述 = re.search(r'<meta name="description" content="([^"]*)"', 文本)
-            if 相对 != "404.html" and (not 描述 or len(描述.group(1).strip()) < 20):
+            if not 相对.endswith("404.html") and (not 描述 or len(描述.group(1).strip()) < 20):
                 基础问题.append(f"{相对} meta description 缺失或过短")
-            if 相对 != "404.html":
-                期望主机 = "https://ai.quye.com/" if 相对.startswith("ai/") else "https://quye.com/"
+            if not 相对.endswith("404.html"):
+                期望主机 = ("https://sd.quye.com/" if 相对.startswith("sd/")
+                            else "https://ai.quye.com/" if 相对.startswith("ai/")
+                            else "https://quye.com/")
                 规范 = re.search(r'<link rel="canonical" href="(https://[^"]+)"', 文本)
                 if not 规范:
                     基础问题.append(f"{相对} 缺 canonical")
@@ -332,7 +343,7 @@ def 主(argv: list[str]) -> bool:
             h1数 = len(re.findall(r"<h1[\s>]", 文本))
             if h1数 != 1:
                 基础问题.append(f"{相对} h1 数量 {h1数}")
-            if 相对 != "404.html" and 'class="skip"' not in 文本:
+            if not 相对.endswith("404.html") and 'class="skip"' not in 文本:
                 基础问题.append(f"{相对} 缺 skip link")
         if 基础问题:
             阻断.append("页面基础问题：\n    " + "\n    ".join(基础问题[:12]))
@@ -400,13 +411,49 @@ def 主(argv: list[str]) -> bool:
         if 地图.exists():
             收录 = re.findall(r"<loc>https://quye\.com([^<]*)</loc>", 地图.read_text(encoding="utf-8"))
             应有 = [p for p in 页
-                    if p.relative_to(OUT).as_posix() != "404.html"
-                    and not p.relative_to(OUT).as_posix().startswith("ai/")]
+                    if p.name != "404.html"
+                    and not p.relative_to(OUT).as_posix().startswith("ai/")
+                    and not p.relative_to(OUT).as_posix().startswith("sd/")]
             if len(收录) != len(应有):
                 阻断.append(f"sitemap 收录 {len(收录)} 条，实际页面 {len(应有)} 个")
+            if "sd.quye.com" in 地图.read_text(encoding="utf-8"):
+                阻断.append("主域 sitemap.xml 不得出现 sd.quye.com（子域页不进主域 sitemap）")
         ai地图 = OUT / "ai" / "sitemap.xml"
         if ai地图.exists() and "<loc>https://ai.quye.com/</loc>" not in ai地图.read_text(encoding="utf-8"):
             阻断.append("ai/sitemap.xml 未收录 ai.quye.com 首页")
+        sd地图 = OUT / "sd" / "sitemap.xml"
+        if not sd地图.exists():
+            阻断.append("缺 sd/sitemap.xml（sd.quye.com 子域 sitemap）")
+        else:
+            sd文 = sd地图.read_text(encoding="utf-8")
+            if "<loc>https://sd.quye.com/</loc>" not in sd文:
+                阻断.append("sd/sitemap.xml 未收录 sd.quye.com 首页")
+            sd条 = len(re.findall(r"<loc>", sd文))
+            if sd条 != 3:
+                阻断.append(f"sd/sitemap.xml <loc> 数应为 3，实际 {sd条}")
+
+        # ---------- 15 首屏锚点（规则 15） ----------
+        锚点组 = [
+            ("山东|济宁", re.compile(r"山东|济宁")),
+            ("验收|结果|交付", re.compile(r"验收|结果|交付")),
+            ("场景|30天", re.compile(r"场景|30天")),
+        ]
+        首屏页 = [OUT / "shandong.html"]
+        if (OUT / "sd").exists():
+            首屏页 += sorted((OUT / "sd").glob("*.html"))
+        for 文件 in 首屏页:
+            相对 = 文件.relative_to(OUT).as_posix()
+            if 相对.endswith("404.html") or not 文件.exists():
+                continue
+            文本 = 文件.read_text(encoding="utf-8")
+            起 = re.search(r"<h1[\s>]", 文本)
+            if not 起:
+                阻断.append(f"规则 15 首屏锚点：{相对} 缺 <h1>")
+                continue
+            片段 = 文本[起.start(): 起.start() + 800]
+            for 名, 模式 in 锚点组:
+                if not 模式.search(片段):
+                    阻断.append(f"规则 15 首屏锚点：{相对} 缺 {名}")
 
         坏数据 = []
         for 文件 in 页:
@@ -442,7 +489,7 @@ def 主(argv: list[str]) -> bool:
         except ValueError:
             提醒.append(f"快照日期无法解析：{快照!r}")
 
-    # ---------- 14 0.3.0 关键数字一致性 ----------
+    # ---------- 14 0.5.0 关键数字一致性 ----------
     关键数字一致性检查(配置)
 
     # ---------- 输出 ----------
