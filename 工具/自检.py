@@ -25,7 +25,7 @@
     11 结构化数据（JSON-LD）可解析
     12 产物无残留 {{占位}}
     13 上线检查（备案号示例值）+ 快照新鲜度
-    14 0.3.0 关键数字一致性（版本/快照/关键口径在 数据/版本.json 与页面一致）
+    14 0.4.0 关键数字一致性（版本/快照/关键口径在 数据/版本.json 与页面一致）
 """
 from __future__ import annotations
 
@@ -61,6 +61,7 @@ OUT = ROOT / "出"
 产物必需 = [
     "index.html",
     "projects.html",
+    "fde.html",
 "projects/hive.html",
     "projects/hiveteam.html",
     "projects/light.html",
@@ -152,7 +153,7 @@ def gzip大小(路径: Path) -> int:
 
 
 def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
-    """0.3.0 关键数字一致性守卫：版本、快照与关键口径在真源与页面之间必须一致。
+    """0.4.0 关键数字一致性守卫：版本、快照与关键口径在真源与页面之间必须一致。
 
     只增一致性检查，不改 数据/版本.json 里的门禁阈值；发现不一致记入 阻断。
     """
@@ -170,10 +171,12 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
         路径 = ROOT / 相对
         return 路径.read_text(encoding="utf-8") if 路径.exists() else ""
 
+    期望版本 = "0.4.0"
+    期望快照 = "2026-12-31"
     站点版本 = 配置.get("站点", "版本", fallback="").strip()
     数据版本 = str(数据.get("站点版本", "")).strip()
-    if 站点版本 != "0.3.0":
-        问题.append(f"config.ini [站点]版本={站点版本!r}，0.3.0 站点应保持 0.3.0")
+    if 站点版本 != 期望版本:
+        问题.append(f"config.ini [站点]版本={站点版本!r}，0.4.0 站点应保持 {期望版本}")
     if 数据版本 != 站点版本:
         问题.append(f"数据/版本.json 站点版本={数据版本!r} 与 config.ini [站点]版本={站点版本!r} 不一致")
 
@@ -185,6 +188,8 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
 
     快照 = 配置.get("站点", "快照", fallback="").strip()
     数据快照 = str(数据.get("内容快照", "")).strip()
+    if 快照 != 期望快照:
+        问题.append(f"config.ini [站点]快照={快照!r}，0.4.0 快照应为 {期望快照}")
     if 数据快照 != 快照:
         问题.append(f"数据/版本.json 内容快照={数据快照!r} 与 config.ini [站点]快照={快照!r} 不一致")
     if 快照 and 快照 not in 更新页:
@@ -200,10 +205,10 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
     项目 = 数据.get("项目", {})
     必需 = {
         "light": ["v0.4.6", "PyPI 上传待办"],
-        "lightharness": ["30/30", "built", "待办"],
-        "hive": ["v0.17.00"],
-        "hiveteam": ["Demo Agent", "真实外部 agent 试用待执行"],
-        "lightmem": ["生产未启用", "31658 请求", "120-120 切换"],
+        "lightharness": ["0.7.1-rc1", "30/30", "built", "待办"],
+        "hive": ["0.17.01", "init --fresh", "seed", "OpenI"],
+        "hiveteam": ["0.8.1", "Demo Agent", "真实外部 agent"],
+        "lightmem": ["v2.4.1", "0.2.1", "生产未启用", "31658 请求", "120-120 切换"],
         "beacon": ["1255 passed / 2 skipped / 0 failed", "85.09h/336h", "4/14 夜", "连续 6 夜", "真人外部试测待执行"],
         "liang": ["仅虚拟资金模拟", "不接真钱", "不荐股", "459 只 × 1934 交易日"],
     }
@@ -219,18 +224,26 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
 
     页面口径 = [
         ("index.html", ["1255 passed", "85.09h/336h", "4/14 夜", "真人外部试测待执行", "生产未启用",
-                        "Demo Agent", "真实外部 agent 试用待执行", "30/30", "built", "v0.4.6", "v0.17.00"]),
-        ("projects.html", ["1255 passed", "85.09h/336h", "4/14 夜", "真人外部试测待执行", "生产未启用",
-                           "Demo Agent", "真实外部 agent 试用待执行", "30/30", "built", "v0.4.6", "v0.17.00"]),
+                        "Demo Agent", "真实外部 agent", "30/30", "built", "v0.4.6", "0.17.01",
+                        "0.8.1", "0.7.1-rc1", "v2.4.1", "0.2.1", "OpenI", "250", "FDE", "fde.html"]),
+        ("projects.html", ["1255 passed / 2 skipped / 0 failed", "85.09h/336h", "4/14 夜", "连续 6 夜",
+                           "真人外部试测待执行", "生产未启用", "Demo Agent", "真实外部 agent", "30/30",
+                           "built", "v0.4.6", "0.17.01", "0.8.1", "0.7.1-rc1", "v2.4.1", "0.2.1",
+                           "OpenI", "fde.html", "仅虚拟资金模拟", "不接真钱", "不荐股", "459 只 × 1934 交易日"]),
         ("ai/index.html", ["1255 passed", "85.09h/336h", "4/14 夜", "真人外部试测待执行", "生产未启用",
-                           "Demo Agent", "真实外部 agent 试用待执行", "30/30", "built", "v0.4.6", "v0.17.00"]),
-        ("projects/beacon.html", ["1255 passed / 2 skipped / 0 failed", "85.09h/336h", "4/14 夜", "真人外部试测待执行"]),
-        ("projects/lightmem.html", ["生产未启用", "31658 请求", "120-120 切换"]),
-        ("projects/hiveteam.html", ["Demo Agent", "真实外部 agent 试用待执行"]),
-        ("projects/lightharness.html", ["30/30", "built", "待办"]),
+                           "Demo Agent", "真实外部 agent", "30/30", "built", "v0.4.6", "0.17.01",
+                           "0.8.1", "0.7.1-rc1", "v2.4.1", "0.2.1", "OpenI", "250", "FDE", "fde.html",
+                           "init --fresh", "seed"]),
+        ("projects/beacon.html", ["1255 passed / 2 skipped / 0 failed", "85.09h/336h", "4/14 夜",
+                                  "连续 6 夜", "真人外部试测待执行"]),
+        ("projects/lightmem.html", ["v2.4.1", "0.2.1", "生产未启用", "31658 请求", "120-120 切换",
+                                    "FDE 记忆工具", "业务记忆", "fde.html"]),
+        ("projects/hiveteam.html", ["0.8.1", "Demo Agent", "真实外部 agent", "799 张卡", "fde.html"]),
+        ("projects/lightharness.html", ["0.7.1-rc1", "30/30", "built", "待办", "manifest", "fde.html"]),
         ("projects/light.html", ["v0.4.6", "PyPI 上传待办"]),
-        ("projects/hive.html", ["v0.17.00"]),
+        ("projects/hive.html", ["0.17.01", "init --fresh", "seed", "OpenI", "fde.html"]),
         ("projects/liang.html", ["仅虚拟资金模拟", "不接真钱", "不荐股", "459 只 × 1934 交易日"]),
+        ("fde.html", ["FDE", "250", "OpenI", "0.17.01", "0.8.1", "0.7.1-rc1", "v2.4.1"]),
     ]
     for 相对, 片段表 in 页面口径:
         文本 = 读(相对)
@@ -242,7 +255,7 @@ def 关键数字一致性检查(配置: configparser.ConfigParser) -> None:
                 问题.append(f"{相对} 缺关键口径「{片段}」（与 数据/版本.json 不一致或未同步）")
 
     if 问题:
-        阻断.append("0.3.0 关键数字不一致：\n    " + "\n    ".join(问题[:20]))
+        阻断.append("0.4.0 关键数字不一致：\n    " + "\n    ".join(问题[:20]))
 
 
 def 主(argv: list[str]) -> bool:
