@@ -1,0 +1,5 @@
+# sd.quye.com
+User-agent: *
+Allow: /
+
+Sitemap: https://sd.quye.com/sitemap.xml
