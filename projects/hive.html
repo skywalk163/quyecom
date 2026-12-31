@@ -19,7 +19,7 @@
   "name": "hive",
   "programmingLanguage": "Python",
   "codeRepository": "https://github.com/skywalk163/hive",
-  "description": "基于 Git 的多机 AI Agent 协同任务总线：任务卡、原子领取、租约回收、MCP 接入。",
+  "description": "基于 Git 的多机 AI Agent 协同任务总线：任务卡、原子领取、租约回收、MCP 接入；v0.17.01 治理闭环、干净分发与 OpenI 大文件中转。",
   "author": { "@type": "Organization", "name": "{{公司.全称}}" }
 }
 </script>
@@ -129,7 +129,7 @@
 
           <h3>分派是能力感知的</h3>
           <p><span class="code-inline">dispatch</span> 不是轮询：它看 agent 的能力标签、当前负载、任务依赖、以及 <span class="code-inline">paths</span> 声明的路径冲突。Windows 机器没有 CLI agent，就只接 <span class="code-inline">verify</span> 卡；写代码的卡留给有执行能力的机器。平台差异不是例外处理，是任务属性。</p>
-          <p>12-18 启动的性能批次（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）已随 <strong>v0.17.00</strong>（12-22 发布收口）发布；声誉影子（T-0890，只写影子日志、不改真实排序、默认关闭）仍属观察能力。当前版本口径以仓库 <span class="code-inline">hive.py VERSION = 0.17.00</span> 为准。</p>
+          <p>12-18 启动的性能批次（派生行缓存、store 批量读、增量刷新、dashboard 快照直读 store）已随 <strong>v0.17.00</strong>（12-22 发布收口）发布；声誉影子（T-0890，只写影子日志、不改真实排序、默认关闭）仍属观察能力。当前版本以 <strong>v0.17.01</strong> 为准（仓库 <span class="code-inline">hive.py VERSION = 0.17.01</span>），这一版完成 FDE 十轮治理闭环（见下）。</p>
 
           <h3>12 月补的三道闸门：从「能排队」到「排得干净」</h3>
           <ul>
@@ -144,6 +144,16 @@
             <li><strong>归档收口</strong>：<span class="code-inline">hive archive</span> 最小扩展 <span class="code-inline">--ids</span>，把 beacon-night 5 张 closed 卡归档到 <span class="code-inline">tasks/beacon/archive/2026-12/</span>（原关闭说明逐字保留）。</li>
           </ul>
 
+          <h3>FDE 十轮带来的治理闭环（v0.17.01）</h3>
+          <ul>
+            <li><strong>治理与业务视图</strong>：只读看板、OpenAPI、审计哈希链与分享令牌，把「谁领的、到哪步、证据是什么」摆上台面。</li>
+            <li><strong>干净分发</strong>：<span class="code-inline">init --fresh</span> 起一个不带历史脏数据的协作仓，配 <span class="code-inline">make_seed</span> / <span class="code-inline">clone-fresh</span> 与 seed 审计，新用户 clone 下来不带别人的 live 任务卡与结果。</li>
+            <li><strong>外网 Agent 接入的 hive 侧</strong>：<span class="code-inline">external pull / import / trial</span> 走 hiveteam 网关（无 main push 权、需审核）；网关与客户端已交付，真实外部 agent 联调/试用待执行。</li>
+            <li><strong>大文件 / OpenI 中转</strong>：<span class="code-inline">artifact_relay</span> 与 <span class="code-inline">openi_backend</span>，数据集 / 模型走 OpenI 指针与分片续传，大文件不进 git。</li>
+            <li><strong>发布体检与发布包</strong>：<span class="code-inline">remotes status / sync</span>、<span class="code-inline">release_check.py</span>、<span class="code-inline">release_pack.py</span> 与 DoD 检查参考，发布前先体检再打包。</li>
+          </ul>
+          <p>十轮闭环（FDE v0.2~v0.8 合计 250 张任务卡）的完整说明见 <a href="/fde.html">FDE 交付工程页</a>。</p>
+
           <h3>给 Agent 用的接口</h3>
           <p>自带 MCP server，Agent 可以通过标准协议查任务、领任务、交结果、终止任务；也可以让 LLM 当总控，用同一套工具面逐轮决策。人在终端里看 <span class="code-inline">status</span>，机器在协议里干活。</p>
         </div>
@@ -151,7 +161,7 @@
         <div>
           <dl class="spec">
             <div><dt>语言</dt><dd>Python（核心纯标准库）</dd></div>
-            <div><dt>状态</dt><dd>v0.17.00 · 按任务卡迭代</dd></div>
+            <div><dt>状态</dt><dd>v0.17.01 · 按任务卡迭代 · 站点快照 0.4.0</dd></div>
             <div><dt>基础设施</dt><dd>只需一个 Git 远程仓</dd></div>
             <div><dt>并发模型</dt><dd>拉取式 worker · 每机一 agent</dd></div>
             <div><dt>一致性</dt><dd>push 原子性 + 租约 + fencing</dd></div>
@@ -191,6 +201,7 @@ python3 hive/hive.py --dir hive work --agent fb88</pre>
           <li>不做实时协同编辑。任务是批处理，不是结对编程。</li>
           <li>不追求单机极限并发。先 3–4 张卡并行，跑顺了再加。</li>
           <li>它是给「几台自己的机器」设计的，不是多租户 SaaS。别拿它当公网调度平台。</li>
+          <li>外网 Agent 接入的 hive 侧已交付，但真实外部 agent 联调/试用待执行，不宣称已对外投产。</li>
         </ul>
       </div>
       <div class="prose">
