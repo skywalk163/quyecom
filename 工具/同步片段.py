@@ -15,7 +15,7 @@
     <header class="top">…</header>
     <!-- /片段:头 -->
 
-「当前」决定哪一项带 aria-current="page"。取值：projects / start / solutions / case / updates / about / contact / ai / -
+「当前」决定哪一项带 aria-current="page"。取值：projects / start / solutions / case / updates / about / contact / ai / fde / -
 """
 from __future__ import annotations
 
