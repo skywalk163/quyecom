@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDE 交付工程 — 把 AI 从会聊天推进到可验收、可交付 | quye.com</title>
+<meta name="description" content="FDE 交付工程：十轮闭环（Discovery 签字哈希链 → 计划 → 任务卡 → verify → 验收文档 → 发布体检与发布包），v0.2~v0.8 合计 250 张卡；四层能力、版本矩阵与诚实边界。">
+<link rel="canonical" href="https://quye.com/fde.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FDE 交付工程 — 把 AI 从会聊天推进到可验收、可交付">
+<meta property="og:description" content="十轮闭环、250 张任务卡、四层能力与版本矩阵：一条可执行、有记忆、能协作、可验收、可治理、可外接的 AI 工程交付流水线。">
+<meta name="theme-color" content="#12161a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "FDE 交付工程：把 AI 从会聊天推进到可验收、可交付",
+  "url": "https://quye.com/fde.html",
+  "inLanguage": "zh-CN",
+  "description": "FDE 十轮闭环（v0.2~v0.8 合计 250 张卡）：Discovery 签字哈希链、计划、任务卡与原子领取、verify、验收文档、发布体检与发布包；四层能力、版本矩阵与诚实边界。",
+  "author": { "@type": "Organization", "name": "{{公司.全称}}" },
+  "publisher": { "@type": "Organization", "name": "{{公司.全称}}" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- 片段:头 -->
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161a"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#f7f5f0" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+      {{站点.名称}} <span class="brand-sub">{{站点.副标}}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+<nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="/super.html">超级个体</a>
+      <a href="/projects.html">技术资产</a>
+      <a href="/start.html">上手</a>
+      <a href="/solutions.html">方案</a>
+      <a href="/case.html">案例</a>
+      <a href="/updates.html">更新日志</a>
+      <a href="/about.html">关于</a>
+      <a href="/contact.html">联系</a>
+      <a href="/ai/">AI 平台 <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /片段:头 -->
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/">首页</a><span>/</span>FDE 交付工程</p>
+      <h1>FDE 交付工程：把 AI 从「会聊天」推进到「可验收、可交付」</h1>
+      <p class="lead">FDE 交付工程不是给模型再加一层壳，而是一条能跑、能查、能复核的交付流水线：把 AI 从「会聊天」推进到「可验收、可治理、可交付」。</p>
+      <p class="lead" style="font-size:14.5px;color:var(--ink-3)">十轮收官（FDE v0.2~v0.8，合计 250 张任务卡）落在 2026-12-31；现有五个组件的档案见 <a href="/projects.html">技术资产</a>，从零上手见 <a href="/start.html">上手</a>。</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap two-col">
+      <div class="prose">
+        <h2>十轮闭环：从一句诉求到可发布</h2>
+        <p>一轮 FDE 不是「代码写完就算完」，而是六段首尾咬合的闭环，每一段都留下可复核的记录：</p>
+        <ol>
+          <li><strong>Discovery 探索与签字哈希链</strong>：客户原话、问题假设、伪需求排除、最小验证实验、成功标准，由业务负责人签字；签字记录按哈希链追加，改一个字就验不过。</li>
+          <li><strong>计划</strong>：固定五节的轻量计划（当前假设 / 本阶段目标 / 验证路径 / 明确不做 / 变更记录），变更留痕。</li>
+          <li><strong>任务卡与原子领取</strong>：每张卡是一个 Markdown 文件，<span class="code-inline">verify</span> 是硬验收、<span class="code-inline">paths</span> 是修改边界；领取靠 Git push 的原子性，每张卡在自己的 worktree 里隔离执行。</li>
+          <li><strong>verify</strong>：卡面验收命令由系统真实执行并记录退出码，不绿不算完成；只有弱验收的卡会被单独标出。</li>
+          <li><strong>验收文档</strong>：逐卡对照、实测输出与反证，写清做了什么、没做什么、哪些仍是待办。</li>
+          <li><strong>发布体检与发布包</strong>：<span class="code-inline">release_check.py</span> 校版本 / 清单 / seed / 远端，<span class="code-inline">release_pack.py</span> 产出可复验的 seed 包。</li>
+        </ol>
+        <p>十轮卡数节奏：v0.2 29 张 → v0.3 35 张 → v0.4 34 张 → v0.5 40 张 → v0.6 46 张 → v0.7 51 张 → v0.8 15 张，合计 <strong>250</strong> 张（只统计 FDE v0.2~v0.8 的任务卡）。</p>
+        <p>闭环带来的不是「更快的演示」，而是三个可查的事实：谁签字同意了这件事（Discovery），每一步凭什么算数（verify 与验收文档），发布出来的东西能不能复验（体检与发布包）。</p>
+      </div>
+      <div>
+        <dl class="spec">
+          <div><dt>闭环轮次</dt><dd>FDE v0.2 ~ v0.8（十轮）</dd></div>
+          <div><dt>任务卡总数</dt><dd>250 张（29/35/34/40/46/51/15）</dd></div>
+          <div><dt>收官日期</dt><dd>2026-12-31</dd></div>
+          <div><dt>站点版本</dt><dd>0.4.0</dd></div>
+          <div><dt>硬验收</dt><dd>卡面 verify 真实执行 + 验收文档 + 发布体检</dd></div>
+        </dl>
+        <div class="note" style="margin-top:22px">
+          <h3>和「演示一下就跑」的区别</h3>
+          <p>把「谁说了算、干了什么、凭什么算数」写进同一份可验证的记录里。任何一步没做到，页面上就写待办，不写成已交付。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <span class="idx">四层能力</span>
+      <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:18px">从六个组件，到一条可验收的交付流水线</h2>
+      <div class="cards two-up">
+        <article class="card">
+          <div class="card-top"><span class="card-name">C-01</span><span class="tag">治理与业务视图</span></div>
+          <h3>过程摆上台面</h3>
+          <p>只读看板、OpenAPI、审计哈希链、分享令牌、健康趋势与订阅筛选：谁在做什么、卡在哪、证据是什么，一眼可查；只读视图不写业务数据。</p>
+          <a class="card-link" href="/projects/hiveteam.html">hiveteam 档案 <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-name">C-02</span><span class="tag">记忆</span></div>
+          <h3>业务记忆可交付</h3>
+          <p>lightmem 业务记忆闭环：快照 / 合并 / 规则库 / diff / 签名验证 / 离线包 / scan。产品服务 <span class="code-inline">v2.4.1</span>，FDE 记忆工具 / SDK / OpenAPI <span class="code-inline">0.2.1</span>；生产未启用。</p>
+          <a class="card-link" href="/projects/lightmem.html">lightmem 档案 <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-name">C-03</span><span class="tag">Demo 工具链</span></div>
+          <h3>交付演示可回归</h3>
+          <p>lightharness <span class="code-inline">0.7.1-rc1</span> 的 Demo 工具链 v0.6：manifest v2 strict / lint / smoke（jobs / retry / shard / fail-fast）/ report compare，演示也能当回归用。</p>
+          <a class="card-link" href="/projects/lightharness.html">lightharness 档案 <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="card-name">C-04</span><span class="tag">分发与外接</span></div>
+          <h3>干净分发 + 外网接入 + 大文件中转</h3>
+          <p><span class="code-inline">init --fresh</span> 与 seed 审计让新用户拿到干净 hive；外网 Agent 经 hiveteam 网关参与（无 main push 权）；数据集 / 模型走 OpenI 指针与分片续传，大文件不进 git。</p>
+          <a class="card-link" href="/projects/hive.html">hive 档案 <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="idx">版本矩阵</span>
+      <h2 style="font-size:clamp(20px,2.6vw,28px);margin-bottom:18px">2026-12-31 快照：五个版本口径</h2>
+      <table class="table">
+          <thead><tr><th>组件</th><th>版本</th><th>这一版带来的</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/projects/hive.html">hive</a></td><td><span class="code-inline">0.17.01</span></td><td>FDE 十轮治理闭环、干净分发（init --fresh / seed 审计 / clone-fresh）、hive 侧外网接入（external pull/import/trial）、大文件 / OpenI 中转、remotes status/sync、release_check / release_pack</td></tr>
+            <tr><td><a href="/projects/hiveteam.html">hiveteam</a></td><td><span class="code-inline">0.8.1</span></td><td>外网 Agent 网关：token 哈希鉴权 / 限流、任务 feed、TTL 预约、zip / git bundle 提交、admin 审核、artifact 指针、agent_gateway_cli / agent_demo_client</td></tr>
+            <tr><td><a href="/projects/lightharness.html">lightharness</a></td><td><span class="code-inline">0.7.1-rc1</span></td><td>Demo 工具链 v0.6（manifest v2 / lint / smoke / retry / shard / fail-fast / report compare）；批A原生 30/30、四平台独立产物 built</td></tr>
+            <tr><td><a href="/projects/lightmem.html">lightmem</a></td><td><span class="code-inline">v2.4.1</span> · 工具 <span class="code-inline">0.2.1</span></td><td>业务记忆闭环（历史 / 发布 / 合并 / 规则库 / diff / 签名验证 / 离线包 / scan）；蓝绿 60 分钟 soak GO（31658 请求 / 120-120 切换），生产未启用</td></tr>
+            <tr><td>quye 站点（本页）</td><td><span class="code-inline">0.4.0</span></td><td>新增 fde.html 交付工程页，首页 / AI 平台 / 项目页 / 更新日志 / sitemap 按 0.4.0 口径同步</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap two-col">
+      <div class="note">
+        <h3>诚实边界（写到页面上的待办）</h3>
+        <ul>
+          <li>真实外部 agent 联调 / 试用待执行：网关和客户端已交付，但还没有真实外部 agent 的联调记录。</li>
+          <li>lightmem 生产未启用：蓝绿 soak 复验只在隔离环境通过。</li>
+          <li>lightharness 的签名 / 公证 / 真实 LLM API 验收仍是待办。</li>
+          <li>light v0.4.6 的 PyPI 上传待办。</li>
+          <li>beacon 真人外部试测待执行。</li>
+          <li>liang 仅虚拟资金模拟，不接真钱、不荐股。</li>
+          <li>不宣称真实 CA、商业计费或 ECS 生产部署已完成。</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>接下来读什么</h3>
+        <p>想看上手的先后顺序，读 <a href="/start.html">上手</a>；想看每一项能力的原始档案与数字出处，读四个项目页与 <a href="/updates.html">更新日志</a>。</p>
+        <p style="margin-top:12px">
+          <a class="btn btn-ghost" href="/projects/hive.html">hive</a>
+          <a class="btn btn-ghost" href="/projects/hiveteam.html">hiveteam</a>
+          <a class="btn btn-ghost" href="/projects/lightmem.html">lightmem</a>
+          <a class="btn btn-ghost" href="/projects/lightharness.html">lightharness</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p class="eyebrow">下一步</p>
+      <h2>先跑通一条最小闭环，再谈交付</h2>
+      <p>从克隆、建卡、verify 到 land，十分钟能跑完一条真实的卡。</p>
+      <div class="hero-actions">
+        <a class="btn" href="/start.html">十分钟上手 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/updates.html">看更新日志</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 片段:脚 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f7f5f0"/><path d="M22 46V22h13a9 9 0 0 1 0 18h-6" fill="none" stroke="#12161a" stroke-width="4.5" stroke-linecap="square"/><circle cx="42" cy="44" r="3.6" fill="#c2402a"/></svg>
+          {{公司.全称}}
+        </div>
+        <p class="foot-desc">让每个人都能成为超级个体的工程底座。{{公司.所在地}}。</p>
+      </div>
+      <div>
+        <h4>站点</h4>
+        <ul>
+<li><a href="/super.html">超级个体</a></li>
+          <li><a href="/start.html">上手</a></li>
+          <li><a href="/projects.html">技术资产</a></li>
+          <li><a href="/compare.html">选型对比</a></li>
+          <li><a href="/updates.html">更新日志</a></li>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/ai/">AI 平台</a></li>
+          <li><a href="/contact.html">联系方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>代码</h4>
+        <ul>
+          <li><a href="https://github.com/skywalk163/light" rel="noopener">光明 light</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/light" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightharness" rel="noopener">lightharness</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightharness" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/lightmem" rel="noopener">lightmem</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/lightmem" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hive" rel="noopener">hive</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hive" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/hiveteam" rel="noopener">hiveteam</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/hiveteam" rel="noopener">镜像</a></span></li>
+          <li><a href="https://github.com/skywalk163/beacon" rel="noopener">灯台 beacon</a> <span class="mir">· <a href="https://gitcode.com/skywalk163/beacon" rel="noopener">镜像</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> {{公司.全称}}</span>
+      <span>内容快照 {{快照}} · 站点版本 {{站点.版本}} · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{公司.备案号}}</a></span>
+      <span class="beian-ga"><a href="{{公司.公安备案链接}}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;color:#939393;"><img src="/ghs.png" alt="公安联网备案" width="14" height="14"/><span style="margin-left:5px;">{{公司.公安备案号}}</span></a></span>
+    </div>
+  </div>
+</footer>
+<!-- /片段:脚 -->
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
