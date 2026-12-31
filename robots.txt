@@ -4,3 +4,4 @@ Allow: /
 
 Sitemap: https://quye.com/sitemap.xml
 Sitemap: https://ai.quye.com/sitemap.xml
+Sitemap: https://sd.quye.com/sitemap.xml
