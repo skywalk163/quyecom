@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 片段名 = ["头-ai", "头", "脚-ai", "脚"]
 
 当前映射 = {
+    "/shandong.html": "shandong",
+    "/data.html": "data",
     "/projects.html": "projects",
     "/solutions.html": "solutions",
     "/solutions/live.html": "solutions",
