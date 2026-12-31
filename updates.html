@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新日志 — quye.com</title>
-<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.3.0。">
+<meta name="description" content="quye.com 的更新日志与站点版本号：每次内容、工程与口径的改动都按版本记录，每条都能在仓库里核对。当前站点版本 0.4.0，内容快照 2026-12-31。">
 <link rel="canonical" href="https://quye.com/updates.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="更新日志 — quye.com">
@@ -94,6 +94,20 @@
         <p class="sec-desc">按版本倒序排列。只写能对上仓库记录的改动，改不了的不写。</p>
       </div>
 <div class="stack">
+        <div class="stack-item">
+          <span class="n">0.4.0</span>
+          <div>
+            <h3>2026-12-31 · FDE 十轮收官：新增交付工程页 fde.html，四仓版本按 0.4.0 口径同步</h3>
+            <ul>
+              <li><strong>FDE 十轮闭环收官</strong>：FDE v0.2~v0.8 十轮合计 <strong>250 张任务卡</strong>（29/35/34/40/46/51/15）；闭环六段：Discovery 签字哈希链 → 计划 → 任务卡 / 原子领取 / worktree 隔离 → verify → 验收文档 → 发布体检与发布包。完整说明见新页 <a href="/fde.html">fde.html · FDE 交付工程</a>。</li>
+              <li><strong>四仓版本</strong>：hive <strong>0.17.01</strong>（治理闭环、干净分发 <span class="code-inline">init --fresh</span> / seed 审计 / clone-fresh、外网接入的 hive 侧 external pull / import / trial、大文件 / OpenI 中转 artifact_relay / openi_backend、remotes status / sync、release_check / release_pack）；hiveteam <strong>0.8.1</strong>（外网 Agent 网关：token 哈希鉴权 / 限流、任务 feed、TTL 预约、zip / git bundle 提交、admin 审核、artifact 指针、agent_gateway_cli / agent_demo_client）；lightharness <strong>0.7.1-rc1</strong>（Demo 工具链 v0.6：manifest v2 / lint / smoke / retry / shard / fail-fast / report compare）；lightmem <strong>v2.4.1</strong> 配套 FDE 记忆工具 / SDK / OpenAPI <strong>0.2.1</strong>（业务记忆十轮闭环：历史 / 发布 / 合并 / 规则库 / diff / 签名验证 / 离线包 / scan）。</li>
+              <li><strong>站点同步</strong>：新增 <a href="/fde.html">fde.html</a>；首页、AI 平台页、技术资产页与 hive / hiveteam / lightmem / lightharness 四个项目页按 0.4.0 口径更新；导航与页脚模板加入 FDE 交付工程入口并同步全站 23 页；sitemap 收录 fde.html、lastmod 统一 2026-12-31；<span class="code-inline">工具/自检.py</span> 规则 14 升级为 0.4.0 关键数字一致性守卫，产物必需增加 fde.html。</li>
+              <li><strong>边界</strong>：真实外部 agent 联调/试用待执行；lightmem 生产未启用；lightharness 签名 / 公证 / 真实 LLM API 验收待办；light v0.4.6 PyPI 上传待办；beacon 真人外部试测待执行；liang 仅虚拟资金模拟，不接真钱、不荐股。</li>
+              <li><strong>版本真源</strong>：<span class="code-inline">config.ini</span> 站点版本 0.4.0、快照 2026-12-31；<span class="code-inline">数据/版本.json</span> 同步四仓版本串与核对于日期。</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="stack-item">
           <span class="n">0.3.0</span>
           <div>
